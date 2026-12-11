@@ -34,9 +34,9 @@ type Option = {
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 const PRO_OPTIONS: Option[] = [
-  { key: "doctor", label: "Doctor", desc: "Patient calls, appointment booking, confirmations.", icon: Stethoscope, image: "/industry-scenes/doctors-and-clinics.webp", href: "/industries/doctors-and-clinics" },
+  { key: "doctor", label: "Clinic", desc: "Patient calls, appointment booking, confirmations.", icon: Stethoscope, image: "/industry-scenes/doctors-and-clinics.webp", href: "/industries/doctors-and-clinics" },
   { key: "salon", label: "Salon", desc: "Service enquiries, slot booking, reminders.", icon: Scissors, image: "/industry-scenes/salons.webp", href: "/industries/salons" },
-  { key: "distributor", label: "Distributor", desc: "Stock checks, order capture, dispatch updates.", icon: Truck, image: "/industry-scenes/distribution.webp", href: "/industries/distribution" },
+  { key: "distributor", label: "Distributorship", desc: "Stock checks, order capture, dispatch updates.", icon: Truck, image: "/industry-scenes/distribution.webp", href: "/industries/distribution" },
 ];
 
 const ENT_OPTIONS: Option[] = [
