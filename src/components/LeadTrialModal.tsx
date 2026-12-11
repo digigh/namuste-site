@@ -28,6 +28,8 @@ const INDUSTRIES = [
   "Distribution & Wholesale",
   "Professional Services (Legal, CA, Consulting)",
   "Agriculture & Rural Helplines",
+  "FMCG & Retail",
+  "Pharmaceuticals",
   "Enterprise & Conglomerates",
   "Other Practice / Business",
 ];
@@ -66,9 +68,14 @@ export default function LeadTrialModal() {
       setIsOpen(true);
     };
 
-    // Global event: any CTA button can dispatch 'open-lead-modal' to force-open
-    const handleForceOpen = () => {
+    // Global event: any CTA button can dispatch 'open-lead-modal' to force-open,
+    // optionally with { detail: { industry } } to pre-select it (curated pickers).
+    const handleForceOpen = (ev: Event) => {
       triggered = false; // reset so it can open even if triggered before
+      const detail = (ev as CustomEvent<{ industry?: string }>).detail;
+      if (detail?.industry && INDUSTRIES.includes(detail.industry)) {
+        setIndustry(detail.industry);
+      }
       setIsOpen(true);
     };
     window.addEventListener("open-lead-modal", handleForceOpen);

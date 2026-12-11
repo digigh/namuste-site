@@ -3,6 +3,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ClinicLiveAgent from "@/components/ClinicLiveAgent";
+import IndustryJourneyTrail from "@/components/IndustryJourneyTrail";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   PhoneCall,
@@ -79,32 +80,13 @@ export default function DoctorsAndClinicsPage() {
               </div>
 
               {/* Right: conversation trail */}
-              <div className="dc-trail">
-                <div className="dc-node is-alert">
-                  <span className="dc-node-icon is-alert"><PhoneCall size={18} /></span>
-                  <div>
-                    <div className="dc-node-label is-alert">Patient:</div>
-                    <div className="dc-node-text">Is the dermatologist available tomorrow?</div>
-                  </div>
-                </div>
-
-                <div className="dc-connector" />
-
-                <div className="dc-node is-response">
-                  <span className="dc-node-icon is-response"><Headphones size={18} /></span>
-                  <div>
-                    <div className="dc-node-label is-response">Namuste:</div>
-                    <div className="dc-node-text">Would you prefer morning or evening?</div>
-                  </div>
-                </div>
-
-                <div className="dc-connector" />
-
-                <div className="dc-node is-outcome">
-                  <CheckCircle2 size={18} style={{ color: "var(--green)" }} />
-                  <span className="dc-outcome-text">Appointment requested</span>
-                </div>
-              </div>
+              <IndustryJourneyTrail
+                flow={[
+                  { tone: "alert", icon: <PhoneCall size={18} />, label: "Patient:", text: "Is the dermatologist available tomorrow?" },
+                  { tone: "response", icon: <Headphones size={18} />, label: "Namuste:", text: "Would you prefer morning or evening?" },
+                  { tone: "outcome", icon: null, label: "", text: "Appointment requested" },
+                ]}
+              />
             </div>
           </div>
 
@@ -172,7 +154,7 @@ export default function DoctorsAndClinicsPage() {
               </h2>
             </div>
             <div className="clinic-photo-banner">
-              <img src="/hero-assets/doctor-card.jpg" alt="Doctors & Clinics" />
+              <img src="/industry-scenes/doctors-and-clinics.webp" alt="Doctors & Clinics" />
               <div className="clinic-photo-scrim" />
               <div className="clinic-photo-label">Doctors & Clinics</div>
             </div>
@@ -305,29 +287,6 @@ export default function DoctorsAndClinicsPage() {
           transition: border-color 0.2s ease, background 0.2s ease;
         }
         .dc-btn-secondary:hover { border-color: var(--border-green); background: var(--green-glow); }
-
-        .dc-trail { display: flex; flex-direction: column; gap: 4px; max-width: 420px; width: 100%; margin: 0 auto; }
-        .dc-node {
-          display: flex; align-items: center; gap: 14px;
-          padding: 16px 20px; border-radius: 14px;
-          background: var(--surface); border: 1px solid var(--border);
-          box-shadow: 0 12px 28px -20px rgba(11, 15, 13, 0.3);
-        }
-        .dc-node.is-alert { background: var(--coral-bg); border-color: var(--border-coral); }
-        .dc-node.is-response { background: var(--green-glow); border-color: var(--border-green); }
-        .dc-node.is-outcome { justify-content: center; gap: 10px; background: var(--green-glow); border-color: var(--border-green); box-shadow: 0 12px 28px -16px var(--green-glow-strong); }
-        .dc-node-icon {
-          width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
-          display: flex; align-items: center; justify-content: center;
-        }
-        .dc-node-icon.is-alert { background: var(--coral-bg); color: var(--coral); }
-        .dc-node-icon.is-response { background: var(--green-glow); color: var(--green); }
-        .dc-node-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
-        .dc-node-label.is-alert { color: var(--coral); }
-        .dc-node-label.is-response { color: var(--green); }
-        .dc-node-text { font-size: 13.5px; color: var(--text-ivory); line-height: 1.4; margin-top: 1px; }
-        .dc-outcome-text { font-size: 14px; font-weight: 700; color: var(--green); }
-        .dc-connector { width: 2px; height: 20px; background: var(--border-green); margin: 0 auto; }
 
         .dc-hero-line {
           text-align: center; margin-top: 60px; border-top: 1px solid var(--border); padding-top: 32px;

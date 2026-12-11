@@ -49,6 +49,13 @@ import { LANGUAGE_NAMES, formatDuration, languageName } from "@/lib/agentTranscr
 
 export type IndustryId = "clinic" | "salon" | "agri";
 
+export type VisitorInfo = {
+  visitorName: string;
+  clinicName: string;
+  phone: string;
+  specialty: string;
+};
+
 export interface IndustryConfig {
   id: IndustryId;
   label: string;
@@ -201,8 +208,150 @@ function MinimalIndustryWave({ id }: { id: IndustryId }) {
   );
 }
 
-export default function ClinicLiveAgent() {
-  const [industry, setIndustry] = useState<IndustryId>("clinic");
+/** Captures the caller's details before a Clinic call/chat starts, so the agent can greet them by name and clinic. */
+function PreCallForm({
+  mode,
+  clinicLabel,
+  onCancel,
+  onSubmit,
+}: {
+  mode: SessionMode;
+  clinicLabel: string;
+  onCancel: () => void;
+  onSubmit: (info: VisitorInfo) => void;
+}) {
+  const [visitorName, setVisitorName] = useState("");
+  const [clinicName, setClinicName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [specialty, setSpecialty] = useState("");
+  const nameRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    nameRef.current?.focus();
+  }, []);
+
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    onSubmit({
+      visitorName: visitorName.trim(),
+      clinicName: clinicName.trim(),
+      phone: phone.trim(),
+      specialty: specialty.trim(),
+    });
+  }
+
+  return (
+    <motion.div
+      className="ai-precall-overlay"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+    >
+      <motion.form
+        className="ai-precall-card"
+        onSubmit={handleSubmit}
+        initial={{ opacity: 0, y: 12, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 8, scale: 0.98 }}
+        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+      >
+        <div className="ai-precall-head">
+          <span className="ai-precall-icon"><Stethoscope size={16} /></span>
+          <div>
+            <h4>Before we connect you</h4>
+            <p>A few details so {clinicLabel.split(" ")[0]} AI can greet you by name.</p>
+          </div>
+        </div>
+
+        <label className="ai-precall-field">
+          <span>Your name</span>
+          <input
+            ref={nameRef}
+            type="text"
+            value={visitorName}
+            onChange={(e) => setVisitorName(e.target.value)}
+            placeholder="e.g. Priya Sharma"
+            required
+          />
+        </label>
+
+        <label className="ai-precall-field">
+          <span>Clinic name</span>
+          <input
+            type="text"
+            value={clinicName}
+            onChange={(e) => setClinicName(e.target.value)}
+            placeholder="e.g. Sunrise Multi-Specialty Clinic"
+            required
+          />
+        </label>
+
+        <div className="ai-precall-row">
+          <label className="ai-precall-field">
+            <span>Phone</span>
+            <input
+              type="tel"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder="98765 43210"
+              required
+            />
+          </label>
+          <label className="ai-precall-field">
+            <span>Specialty</span>
+            <input
+              type="text"
+              value={specialty}
+              onChange={(e) => setSpecialty(e.target.value)}
+              placeholder="e.g. Dermatology"
+              required
+            />
+          </label>
+        </div>
+
+        <div className="ai-precall-actions">
+          <button type="button" className="ai-precall-cancel" onClick={onCancel}>
+            Cancel
+          </button>
+          <button type="submit" className="ai-precall-submit">
+            {mode === "voice" ? <Phone size={14} /> : <MessageSquare size={14} />}
+            <span>{mode === "voice" ? "Start the call" : "Start chatting"}</span>
+          </button>
+        </div>
+      </motion.form>
+    </motion.div>
+  );
+}
+
+/** Fire-and-forget: sends the pre-call details to the same lead webhook the trial popup uses. */
+function dispatchPrecallWebhook(info: VisitorInfo, mode: SessionMode, industry: IndustryId) {
+  const payload = {
+    source: "clinic_live_agent_precall",
+    action: mode === "voice" ? "live_call_started" : "live_chat_started",
+    fullName: info.visitorName,
+    phone: info.phone,
+    clinicName: info.clinicName,
+    specialty: info.specialty,
+    industry,
+    mode,
+    pageUrl: typeof window !== "undefined" ? window.location.href : "",
+    timestamp: new Date().toISOString(),
+  };
+  try {
+    void fetch("/api/popup-lead", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      keepalive: true,
+    }).catch(() => {});
+  } catch {
+    // Ignore background network errors — never block the call on this.
+  }
+}
+
+export default function ClinicLiveAgent({ defaultIndustry = "clinic" }: { defaultIndustry?: IndustryId } = {}) {
+  const [industry, setIndustry] = useState<IndustryId>(defaultIndustry);
   const [industryOpen, setIndustryOpen] = useState(false);
   const [industrySwitchEffect, setIndustrySwitchEffect] = useState<{ id: IndustryId; key: number } | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -228,6 +377,9 @@ export default function ClinicLiveAgent() {
   const [chatInput, setChatInput] = useState("");
   const [activityExpanded, setActivityExpanded] = useState(false);
   const [sending, setSending] = useState(false);
+  const [precall, setPrecall] = useState<{ mode: SessionMode } | null>(null);
+  const [visitorInfo, setVisitorInfo] = useState<VisitorInfo | null>(null);
+  const [pendingChatText, setPendingChatText] = useState("");
   const transcriptRef = useRef<HTMLDivElement>(null);
   const chatInputRef = useRef<HTMLInputElement>(null);
 
@@ -270,6 +422,33 @@ export default function ClinicLiveAgent() {
     }
     void agent.reset();
     setIndustry(next);
+    setVisitorInfo(null);
+  };
+
+  // Clinic calls get personalized first: a short pre-call form captures the
+  // caller's name, clinic, phone and specialty, which flow into the room
+  // metadata the agent reads. Salon/Agri proxy to separate hosted agents that
+  // don't yet read this metadata, so they skip straight to starting the call.
+  const beginCall = (nextMode: SessionMode) => {
+    if (industry === "clinic" && !visitorInfo) {
+      setPrecall({ mode: nextMode });
+      return;
+    }
+    void agent.start(nextMode, industry, visitorInfo ?? undefined);
+  };
+
+  const submitPrecall = (info: VisitorInfo) => {
+    setVisitorInfo(info);
+    const nextMode = precall?.mode ?? "voice";
+    setPrecall(null);
+    dispatchPrecallWebhook(info, nextMode, industry);
+    if (nextMode === "chat" && pendingChatText) {
+      const text = pendingChatText;
+      setPendingChatText("");
+      void agent.sendText(text, industry, info);
+    } else {
+      void agent.start(nextMode, industry, info);
+    }
   };
 
   const switchChannel = (next: SessionMode) => {
@@ -279,9 +458,14 @@ export default function ClinicLiveAgent() {
 
   const send = async (text: string) => {
     if (!text.trim() || sending) return;
+    if (industry === "clinic" && !visitorInfo && status === "idle") {
+      setPendingChatText(text);
+      setPrecall({ mode: "chat" });
+      return;
+    }
     setSending(true);
     try {
-      await agent.sendText(text, industry);
+      await agent.sendText(text, industry, visitorInfo ?? undefined);
     } finally {
       setSending(false);
     }
@@ -289,7 +473,7 @@ export default function ClinicLiveAgent() {
 
   const onQuickPrompt = (p: string) => {
     if (mode === "voice" && status !== "connected") {
-      void agent.start("voice", industry);
+      beginCall("voice");
       return;
     }
     void send(p);
@@ -335,6 +519,20 @@ export default function ClinicLiveAgent() {
   return (
     <div style={{ width: "100%", maxWidth: "100%", margin: "0 auto", padding: 0, boxSizing: "border-box" }}>
       <div className="ai-dash">
+        <AnimatePresence>
+          {precall && (
+            <PreCallForm
+              mode={precall.mode}
+              clinicLabel={ind.label}
+              onCancel={() => {
+                setPrecall(null);
+                setPendingChatText("");
+              }}
+              onSubmit={submitPrecall}
+            />
+          )}
+        </AnimatePresence>
+
         <div className="ai-dash-topbar">
           <div className="ai-dash-fields">
             <div className="ai-dash-field ai-dropdown-wrapper" ref={dropdownRef}>
@@ -544,7 +742,7 @@ export default function ClinicLiveAgent() {
                 className="ai-try-cta"
                 onClick={() => {
                   if (mode === "voice") {
-                    if (!live) void agent.start("voice", industry);
+                    if (!live) beginCall("voice");
                   } else {
                     chatInputRef.current?.focus();
                   }
@@ -741,7 +939,7 @@ export default function ClinicLiveAgent() {
                       <button
                         type="button"
                         className="ai-error-retry-btn"
-                        onClick={() => void agent.start(mode, industry)}
+                        onClick={() => beginCall(mode)}
                       >
                         <RotateCcw size={13} />
                         <span>{mode === "voice" ? "Try Calling Again" : "Try Again"}</span>
@@ -923,7 +1121,7 @@ export default function ClinicLiveAgent() {
                           transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }}
                         />
                         <motion.button
-                          onClick={() => void agent.start("voice", industry)}
+                          onClick={() => beginCall("voice")}
                           whileHover={{ scale: 1.02 }}
                           whileTap={{ scale: 0.98 }}
                           className="ai-call-start"

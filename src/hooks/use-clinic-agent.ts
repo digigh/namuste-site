@@ -210,7 +210,7 @@ export function useClinicAgent() {
   }, []);
 
   const start = useCallback(
-    async (nextMode: SessionMode, industry: string = "clinic") => {
+    async (nextMode: SessionMode, industry: string = "clinic", visitorInfo?: Record<string, string>) => {
       if (roomRef.current) await stop();
       setMode(nextMode);
       setStatus("connecting");
@@ -231,7 +231,7 @@ export function useClinicAgent() {
         const res = await fetch("/api/livekit-token", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ mode: nextMode, industry }),
+          body: JSON.stringify({ mode: nextMode, industry, visitorInfo }),
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.token) {
@@ -436,11 +436,11 @@ export function useClinicAgent() {
 
   /** Send a typed message. In chat mode the first message starts the session. */
   const sendText = useCallback(
-    async (raw: string, industry: string = "clinic") => {
+    async (raw: string, industry: string = "clinic", visitorInfo?: Record<string, string>) => {
       const text = raw.trim().slice(0, 500);
       if (!text) return;
       if (!roomRef.current) {
-        await start("chat", industry);
+        await start("chat", industry, visitorInfo);
       }
       const room = roomRef.current;
       if (!room || room.state !== ConnectionState.Connected) return;

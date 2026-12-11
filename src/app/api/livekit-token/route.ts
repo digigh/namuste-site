@@ -9,7 +9,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Not allowed." }, { status: 403 });
   }
 
-  let body: { mode?: unknown; industry?: unknown } = {};
+  let body: { mode?: unknown; industry?: unknown; visitorInfo?: unknown } = {};
   try {
     body = (await req.json()) || {};
   } catch {
@@ -22,6 +22,22 @@ export async function POST(req: Request) {
   }
 
   const industry = typeof body.industry === "string" ? body.industry.toLowerCase() : "clinic";
+
+  // Only forward known, short, string fields from the pre-call form into the
+  // agent's room metadata — never trust the shape of client-supplied JSON.
+  const VISITOR_FIELDS = ["visitorName", "clinicName", "phone", "specialty"] as const;
+  let visitorInfo: Record<string, string> | undefined;
+  if (body.visitorInfo && typeof body.visitorInfo === "object") {
+    const raw = body.visitorInfo as Record<string, unknown>;
+    const cleaned: Record<string, string> = {};
+    for (const key of VISITOR_FIELDS) {
+      const value = raw[key];
+      if (typeof value === "string" && value.trim()) {
+        cleaned[key] = value.trim().slice(0, 120);
+      }
+    }
+    if (Object.keys(cleaned).length > 0) visitorInfo = cleaned;
+  }
 
   // 1. Salon Assistant (Headlocks Luxury Salon - Riya)
   if (industry === "salon") {
@@ -85,7 +101,7 @@ export async function POST(req: Request) {
   }
 
   try {
-    const pass = await createSessionPass(env, mode);
+    const pass = await createSessionPass(env, mode, visitorInfo);
     return NextResponse.json(pass, { headers: { "Cache-Control": "no-store" } });
   } catch (err) {
     console.error("[session-token] could not create session", err);

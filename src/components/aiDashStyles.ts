@@ -805,4 +805,93 @@ export const AI_DASH_CSS = `
           .ai-dash-actions { justify-content: space-between; }
           .ai-transient-desc { display: none; }
         }
+
+        /* ---------- PRE-CALL FORM (Clinic personalization) ---------- */
+        .ai-precall-overlay {
+          position: absolute;
+          inset: 0;
+          z-index: 60;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 16px;
+          background: rgba(10, 13, 12, 0.45);
+          backdrop-filter: blur(3px);
+          border-radius: 20px;
+        }
+        .ai-precall-card {
+          width: 100%;
+          max-width: 380px;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+          padding: 22px;
+          border-radius: 18px;
+          background: var(--surface);
+          border: 1px solid var(--border);
+          box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.45);
+        }
+        .ai-precall-head { display: flex; align-items: flex-start; gap: 12px; }
+        .ai-precall-icon {
+          width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+          display: flex; align-items: center; justify-content: center;
+          background: var(--green-glow); color: var(--green);
+        }
+        .ai-precall-head h4 { margin: 0 0 3px; font-size: 15px; font-weight: 700; color: var(--text-ivory); }
+        .ai-precall-head p { margin: 0; font-size: 12.5px; color: var(--text-muted); line-height: 1.4; }
+
+        .ai-precall-field { display: flex; flex-direction: column; gap: 5px; flex: 1; }
+        .ai-precall-field span { font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
+        .ai-precall-field input {
+          width: 100%;
+          padding: 9px 12px;
+          border-radius: 10px;
+          border: 1px solid var(--border2);
+          background: var(--bg);
+          color: var(--text-ivory);
+          font-size: 13.5px;
+          font-family: inherit;
+          outline: none;
+          transition: border-color 0.2s ease;
+        }
+        .ai-precall-field input:focus { border-color: var(--border-green); }
+        .ai-precall-row { display: flex; gap: 10px; }
+
+        .ai-precall-actions { display: flex; gap: 10px; margin-top: 4px; }
+        .ai-precall-cancel {
+          padding: 10px 16px;
+          border-radius: 999px;
+          border: 1px solid var(--border2);
+          background: none;
+          color: var(--text-muted);
+          font-size: 13px;
+          font-weight: 600;
+          cursor: pointer;
+          font-family: inherit;
+          transition: border-color 0.2s ease, color 0.2s ease;
+        }
+        .ai-precall-cancel:hover { border-color: var(--border-coral); color: var(--coral); }
+        .ai-precall-submit {
+          flex: 1;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          padding: 10px 18px;
+          border-radius: 999px;
+          border: none;
+          background: linear-gradient(135deg, #00E575 0%, #00B853 45%, #9BEA16 100%);
+          color: #05180D;
+          font-size: 13.5px;
+          font-weight: 800;
+          cursor: pointer;
+          font-family: inherit;
+          box-shadow: 0 0 20px rgba(0, 229, 117, 0.35);
+          transition: transform 0.2s ease;
+        }
+        .ai-precall-submit:hover { transform: translateY(-1px); }
+
+        @media (max-width: 480px) {
+          .ai-precall-row { flex-direction: column; }
+        }
 `;

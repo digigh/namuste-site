@@ -38,7 +38,11 @@ function randomId(length: number): string {
   return crypto.randomUUID().replace(/-/g, "").slice(0, length);
 }
 
-export async function createSessionPass(env: LiveKitEnv, mode: SessionMode): Promise<SessionPass> {
+export async function createSessionPass(
+  env: LiveKitEnv,
+  mode: SessionMode,
+  visitorInfo?: Record<string, string>,
+): Promise<SessionPass> {
   const roomName = `web-${mode}-${randomId(12)}`;
   const identity = `visitor-${randomId(10)}`;
 
@@ -58,7 +62,12 @@ export async function createSessionPass(env: LiveKitEnv, mode: SessionMode): Pro
   });
   // Joining this brand-new room automatically sends in the receptionist agent.
   at.roomConfig = new RoomConfiguration({
-    agents: [new RoomAgentDispatch({ agentName: env.agentName, metadata: JSON.stringify({ mode }) })],
+    agents: [
+      new RoomAgentDispatch({
+        agentName: env.agentName,
+        metadata: JSON.stringify(visitorInfo ? { mode, ...visitorInfo } : { mode }),
+      }),
+    ],
     maxParticipants: 3,
     emptyTimeout: 60,
     departureTimeout: 10,
