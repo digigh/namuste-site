@@ -33,7 +33,7 @@ export default function AgriculturePage() {
             <>A <span style={{ color: "var(--green)", fontWeight: 700 }}>calmer</span> helpline. A <span style={{ color: "var(--green)", fontWeight: 700 }}>faster</span> harvest.</>
           }
           trialBadge="AGRIBUSINESS LAUNCH OFFER"
-          trialHeading="Try the Agribusiness AI Platform Free for 1 Month"
+          trialHeading="Try the Agribusiness AI Platform Free for 7 Days"
           trialSubtext="Let Namusté answer farmer and dealer calls in their own language, quote live stock and prices, and log orders — zero hardware and setup in 2 minutes."
           trialPerks={["Vernacular Voice Support", "Live Stock & Price Quotes"]}
           trialIndustry="Agriculture & Rural Helplines"

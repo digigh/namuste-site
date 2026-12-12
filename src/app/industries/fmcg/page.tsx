@@ -33,7 +33,7 @@ export default function FmcgPage() {
             <>A <span style={{ color: "var(--green)", fontWeight: 700 }}>quieter</span> trade desk. A <span style={{ color: "var(--green)", fontWeight: 700 }}>faster</span> order cycle.</>
           }
           trialBadge="FMCG LAUNCH OFFER"
-          trialHeading="Try the FMCG AI Platform Free for 1 Month"
+          trialHeading="Try the FMCG AI Platform Free for 7 Days"
           trialSubtext="Let Namusté answer retailer and distributor calls, quote live stock and scheme validity, and log orders for your trade team — zero hardware and setup in 2 minutes."
           trialPerks={["Stock & Promotion Lookup", "Trade Desk Routing"]}
           trialIndustry="FMCG & Retail"

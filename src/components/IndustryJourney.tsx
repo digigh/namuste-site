@@ -129,7 +129,7 @@ export default function IndustryJourney({
               <div className="ij-trial-info">
                 <div className="ij-trial-badge-row">
                   <span className="ij-trial-badge">{trialBadge}</span>
-                  <span className="ij-trial-pill">1 MONTH FREE TRIAL</span>
+                  <span className="ij-trial-pill">7 DAY FREE TRIAL</span>
                 </div>
                 <h3 className="ij-trial-heading">{trialHeading}</h3>
                 <p className="ij-trial-subtext">{trialSubtext}</p>
@@ -145,7 +145,7 @@ export default function IndustryJourney({
               <div className="ij-trial-cta-col">
                 <LeadTrialTriggerButton className="ij-trial-cta-btn" industry={trialIndustry}>
                   <span className="ij-trial-btn-shine" />
-                  <span>Start 1-Month Free Trial</span>
+                  <span>Start 7-Day Free Trial</span>
                   <ArrowUpRight size={15} />
                 </LeadTrialTriggerButton>
                 <Link href="/pricing" className="ij-trial-pricing-link">

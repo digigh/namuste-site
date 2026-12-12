@@ -33,7 +33,7 @@ export default function PharmaceuticalsPage() {
             <>A <span style={{ color: "var(--green)", fontWeight: 700 }}>quieter</span> helpline. A <span style={{ color: "var(--green)", fontWeight: 700 }}>cleaner</span> audit trail.</>
           }
           trialBadge="PHARMA LAUNCH OFFER"
-          trialHeading="Try the Pharmaceuticals AI Platform Free for 1 Month"
+          trialHeading="Try the Pharmaceuticals AI Platform Free for 7 Days"
           trialSubtext="Let Namusté answer stockist and pharmacy calls, check SKU and batch availability, and log orders — zero hardware and setup in 2 minutes."
           trialPerks={["SKU & Batch Lookup", "Regulatory-Safe Escalation"]}
           trialIndustry="Pharmaceuticals"

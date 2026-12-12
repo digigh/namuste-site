@@ -75,7 +75,7 @@ export default function HeroVisualExact() {
               <span>DOCTORS &amp; CLINICS</span>
             </span>
             <span className="hero-chip-text">
-              Special Launch: <strong>1-Month Free Trial</strong> for Clinics
+              Special Launch: <strong>7-Day Free Trial</strong> for Clinics
             </span>
             <span className="hero-chip-cta">
               <span>Claim Free Trial</span>

@@ -340,7 +340,7 @@ export default function LeadTrialModal() {
                 <div className="lead-success-icon">
                   <Check size={28} strokeWidth={3} />
                 </div>
-                <h3 className="lead-success-title">Your 1-Month Free Trial is Activated! 🎉</h3>
+                <h3 className="lead-success-title">Your 7-Day Free Trial is Activated! 🎉</h3>
                 <p className="lead-success-desc">
                   Welcome to Namuste. We are redirecting you to your practice configuration dashboard...
                 </p>
@@ -360,7 +360,7 @@ export default function LeadTrialModal() {
                   </span>
                   <span className="lead-modal-tag lead-modal-tag-big">
                     <span className="lead-modal-tag-shine" />
-                    🎉 1 MONTH FREE TRIAL
+                    🎉 7 DAY FREE TRIAL
                   </span>
                 </div>
 
@@ -499,7 +499,7 @@ export default function LeadTrialModal() {
                       ) : (
                         <>
                           <Zap size={14} strokeWidth={2.5} />
-                          <span>Claim 1-Month Free Trial</span>
+                          <span>Claim 7-Day Free Trial</span>
                           <ArrowRight size={14} />
                         </>
                       )}

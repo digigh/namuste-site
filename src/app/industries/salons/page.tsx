@@ -40,7 +40,7 @@ export default function SalonsPage() {
             <>A <span style={{ color: "var(--green)", fontWeight: 700 }}>fuller</span> chart. A <span style={{ color: "var(--green)", fontWeight: 700 }}>calmer</span> front desk.</>
           }
           trialBadge="SALON LAUNCH OFFER"
-          trialHeading="Try the Salon AI Platform Free for 1 Month"
+          trialHeading="Try the Salon AI Platform Free for 7 Days"
           trialSubtext="Let Namusté answer service enquiries, book against your stylist calendar, and confirm over WhatsApp. Zero hardware and setup in 2 minutes."
           trialPerks={["Stylist Calendar Sync", "WhatsApp Confirmations"]}
           trialIndustry="Salons & Aesthetics"

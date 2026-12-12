@@ -33,7 +33,7 @@ export default function DistributionPage() {
             <>A <span style={{ color: "var(--green)", fontWeight: 700 }}>quieter</span> helpline. A <span style={{ color: "var(--green)", fontWeight: 700 }}>faster</span> dispatch.</>
           }
           trialBadge="DISTRIBUTOR LAUNCH OFFER"
-          trialHeading="Try the Distribution AI Platform Free for 1 Month"
+          trialHeading="Try the Distribution AI Platform Free for 7 Days"
           trialSubtext="Let Namusté answer dealer calls, check order and stock status, and route delivery questions — zero hardware and setup in 2 minutes."
           trialPerks={["Order Status Lookup", "Dealer Helpline Coverage"]}
           trialIndustry="Distribution & Wholesale"
