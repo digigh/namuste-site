@@ -31,6 +31,7 @@ const MENU: { label: string; href: string; children?: { label: string; href: str
   },
   { label: "Enterprise", href: "/enterprise" },
   { label: "Pricing", href: "/pricing" },
+  { label: "Blog", href: "/blog" },
   { label: "Trust & Governance", href: "/trust" },
 ];
 
