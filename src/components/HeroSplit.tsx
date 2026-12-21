@@ -572,9 +572,12 @@ export default function HeroSplit() {
             height: auto;
             transform: none;
             padding: 0 24px;
+            order: 2;
           }
           .hsplit-divider-line { width: auto; height: 1px; flex: 1; }
           .hsplit-divider-badge { margin: 0 14px; }
+          .hsplit-panel-pro { order: 1; }
+          .hsplit-panel-ent { order: 3; }
         }
       `}</style>
     </section>

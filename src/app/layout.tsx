@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import ThemeScript from "@/components/ThemeScript";
 import LeadTrialModal from "@/components/LeadTrialModal";
+import MobileTabBar from "@/components/MobileTabBar";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -100,6 +101,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* End Google Tag Manager (noscript) */}
         <LeadTrialModal />
         {children}
+        <MobileTabBar />
 
         {/* OpenAI (ChatGPT) Pixel */}
         <Script
