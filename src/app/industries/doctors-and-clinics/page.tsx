@@ -508,6 +508,9 @@ export default function DoctorsAndClinicsPage() {
           .dc-section-pad { padding: 60px 20px; }
           .dc-actions { flex-direction: column; align-items: stretch; }
           .clinic-photo-banner { height: 260px; }
+          .dc-trial-section { padding: 24px 16px 50px; }
+          .dc-trial-body { padding: 24px 20px; }
+          .dc-trial-info { min-width: 0; width: 100%; }
         }
       `}</style>
     </>

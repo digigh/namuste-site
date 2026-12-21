@@ -11,9 +11,9 @@ export const AI_DASH_CSS = `
           background: var(--surface); border: 1px solid var(--border);
           box-shadow: 0 1px 0 var(--overlay-1);
         }
-        .ai-dash-fields { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-        .ai-dash-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-        .ai-dash-field { display: flex; align-items: center; gap: 10px; }
+        .ai-dash-fields { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
+        .ai-dash-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
+        .ai-dash-field { display: flex; align-items: center; gap: 10px; min-width: 0; max-width: 100%; }
         .ai-field-label-group { display: flex; flex-direction: column; gap: 2px; }
         .ai-dash-field-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); white-space: nowrap; }
         .ai-live-pill-tag {
@@ -38,6 +38,7 @@ export const AI_DASH_CSS = `
           transition: all 0.18s ease;
           box-shadow: 0 2px 8px rgba(0,0,0,0.08);
           position: relative;
+          min-width: 0; max-width: 100%;
         }
         .ai-industry-btn:hover {
           border-color: var(--border-green);
@@ -56,9 +57,9 @@ export const AI_DASH_CSS = `
           background: var(--green-glow); color: var(--green);
           border: 1px solid rgba(34, 197, 94, 0.25);
         }
-        .ai-industry-info { display: flex; flex-direction: column; min-width: 0; }
-        .ai-industry-name { font-size: 12.5px; font-weight: 700; color: var(--text-ivory); white-space: nowrap; }
-        .ai-industry-hint { font-size: 10.5px; color: var(--text-muted); white-space: nowrap; }
+        .ai-industry-info { display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+        .ai-industry-name { font-size: 12.5px; font-weight: 700; color: var(--text-ivory); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .ai-industry-hint { font-size: 10.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .ai-industry-switch-pill {
           display: inline-flex; align-items: center; gap: 4px;
           padding: 4px 9px; border-radius: 999px;

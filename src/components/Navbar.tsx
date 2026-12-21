@@ -36,22 +36,10 @@ const MENU: { label: string; href: string; children?: { label: string; href: str
   { label: "Trust & Governance", href: "/trust" },
 ];
 
-function useCallTimer() {
-  const [seconds, setSeconds] = useState(0);
-  useEffect(() => {
-    const id = setInterval(() => setSeconds((s) => s + 1), 1000);
-    return () => clearInterval(id);
-  }, []);
-  const m = Math.floor(seconds / 60).toString().padStart(2, "0");
-  const s = (seconds % 60).toString().padStart(2, "0");
-  return `${m}:${s}`;
-}
-
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
-  const callTime = useCallTimer();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -126,23 +114,6 @@ export default function Navbar() {
             />
           </Link>
 
-          {/* Live call-timer readout — reinforces "always answering" instead of decorating with nothing */}
-          <div
-            className="nav-timer"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "8px",
-              fontFamily: "'SF Mono', 'Menlo', monospace",
-              fontSize: "12px",
-              letterSpacing: "0.06em",
-              color: "var(--text-muted)",
-            }}
-          >
-            <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "var(--green-luminous)", boxShadow: "0 0 8px var(--green-luminous)" }} className="nav-timer-dot" />
-            <span>CALL IN PROGRESS · {callTime}</span>
-          </div>
-
           <div style={{ display: "flex", alignItems: "center", gap: "14px", zIndex: 260 }}>
             <ThemeToggle />
             <Link
@@ -207,25 +178,6 @@ export default function Navbar() {
               overflowY: "auto",
             }}
           >
-            {/* giant faint background timestamp, echoes the call motif */}
-            <div
-              style={{
-                position: "absolute",
-                bottom: "-4vw",
-                right: "-2vw",
-                fontFamily: "'SF Mono', 'Menlo', monospace",
-                fontSize: "min(38vw, 420px)",
-                fontWeight: 700,
-                color: "var(--text-ivory)",
-                opacity: 0.035,
-                lineHeight: 1,
-                pointerEvents: "none",
-                userSelect: "none",
-              }}
-            >
-              {callTime}
-            </div>
-
             <div style={{ maxWidth: "1360px", margin: "0 auto", padding: "0 40px", position: "relative", zIndex: 1 }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "18px 0" }}>
                 <Link href="/" onClick={() => setMenuOpen(false)} style={{ textDecoration: "none", display: "flex", alignItems: "center" }}>
@@ -335,8 +287,6 @@ export default function Navbar() {
       </AnimatePresence>
 
       <style>{`
-        @keyframes navTimerPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-        .nav-timer-dot { animation: navTimerPulse 1.6s ease-in-out infinite; }
         .menu-item-link { transition: color 0.2s ease; }
         .menu-item-link:hover { color: var(--green) !important; }
 
@@ -449,7 +399,6 @@ export default function Navbar() {
           }
         }
         @media (max-width: 720px) {
-          .nav-timer { display: none !important; }
           .nav-cta { display: none !important; }
         }
       `}</style>

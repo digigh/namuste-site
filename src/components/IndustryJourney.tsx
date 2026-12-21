@@ -382,6 +382,9 @@ export default function IndustryJourney({
           .ij-section-pad { padding: 60px 20px; }
           .ij-actions { flex-direction: column; align-items: stretch; }
           .ij-photo-banner { height: 260px; }
+          .ij-trial-section { padding: 24px 16px 50px; }
+          .ij-trial-body { padding: 24px 20px; }
+          .ij-trial-info { min-width: 0; width: 100%; }
         }
       `}</style>
     </>

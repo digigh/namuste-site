@@ -215,6 +215,9 @@ export default function PricingClient() {
 
         {/* PRICING TABLE MATRIX (Theme-adaptive: Light & Dark) */}
         <div className="pr-table-container">
+          <div className="pr-table-swipe-hint">
+            Swipe to compare plans <ArrowRight size={13} />
+          </div>
           <div className="pr-table-scroll">
             <table className="pr-pricing-table">
               {/* TABLE HEADER WITH PLAN TIERS */}
@@ -774,10 +777,30 @@ export default function PricingClient() {
           margin-bottom: 72px;
           transition: background 0.3s ease, border-color 0.3s ease;
         }
+        .pr-table-swipe-hint {
+          display: none;
+        }
         .pr-table-scroll {
           width: 100%;
           overflow-x: auto;
           -webkit-overflow-scrolling: touch;
+        }
+        @media (max-width: 900px) {
+          .pr-table-swipe-hint {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border2);
+          }
+          .pr-table-scroll {
+            position: relative;
+            mask-image: linear-gradient(to right, black calc(100% - 28px), transparent 100%);
+            -webkit-mask-image: linear-gradient(to right, black calc(100% - 28px), transparent 100%);
+          }
         }
         .pr-pricing-table {
           width: 100%;
