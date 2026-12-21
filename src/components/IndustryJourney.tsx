@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, ArrowUpRight, CheckCircle2, ShieldAlert } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import LeadTrialTriggerButton from "@/components/LeadTrialTriggerButton";
@@ -161,8 +162,7 @@ export default function IndustryJourney({
       <section className="ij-section-pad" style={{ paddingBottom: 0, background: "var(--bg)" }}>
         <div className="ij-container-wide">
           <div className="ij-photo-banner">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={photoSrc} alt={photoLabel} />
+            <Image src={photoSrc} alt={photoLabel} fill sizes="(max-width: 900px) 100vw, 1200px" />
             <div className="ij-photo-scrim" />
             <div className="ij-photo-label">{photoLabel}</div>
           </div>

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
@@ -114,7 +115,15 @@ export default function Navbar() {
           }}
         >
           <Link href="/" style={{ textDecoration: "none", display: "flex", alignItems: "center", zIndex: 260 }}>
-            <img src="/logo.png" alt="Namuste" className="brand-logo" style={{ height: "32px", width: "auto", display: "block", objectFit: "contain" }} />
+            <Image
+              src="/logo.png"
+              alt="Namuste"
+              className="brand-logo"
+              width={189}
+              height={32}
+              priority
+              style={{ height: "32px", width: "auto", display: "block", objectFit: "contain" }}
+            />
           </Link>
 
           {/* Live call-timer readout — reinforces "always answering" instead of decorating with nothing */}
@@ -220,7 +229,14 @@ export default function Navbar() {
             <div style={{ maxWidth: "1360px", margin: "0 auto", padding: "0 40px", position: "relative", zIndex: 1 }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "18px 0" }}>
                 <Link href="/" onClick={() => setMenuOpen(false)} style={{ textDecoration: "none", display: "flex", alignItems: "center" }}>
-                  <img src="/logo.png" alt="Namuste" className="brand-logo" style={{ height: "32px", width: "auto", objectFit: "contain" }} />
+                  <Image
+                    src="/logo.png"
+                    alt="Namuste"
+                    className="brand-logo"
+                    width={189}
+                    height={32}
+                    style={{ height: "32px", width: "auto", objectFit: "contain" }}
+                  />
                 </Link>
                 <button
                   onClick={() => setMenuOpen(false)}

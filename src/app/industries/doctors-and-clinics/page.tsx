@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ClinicLiveAgent from "@/components/ClinicLiveAgent";
@@ -155,7 +156,12 @@ export default function DoctorsAndClinicsPage() {
               </h2>
             </div>
             <div className="clinic-photo-banner">
-              <img src="/industry-scenes/doctors-and-clinics.webp" alt="Doctors & Clinics" />
+              <Image
+                src="/industry-scenes/doctors-and-clinics.webp"
+                alt="Doctors & Clinics"
+                fill
+                sizes="(max-width: 900px) 100vw, 1200px"
+              />
               <div className="clinic-photo-scrim" />
               <div className="clinic-photo-label">Doctors & Clinics</div>
             </div>

@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -81,12 +82,16 @@ export default async function BlogPostPage({
           </div>
 
           {post.coverImage && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={cmsAssetUrl(post.coverImage.url)}
-              alt={post.coverImage.alt || post.title}
-              className="blog-post-cover"
-            />
+            <div className="blog-post-cover-wrap">
+              <Image
+                src={cmsAssetUrl(post.coverImage.url) || ""}
+                alt={post.coverImage.alt || post.title}
+                fill
+                sizes="(max-width: 800px) 100vw, 760px"
+                priority
+                className="blog-post-cover"
+              />
+            </div>
           )}
 
           <div className="blog-post-body">
@@ -151,11 +156,16 @@ export default async function BlogPostPage({
           font-family: 'SF Mono', 'Menlo', monospace;
           font-size: 12px; color: var(--text-dim);
         }
-        .blog-post-cover {
+        .blog-post-cover-wrap {
+          position: relative;
           width: 100%;
+          aspect-ratio: 16 / 9;
           border-radius: var(--radius-4xl, 20px);
           margin-bottom: 40px;
-          display: block;
+          overflow: hidden;
+        }
+        .blog-post-cover {
+          object-fit: cover;
         }
         .blog-post-body {
           font-size: 17px;

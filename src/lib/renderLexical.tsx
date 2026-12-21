@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { cmsAssetUrl, type LexicalNode } from "./cms";
 
 // Minimal, dependency-free renderer for Payload's Lexical JSON — covers the
@@ -73,9 +74,20 @@ function renderNode(node: LexicalNode, key: number): React.ReactNode {
     case "upload": {
       const media = typeof node.value === "object" ? node.value : null;
       if (!media?.url) return null;
+      const src = cmsAssetUrl(media.url);
+      if (!src) return null;
+      if (media.mimeType?.startsWith("video/")) {
+        return <video key={key} src={src} controls style={{ width: "100%", borderRadius: 14, margin: "10px 0 24px" }} />;
+      }
       return (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img key={key} src={cmsAssetUrl(media.url)} alt={media.alt || ""} loading="lazy" />
+        <Image
+          key={key}
+          src={src}
+          alt={media.alt || ""}
+          width={media.width || 1200}
+          height={media.height || 675}
+          style={{ width: "100%", height: "auto" }}
+        />
       );
     }
     default:

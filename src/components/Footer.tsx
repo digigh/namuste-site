@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { ShieldCheck, Mail, MapPin, ArrowUpRight, Stethoscope } from "lucide-react";
 import { openLeadModal } from "@/lib/openLeadModal";
 
@@ -61,10 +62,12 @@ export default function Footer() {
                 marginBottom: "18px",
               }}
             >
-              <img
+              <Image
                 src="/logo.png"
                 alt="Namuste"
                 className="brand-logo"
+                width={237}
+                height={40}
                 style={{
                   height: "40px",
                   width: "auto",

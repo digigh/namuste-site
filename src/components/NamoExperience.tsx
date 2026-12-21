@@ -21,6 +21,7 @@
 // working voice/chat agent underneath (unchanged).
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion, useMotionValue } from "framer-motion";
 import {
   Stethoscope, Scissors, Sprout, Mic, MicOff, PhoneOff, Send, ChevronDown, Tag,
@@ -539,7 +540,15 @@ export default function NamoExperience() {
       <Starfield />
 
       <div className="namo-hud-bar">
-        <img src="/logo.png" alt="Namuste" className="brand-logo" style={{ height: "36px", width: "auto", objectFit: "contain" }} />
+        <Image
+          src="/logo.png"
+          alt="Namuste"
+          className="brand-logo"
+          width={213}
+          height={36}
+          priority
+          style={{ height: "36px", width: "auto", objectFit: "contain" }}
+        />
         <span className="namo-live-badge">
           <span className="namo-live-dot" />
           Agent Live

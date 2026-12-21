@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import {
@@ -754,8 +755,7 @@ function TiltImage({ src, alt }: { src: string; alt: string }) {
         className="hsplit-option-image-tilt"
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt={alt} />
+        <Image src={src} alt={alt} fill sizes="(max-width: 768px) 100vw, 400px" />
         <div className="hsplit-option-image-scrim" />
         <motion.div className="hsplit-option-image-shine" style={{ backgroundPosition: shinePos }} />
       </motion.div>

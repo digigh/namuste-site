@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -44,11 +45,12 @@ export default async function BlogIndexPage() {
                 <Link key={post.id} href={`/blog/${post.slug}`} className="blog-card">
                   <div className="blog-card-image-wrap">
                     {post.coverImage ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={cmsAssetUrl(post.coverImage.url)}
+                      <Image
+                        src={cmsAssetUrl(post.coverImage.url) || ""}
                         alt={post.coverImage.alt || post.title}
                         className="blog-card-image"
+                        fill
+                        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 380px"
                       />
                     ) : (
                       <div className="blog-card-image-fallback" />

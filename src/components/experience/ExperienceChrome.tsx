@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 
 const NAV_LINKS = [
@@ -33,7 +34,7 @@ export function ExperienceNav() {
     <header className={`exp-nav ${scrolled || menuOpen ? "is-scrolled" : ""}`}>
       <div className="exp-nav-inner">
         <Link href="/experience" className="exp-nav-logo">
-          <img src="/logo.png" alt="Namusté" className="brand-logo" />
+          <Image src="/logo.png" alt="Namusté" className="brand-logo" width={166} height={28} priority />
         </Link>
         <nav className="exp-nav-links">
           {NAV_LINKS.map((l) => (
