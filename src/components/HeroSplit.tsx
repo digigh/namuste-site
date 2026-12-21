@@ -87,11 +87,12 @@ export default function HeroSplit() {
                   <PanelPitch
                     key="pro-pitch"
                     kickerIcon={<Users size={14} />}
-                    kickerLabel="FOR PROFESSIONALS"
+                    kickerLabel="For Professionals"
                     title={<>Your business never <span className="hsplit-accent-pro">misses a call.</span></>}
                     sub="Doctors, dentists, salons, distributors — Namusté answers, books, and confirms appointments, around the clock."
                     ctaLabel="Start Free Trial"
                     accent="pro"
+                    photoSrc="/hero-assets/doctor-card.jpg"
                     onExpand={() => expand("pro")}
                   />
                 )}
@@ -122,11 +123,12 @@ export default function HeroSplit() {
                   <PanelPitch
                     key="ent-pitch"
                     kickerIcon={<Building2 size={14} />}
-                    kickerLabel="FOR ENTERPRISES"
+                    kickerLabel="For Enterprises"
                     title={<>Your operations never <span className="hsplit-accent-ent">go quiet.</span></>}
                     sub="Agribusiness, FMCG, and pharma teams — Namusté handles enquiries at scale, in every language your customers speak."
                     ctaLabel="Book a Demo"
                     accent="ent"
+                    photoSrc="/hero-assets/enterprise-card.jpg"
                     onExpand={() => expand("ent")}
                   />
                 )}
@@ -199,6 +201,7 @@ export default function HeroSplit() {
         .hsplit-panel:not(.is-expanded):hover::after { opacity: 1; transform: translateY(-50%) scale(1); }
 
         .hsplit-panel-inner { position: relative; z-index: 1; max-width: 480px; width: 100%; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .hsplit-mobile-photo { display: none; }
         .hsplit-panel-inner[role="button"] { cursor: pointer; }
         .hsplit-panel-inner[role="button"]:focus-visible { outline: 2px solid var(--green); outline-offset: 6px; border-radius: 12px; }
         .hsplit-panel:not(.is-expanded):hover .hsplit-panel-inner { transform: translateY(-4px); }
@@ -554,30 +557,84 @@ export default function HeroSplit() {
 
         @media (max-width: 900px) {
           .hsplit-section { padding-top: 76px; min-height: auto; }
-          .hsplit-grid { flex-direction: column; }
-          .hsplit-panel { padding: 48px 24px; justify-content: center !important; }
+          .hsplit-grid { flex-direction: column; gap: 14px; padding: 0 16px 20px; }
+          .hsplit-options-grid { grid-template-columns: 1fr; }
+          .hsplit-divider { display: none; }
+          .hsplit-panel-pro { order: 1; }
+          .hsplit-panel-ent { order: 2; }
+
+          .hsplit-panel {
+            padding: 24px;
+            justify-content: flex-start !important;
+            border-radius: 24px;
+            min-height: 320px;
+          }
+          .hsplit-panel::after { display: none; }
+          .hsplit-panel-pro { background: linear-gradient(160deg, #E3F3E6 0%, #BFE4C6 100%); }
+          .hsplit-panel-ent { background: linear-gradient(160deg, #E7E3F4 0%, #C9BEE8 100%); }
+
+          .hsplit-mobile-photo {
+            display: block;
+            position: absolute;
+            inset: 0;
+            -webkit-mask-image: linear-gradient(100deg, transparent 0%, transparent 42%, black 68%);
+            mask-image: linear-gradient(100deg, transparent 0%, transparent 42%, black 68%);
+          }
+
           .hsplit-panel-inner,
           .hsplit-panel-pro .hsplit-panel-inner,
           .hsplit-panel-ent .hsplit-panel-inner {
             text-align: left !important;
             margin: 0 !important;
-            max-width: 100%;
+            max-width: 72%;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
           }
-          .hsplit-panel-pro .hsplit-kicker { flex-direction: row; }
-          .hsplit-options-grid { grid-template-columns: 1fr; }
-          .hsplit-divider {
-            position: static;
-            flex-direction: row;
-            width: 100%;
-            height: auto;
-            transform: none;
-            padding: 0 24px;
-            order: 2;
+
+          .hsplit-kicker, .hsplit-panel-pro .hsplit-kicker {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            background: none !important;
+            box-shadow: none !important;
+            padding: 0;
+            border-radius: 0;
+            gap: 10px;
+            margin-bottom: 14px;
           }
-          .hsplit-divider-line { width: auto; height: 1px; flex: 1; }
-          .hsplit-divider-badge { margin: 0 14px; }
-          .hsplit-panel-pro { order: 1; }
-          .hsplit-panel-ent { order: 3; }
+          .hsplit-kicker-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.75);
+            color: #0b0f0d;
+          }
+          .hsplit-kicker-ent .hsplit-kicker-icon { background: rgba(11, 15, 13, 0.85); color: #fff; }
+          .hsplit-kicker-label {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: none;
+            letter-spacing: 0;
+            color: rgba(11, 15, 13, 0.65);
+          }
+
+          .hsplit-title { font-size: 24px; color: #0b0f0d; margin-bottom: 0; }
+          .hsplit-accent-ent { color: #0b0f0d; }
+          .hsplit-sub { display: none; }
+
+          .hsplit-cta-underline { display: none; }
+          .hsplit-cta-arrow-circle { width: 46px; height: 46px; }
+
+          .hsplit-options-heading { color: #0b0f0d; }
+          .hsplit-back { color: rgba(11, 15, 13, 0.6); }
+          .hsplit-back:hover { color: #0b0f0d; }
+          .hsplit-curating { color: rgba(11, 15, 13, 0.6); }
         }
       `}</style>
     </section>
@@ -591,6 +648,7 @@ function PanelPitch({
   sub,
   ctaLabel,
   accent,
+  photoSrc,
   onExpand,
 }: {
   kickerIcon: React.ReactNode;
@@ -599,41 +657,47 @@ function PanelPitch({
   sub: string;
   ctaLabel: string;
   accent: Accent;
+  photoSrc: string;
   onExpand: () => void;
 }) {
   // Only one <h1> per page: the Professionals panel carries it since clinics
   // are the primary sold product; Enterprises renders as an <h2>.
   const Heading = accent === "pro" ? "h1" : "h2";
   return (
-    <motion.div
-      className="hsplit-panel-inner"
-      role="button"
-      tabIndex={0}
-      onClick={onExpand}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          onExpand();
-        }
-      }}
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -8 }}
-      transition={{ duration: 0.3, ease: EASE }}
-    >
-      <span className={`hsplit-kicker hsplit-kicker-${accent}`}>
-        {kickerIcon}
-        {kickerLabel}
-      </span>
-      <Heading className="hsplit-title">{title}</Heading>
-      <p className="hsplit-sub">{sub}</p>
-      <span className={`hsplit-cta hsplit-cta-${accent}`}>
-        <span className="hsplit-cta-underline">{ctaLabel}</span>
-        <span className="hsplit-cta-arrow-circle">
-          <ArrowRight size={16} />
+    <>
+      <div className="hsplit-mobile-photo" aria-hidden>
+        <Image src={photoSrc} alt="" fill sizes="60vw" style={{ objectFit: "cover" }} />
+      </div>
+      <motion.div
+        className="hsplit-panel-inner"
+        role="button"
+        tabIndex={0}
+        onClick={onExpand}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onExpand();
+          }
+        }}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -8 }}
+        transition={{ duration: 0.3, ease: EASE }}
+      >
+        <span className={`hsplit-kicker hsplit-kicker-${accent}`}>
+          <span className="hsplit-kicker-icon">{kickerIcon}</span>
+          <span className="hsplit-kicker-label">{kickerLabel}</span>
         </span>
-      </span>
-    </motion.div>
+        <Heading className="hsplit-title">{title}</Heading>
+        <p className="hsplit-sub">{sub}</p>
+        <span className={`hsplit-cta hsplit-cta-${accent}`}>
+          <span className="hsplit-cta-underline">{ctaLabel}</span>
+          <span className="hsplit-cta-arrow-circle">
+            <ArrowRight size={16} />
+          </span>
+        </span>
+      </motion.div>
+    </>
   );
 }
 
