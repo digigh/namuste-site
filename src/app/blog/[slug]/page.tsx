@@ -7,6 +7,8 @@ import BlogCommentForm from "@/components/BlogCommentForm";
 import { getPostBySlug, getApprovedComments, getPosts, cmsAssetUrl, isPreviewAuthorized } from "@/lib/cms";
 import { RenderLexical } from "@/lib/renderLexical";
 
+export const dynamic = "force-dynamic";
+
 export async function generateStaticParams() {
   const posts = await getPosts();
   return posts.map((post) => ({ slug: post.slug }));
