@@ -383,8 +383,11 @@ export default function IndustryJourney({
           .ij-actions { flex-direction: column; align-items: stretch; }
           .ij-photo-banner { height: 260px; }
           .ij-trial-section { padding: 24px 16px 50px; }
-          .ij-trial-body { padding: 24px 20px; }
-          .ij-trial-info { min-width: 0; width: 100%; }
+          .ij-trial-body { padding: 24px 20px; flex-direction: column; align-items: stretch; }
+          .ij-trial-info { flex: 1 1 auto; min-width: 0; width: 100%; }
+          .ij-trial-heading { font-size: 20px; }
+          .ij-trial-perks-row { gap: 10px; }
+          .ij-trial-cta-col { width: 100%; }
         }
       `}</style>
     </>

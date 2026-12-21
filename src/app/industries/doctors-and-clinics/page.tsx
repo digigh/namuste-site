@@ -509,8 +509,11 @@ export default function DoctorsAndClinicsPage() {
           .dc-actions { flex-direction: column; align-items: stretch; }
           .clinic-photo-banner { height: 260px; }
           .dc-trial-section { padding: 24px 16px 50px; }
-          .dc-trial-body { padding: 24px 20px; }
-          .dc-trial-info { min-width: 0; width: 100%; }
+          .dc-trial-body { padding: 24px 20px; flex-direction: column; align-items: stretch; }
+          .dc-trial-info { flex: 1 1 auto; min-width: 0; width: 100%; }
+          .dc-trial-heading { font-size: 20px; }
+          .dc-trial-perks-row { gap: 10px; }
+          .dc-trial-cta-col { width: 100%; }
         }
       `}</style>
     </>
