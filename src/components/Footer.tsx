@@ -107,9 +107,12 @@ export default function Footer() {
                   Doctors & Clinics
                 </Link>
               </li>
+              <li><Link href="/industries/salons" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Salons</Link></li>
               <li><Link href="/industries/professional-services" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Professional Services</Link></li>
               <li><Link href="/industries/distribution" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Distribution & Field</Link></li>
               <li><Link href="/industries/agriculture" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Agriculture & Rural</Link></li>
+              <li><Link href="/industries/fmcg" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>FMCG & Retail</Link></li>
+              <li><Link href="/industries/pharmaceuticals" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Pharmaceuticals</Link></li>
               <li><Link href="/industries/education" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Education & Admissions</Link></li>
               <li><Link href="/industries/research" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Research & Surveys</Link></li>
             </ul>
@@ -124,6 +127,7 @@ export default function Footer() {
               <li><Link href="/enterprise" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Enterprise Groups</Link></li>
               <li><Link href="/use-cases" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Universal Use Cases</Link></li>
               <li><Link href="/pricing" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Transparent Pricing</Link></li>
+              <li><Link href="/blog" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Blog</Link></li>
               <li><Link href="/responsible-ai" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Responsible AI Policy</Link></li>
             </ul>
           </div>
