@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Education & Admissions AI Assistant — Namuste",
   description:
     "AI-driven admissions counselling, campus tour scheduling, and eligibility checks for schools, colleges, and academies.",
+  alternates: { canonical: "/industries/education" },
 };
 
 export default function EducationPage() {

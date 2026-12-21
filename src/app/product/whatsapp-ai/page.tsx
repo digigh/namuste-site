@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Official WhatsApp AI Automation & Workflows — Namuste",
   description:
     "Turn WhatsApp into an intelligent 24/7 self-service counter. Dispatch appointment confirmations, PDFs, payment links, and interactive catalogs automatically.",
+  alternates: { canonical: "/product/whatsapp-ai" },
 };
 
 export default function WhatsAppAIPage() {

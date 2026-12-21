@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Agent Live — talk to our AI receptionist | Namuste",
   description:
     "Agent Live: talk or chat with Namuste's live AI receptionist for clinics, salons, and agri inputs — book an appointment or ask a question, right here.",
+  alternates: { canonical: "/agent-live" },
 };
 
 export default function AgentLivePage() {

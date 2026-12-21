@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Multilingual Voice AI Engine — Namuste",
   description:
     "Namuste Voice AI handles inbound telephone calls, qualifies callers, resolves FAQs, books appointments, and routes transfers with sub-second human cadence.",
+  alternates: { canonical: "/product/voice-ai" },
 };
 
 export default function VoiceAIPage() {

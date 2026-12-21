@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Multilingual Voice & Chat Survey Agent — Namuste",
   description:
     "Structured multilingual voice and chat surveys at scale with verified data capture — for market research, field studies, and large-scale polling.",
+  alternates: { canonical: "/industries/research" },
 };
 
 export default function ResearchPage() {

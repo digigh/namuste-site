@@ -29,6 +29,7 @@ export async function generateMetadata({
   return {
     title: `${post.title} — Namusté Blog`,
     description: post.excerpt,
+    alternates: { canonical: `/blog/${slug}` },
     openGraph: post.coverImage ? { images: [{ url: cmsAssetUrl(post.coverImage.url) || "" }] } : undefined,
   };
 }

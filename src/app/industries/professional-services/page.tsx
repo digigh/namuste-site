@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Professional Services AI Client Intake — Namuste",
   description:
     "AI-assisted client intake and scheduling for lawyers, accountants, architects, and consultants — captures enquiries and books consultations 24/7.",
+  alternates: { canonical: "/industries/professional-services" },
 };
 
 export default function ProfessionalServicesPage() {

@@ -6,12 +6,10 @@ const SITE_URL = "https://namuste.com";
 
 const STATIC_ROUTES: Array<{ path: string; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"]; priority: number }> = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
-  { path: "/platform", changeFrequency: "monthly", priority: 0.8 },
   { path: "/product", changeFrequency: "monthly", priority: 0.8 },
   { path: "/product/voice-ai", changeFrequency: "monthly", priority: 0.7 },
   { path: "/product/web-ai", changeFrequency: "monthly", priority: 0.7 },
   { path: "/product/whatsapp-ai", changeFrequency: "monthly", priority: 0.7 },
-  { path: "/solutions", changeFrequency: "monthly", priority: 0.7 },
   { path: "/how-it-works", changeFrequency: "monthly", priority: 0.7 },
   { path: "/pricing", changeFrequency: "monthly", priority: 0.8 },
   { path: "/use-cases", changeFrequency: "monthly", priority: 0.6 },

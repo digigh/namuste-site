@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Website Concierge & Conversational Lead Assistant — Namuste",
   description:
     "Engage website visitors instantly. Guide potential clients to relevant services, answer technical FAQs, and book qualified discovery calls 24/7.",
+  alternates: { canonical: "/product/web-ai" },
 };
 
 export default function WebAIPage() {

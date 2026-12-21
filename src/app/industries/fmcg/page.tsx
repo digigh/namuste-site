@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "FMCG & Retail Trade AI Assistant — Namuste",
   description:
     "Namuste answers retailer and distributor calls on stock, pricing, and promotions at FMCG call volumes — in every regional language your trade network speaks.",
+  alternates: { canonical: "/industries/fmcg" },
 };
 
 export default function FmcgPage() {

@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   title: "AI Receptionist & Booking Assistant for Salons — Namuste",
   description:
     "Namuste answers salon calls 24/7, books against your stylist calendar, confirms over WhatsApp, and quotes your service menu — so walk-ins and the phone never compete for the same receptionist.",
+  alternates: { canonical: "/industries/salons" },
 };
 
 export default function SalonsPage() {

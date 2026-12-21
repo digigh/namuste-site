@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Blog — Namusté",
   description:
     "Ideas, playbooks and updates on AI voice and chat receptionists for clinics, salons, distributors and more.",
+  alternates: { canonical: "/blog" },
 };
 
 function formatDate(iso?: string) {

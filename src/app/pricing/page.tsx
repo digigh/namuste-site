@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Transparent Pricing & Plans — Namuste",
   description:
     "Explore transparent pricing for Namuste AI Voice and Chat Assistants. Predictable monthly subscriptions with pay-as-you-go usage.",
+  alternates: { canonical: "/pricing" },
 };
 
 export default function PricingPage() {

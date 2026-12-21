@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Pharmaceuticals & Stockist AI Assistant — Namuste",
   description:
     "Namuste answers pharmacy and stockist calls on SKU availability, batch and scheme queries, and routes anything regulatory straight to your trade desk — around the clock.",
+  alternates: { canonical: "/industries/pharmaceuticals" },
 };
 
 export default function PharmaceuticalsPage() {

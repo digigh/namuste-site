@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Distribution & Field Teams AI Assistant — Namuste",
   description:
     "Voice and chat support for order status, dealer helplines, and delivery tracking across distribution networks and field teams — Namuste answers every call, around the clock.",
+  alternates: { canonical: "/industries/distribution" },
 };
 
 export default function DistributionPage() {

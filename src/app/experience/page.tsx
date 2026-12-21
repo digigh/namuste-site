@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   description:
     "A preview of the next-generation Namusté AI experience: an immersive, cinematic look at Namusté's voice and chat workforce for professionals and enterprises.",
   robots: { index: false, follow: false },
+  alternates: { canonical: "/experience" },
 };
 
 export default function Page() {

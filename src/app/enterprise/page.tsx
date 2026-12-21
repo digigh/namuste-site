@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   title: "AI Voice & Chat for Enterprise Conglomerates & Multi-Brand Groups — Namuste",
   description:
     "Deploy specialised AI assistants across subsidiary companies, brands, and business units while keeping governance, data privacy, and executive intelligence unified.",
+  alternates: { canonical: "/enterprise" },
 };
 
 const PILLARS = [

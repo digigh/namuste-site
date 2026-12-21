@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   title: "Universal AI Assistant Use Cases — Namuste",
   description:
     "Explore universal conversational workflows: AI Receptionist, Lead Qualification, 24/7 Support, Survey Agent, Helplines, and Automated Follow-up.",
+  alternates: { canonical: "/use-cases" },
 };
 
 const USE_CASES = [

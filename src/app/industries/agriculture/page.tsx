@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Agriculture & Rural Commerce AI Assistant — Namuste",
   description:
     "Multilingual voice and chat support for farmers, dealers, and rural commerce — crop advisory, dealer orders, and field survey assistance in Hindi, Bengali, and more.",
+  alternates: { canonical: "/industries/agriculture" },
 };
 
 export default function AgriculturePage() {

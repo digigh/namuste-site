@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Book a Demo & Experience Namuste — Tailored AI Consultation",
   description:
     "Schedule an interactive live demonstration of Namuste AI Voice & Chat Assistants tailored to your clinic, practice, or enterprise communication workflows.",
+  alternates: { canonical: "/contact" },
 };
 
 const GUARANTEES = [

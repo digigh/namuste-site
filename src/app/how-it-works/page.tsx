@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "How Namuste Works — 7-Step Deployment Blueprint",
   description:
     "From workflow selection and knowledge ingestion to channel connection, live testing, and continuous learning — explore the end-to-end Namuste implementation roadmap.",
+  alternates: { canonical: "/how-it-works" },
 };
 
 const STEPS = [

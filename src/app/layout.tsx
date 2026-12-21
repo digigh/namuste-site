@@ -37,6 +37,7 @@ export const metadata: Metadata = {
       "facebook-domain-verification": "4j116jf3okw1x4p3x0qm86ihthhwyr",
     },
   },
+  alternates: { canonical: "/" },
 };
 
 export const viewport: Viewport = {

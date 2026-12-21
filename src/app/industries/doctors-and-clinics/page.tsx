@@ -26,6 +26,7 @@ export const metadata: Metadata = {
   title: "AI Receptionist & Appointment Assistant for Doctors & Clinics — Namuste",
   description:
     "Namuste answers patient calls 24/7, coordinates doctor appointments, handles clinic FAQs, and automates pre-visit instructions so your front-desk can focus on in-person care.",
+  alternates: { canonical: "/industries/doctors-and-clinics" },
 };
 
 const CAPABILITIES = [

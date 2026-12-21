@@ -6,6 +6,7 @@ import { ExperienceShell, TiltCard } from "@/components/experience/ExperienceChr
 export const metadata: Metadata = {
   title: "Namusté — Enterprises Experience",
   robots: { index: false, follow: false },
+  alternates: { canonical: "/experience/enterprises" },
 };
 
 const CARDS = [

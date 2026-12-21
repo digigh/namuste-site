@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Namuste Platform Architecture — One Intelligence Layer for Voice & Chat",
   description:
     "Explore the Namuste platform: configure custom knowledge, orchestrate multi-turn conversations, automate calendar & CRM workflows, and hand off seamlessly to human teams.",
+  alternates: { canonical: "/product" },
 };
 
 const MODULES = [
