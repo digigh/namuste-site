@@ -597,6 +597,9 @@ function PanelPitch({
   accent: Accent;
   onExpand: () => void;
 }) {
+  // Only one <h1> per page: the Professionals panel carries it since clinics
+  // are the primary sold product; Enterprises renders as an <h2>.
+  const Heading = accent === "pro" ? "h1" : "h2";
   return (
     <motion.div
       className="hsplit-panel-inner"
@@ -618,7 +621,7 @@ function PanelPitch({
         {kickerIcon}
         {kickerLabel}
       </span>
-      <h1 className="hsplit-title">{title}</h1>
+      <Heading className="hsplit-title">{title}</Heading>
       <p className="hsplit-sub">{sub}</p>
       <span className={`hsplit-cta hsplit-cta-${accent}`}>
         <span className="hsplit-cta-underline">{ctaLabel}</span>

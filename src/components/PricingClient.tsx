@@ -135,6 +135,20 @@ export default function PricingClient() {
 
   return (
     <div className="pr-page-wrap">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: FAQS.map((item) => ({
+              "@type": "Question",
+              name: item.q,
+              acceptedAnswer: { "@type": "Answer", text: item.a },
+            })),
+          }),
+        }}
+      />
       {/* Top Ambient Glow */}
       <div className="pr-ambient-top" aria-hidden="true" />
 
@@ -493,19 +507,13 @@ export default function PricingClient() {
                     <span>{item.q}</span>
                     <ChevronDown size={18} className="pr-faq-chevron" />
                   </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.22, ease: "easeInOut" }}
-                        style={{ overflow: "hidden" }}
-                      >
-                        <p className="pr-faq-answer">{item.a}</p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  <motion.div
+                    animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
+                    transition={{ duration: 0.22, ease: "easeInOut" }}
+                    style={{ overflow: "hidden" }}
+                  >
+                    <p className="pr-faq-answer">{item.a}</p>
+                  </motion.div>
                 </div>
               );
             })}

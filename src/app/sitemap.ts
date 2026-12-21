@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { INDUSTRIES, PROFESSIONS } from "@/lib/experienceSimulations";
 import { getPosts } from "@/lib/cms";
 
-const SITE_URL = "https://namuste.com";
+const SITE_URL = "https://www.namuste.com";
 
 const STATIC_ROUTES: Array<{ path: string; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"]; priority: number }> = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
