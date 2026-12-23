@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { captureLead } from "@/lib/leadsCapture";
 
 export async function POST(req: NextRequest) {
   try {
@@ -15,6 +16,19 @@ export async function POST(req: NextRequest) {
       userAgent: req.headers.get("user-agent") || "unknown",
       receivedAt: new Date().toISOString(),
     };
+
+    captureLead({
+      source: "trial_popup",
+      fullName: body?.fullName || "",
+      email: body?.email,
+      phone: body?.phone,
+      industry: body?.industry,
+      status: body?.status,
+      pageUrl: body?.pageUrl,
+      userAgent: payload.userAgent,
+      ip: payload.ip,
+      raw: payload,
+    });
 
     // Forward to remote webhook
     try {

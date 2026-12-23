@@ -5,8 +5,6 @@ import { CheckCircle2, ArrowRight, ArrowLeft, Phone, MessageSquare, Globe } from
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
-const WEBHOOK_URL = "https://aiautomation.digicides.com/webhook/namuste-form";
-
 const industries = [
   "Doctors & Clinics (Flagship)",
   "Professional Services (Law, Accounting, Advisory)",
@@ -129,24 +127,13 @@ export default function DemoBookingWizard() {
     };
 
     try {
-      await fetch(WEBHOOK_URL, {
+      await fetch("/api/contact-lead", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
     } catch (e) {
-      try {
-        await fetch(WEBHOOK_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain" },
-          body: JSON.stringify(payload),
-        });
-      } catch (err) {
-        // silent fallback
-      }
+      // silent fallback — the lead is still shown as submitted to the user
     }
 
     setStatus("success");
