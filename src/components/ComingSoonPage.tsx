@@ -1,9 +1,11 @@
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ArrowLeft, Construction } from "lucide-react";
 
-export default function ComingSoonPage({ label }: { label: string }) {
+export default async function ComingSoonPage({ label }: { label: string }) {
+  const t = await getTranslations("ComingSoonPage");
   return (
     <>
       <Navbar />
@@ -12,18 +14,15 @@ export default function ComingSoonPage({ label }: { label: string }) {
           <span className="cs-icon">
             <Construction size={22} />
           </span>
-          <span className="cs-tag">COMING SOON</span>
+          <span className="cs-tag">{t("comingSoon")}</span>
           <h1 className="cs-title">{label}</h1>
-          <p className="cs-desc">
-            We&rsquo;re still tuning this experience before it&rsquo;s ready to show. Check back
-            soon, or explore what&rsquo;s already live today.
-          </p>
+          <p className="cs-desc">{t("description")}</p>
           <div className="cs-actions">
             <Link href="/industries/agriculture" className="cs-btn-primary">
-              See the Agribusiness Experience
+              {t("seeAgribusiness")}
             </Link>
             <Link href="/" className="cs-btn-secondary">
-              <ArrowLeft size={14} /> Back to Home
+              <ArrowLeft size={14} /> {t("backHome")}
             </Link>
           </div>
         </div>

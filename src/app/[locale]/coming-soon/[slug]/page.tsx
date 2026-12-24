@@ -1,19 +1,23 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import ComingSoonPage from "@/components/ComingSoonPage";
 
-const LABELS: Record<string, string> = {
-  fmcg: "FMCG & Retail",
-  pharmaceuticals: "Pharmaceuticals",
+const SLUGS = ["fmcg", "pharmaceuticals"] as const;
+const LABEL_KEYS: Record<string, string> = {
+  fmcg: "fmcgRetail",
+  pharmaceuticals: "pharmaceuticals",
 };
 
 export function generateStaticParams() {
-  return Object.keys(LABELS).map((slug) => ({ slug }));
+  return SLUGS.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const label = LABELS[slug] ?? "This experience";
+  const t = await getTranslations("Footer");
+  const key = LABEL_KEYS[slug];
+  const label = key ? t(key) : "This experience";
   return {
     title: `${label} — Coming Soon — Namuste`,
     robots: { index: false, follow: false },
@@ -23,7 +27,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const label = LABELS[slug];
-  if (!label) notFound();
-  return <ComingSoonPage label={label} />;
+  const key = LABEL_KEYS[slug];
+  if (!key) notFound();
+  const t = await getTranslations("Footer");
+  return <ComingSoonPage label={t(key)} />;
 }

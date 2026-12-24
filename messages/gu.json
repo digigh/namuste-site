@@ -699,5 +699,11 @@
     "bodyPlaceholder": "Write a comment…",
     "submitting": "Submitting…",
     "postComment": "Post comment"
+  },
+  "ComingSoonPage": {
+    "comingSoon": "COMING SOON",
+    "description": "We're still tuning this experience before it's ready to show. Check back soon, or explore what's already live today.",
+    "seeAgribusiness": "See the Agribusiness Experience",
+    "backHome": "Back to Home"
   }
 }
