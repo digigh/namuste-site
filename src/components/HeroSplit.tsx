@@ -2,7 +2,8 @@
 
 import React, { useRef, useState } from "react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { useRouter } from "@/i18n/navigation";
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import {
   ArrowRight,
@@ -24,8 +25,8 @@ type Accent = "pro" | "ent";
 
 type Option = {
   key: string;
-  label: string;
-  desc: string;
+  labelKey: string;
+  descKey: string;
   icon: LucideIcon;
   image: string;
   href: string;
@@ -35,18 +36,19 @@ type Option = {
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 const PRO_OPTIONS: Option[] = [
-  { key: "doctor", label: "Clinic", desc: "Patient calls, appointment booking, confirmations.", icon: Stethoscope, image: "/industry-scenes/doctors-and-clinics.webp", href: "/industries/doctors-and-clinics" },
-  { key: "salon", label: "Salon", desc: "Service enquiries, slot booking, reminders.", icon: Scissors, image: "/industry-scenes/salons.webp", href: "/industries/salons" },
-  { key: "distributor", label: "Distributorship", desc: "Stock checks, order capture, dispatch updates.", icon: Truck, image: "/industry-scenes/distribution.webp", href: "/industries/distribution" },
+  { key: "doctor", labelKey: "optionDoctorLabel", descKey: "optionDoctorDesc", icon: Stethoscope, image: "/industry-scenes/doctors-and-clinics.webp", href: "/industries/doctors-and-clinics" },
+  { key: "salon", labelKey: "optionSalonLabel", descKey: "optionSalonDesc", icon: Scissors, image: "/industry-scenes/salons.webp", href: "/industries/salons" },
+  { key: "distributor", labelKey: "optionDistributorLabel", descKey: "optionDistributorDesc", icon: Truck, image: "/industry-scenes/distribution.webp", href: "/industries/distribution" },
 ];
 
 const ENT_OPTIONS: Option[] = [
-  { key: "agribusiness", label: "Agribusiness", desc: "Grower enquiries, field-team routing.", icon: Sprout, image: "/industry-scenes/agriculture.webp", href: "/industries/agriculture" },
-  { key: "fmcg", label: "FMCG", desc: "Retailer & distributor coordination at scale.", icon: ShoppingBasket, image: "/industry-scenes/fmcg.webp", href: "/coming-soon/fmcg", comingSoon: true },
-  { key: "pharma", label: "Pharmaceuticals", desc: "Stockist enquiries, regional trade-desk routing.", icon: Pill, image: "/industry-scenes/pharmaceuticals.webp", href: "/coming-soon/pharmaceuticals", comingSoon: true },
+  { key: "agribusiness", labelKey: "optionAgribusinessLabel", descKey: "optionAgribusinessDesc", icon: Sprout, image: "/industry-scenes/agriculture.webp", href: "/industries/agriculture" },
+  { key: "fmcg", labelKey: "optionFmcgLabel", descKey: "optionFmcgDesc", icon: ShoppingBasket, image: "/industry-scenes/fmcg.webp", href: "/coming-soon/fmcg", comingSoon: true },
+  { key: "pharma", labelKey: "optionPharmaLabel", descKey: "optionPharmaDesc", icon: Pill, image: "/industry-scenes/pharmaceuticals.webp", href: "/coming-soon/pharmaceuticals", comingSoon: true },
 ];
 
 export default function HeroSplit() {
+  const t = useTranslations("HeroSplit");
   const [view, setView] = useState<View>("split");
   const [revealing, setRevealing] = useState(false);
 
@@ -77,7 +79,7 @@ export default function HeroSplit() {
                 {view === "pro" ? (
                   <PanelOptions
                     key="pro-options"
-                    heading="Great — what do you run?"
+                    heading={t("proOptionsHeading")}
                     options={PRO_OPTIONS}
                     revealing={revealing}
                     onBack={goBack}
@@ -87,10 +89,10 @@ export default function HeroSplit() {
                   <PanelPitch
                     key="pro-pitch"
                     kickerIcon={<Users size={14} />}
-                    kickerLabel="For Professionals"
-                    title={<>Your business never <span className="hsplit-accent-pro">misses a call.</span></>}
-                    sub="Doctors, dentists, salons, distributors — Namusté answers, books, and confirms appointments, around the clock."
-                    ctaLabel="Start Free Trial"
+                    kickerLabel={t("proKicker")}
+                    title={<>{t("proTitleLead")} <span className="hsplit-accent-pro">{t("proTitleAccent")}</span></>}
+                    sub={t("proSub")}
+                    ctaLabel={t("proCta")}
                     accent="pro"
                     photoSrc="/hero-assets/doctor-card.jpg"
                     onExpand={() => expand("pro")}
@@ -113,7 +115,7 @@ export default function HeroSplit() {
                 {view === "ent" ? (
                   <PanelOptions
                     key="ent-options"
-                    heading="Perfect — pick your sector."
+                    heading={t("entOptionsHeading")}
                     options={ENT_OPTIONS}
                     revealing={revealing}
                     onBack={goBack}
@@ -123,10 +125,10 @@ export default function HeroSplit() {
                   <PanelPitch
                     key="ent-pitch"
                     kickerIcon={<Building2 size={14} />}
-                    kickerLabel="For Enterprises"
-                    title={<>Your operations never <span className="hsplit-accent-ent">go quiet.</span></>}
-                    sub="Agribusiness, FMCG, and pharma teams — Namusté handles enquiries at scale, in every language your customers speak."
-                    ctaLabel="Book a Demo"
+                    kickerLabel={t("entKicker")}
+                    title={<>{t("entTitleLead")} <span className="hsplit-accent-ent">{t("entTitleAccent")}</span></>}
+                    sub={t("entSub")}
+                    ctaLabel={t("entCta")}
                     accent="ent"
                     photoSrc="/hero-assets/enterprise-card.jpg"
                     onExpand={() => expand("ent")}
@@ -149,7 +151,7 @@ export default function HeroSplit() {
               aria-hidden
             >
               <span className="hsplit-divider-line" />
-              <span className="hsplit-divider-badge">OR</span>
+              <span className="hsplit-divider-badge">{t("divider")}</span>
               <span className="hsplit-divider-line" />
             </motion.div>
           )}
@@ -714,6 +716,7 @@ function PanelOptions({
   onBack: () => void;
   accent: Accent;
 }) {
+  const t = useTranslations("HeroSplit");
   const router = useRouter();
   const [navigatingTo, setNavigatingTo] = useState<Option | null>(null);
 
@@ -731,7 +734,7 @@ function PanelOptions({
       transition={{ duration: 0.25 }}
     >
       <button type="button" className="hsplit-back" onClick={onBack}>
-        <ArrowLeft size={14} /> Back
+        <ArrowLeft size={14} /> {t("back")}
       </button>
 
       <AnimatePresence mode="wait">
@@ -748,7 +751,7 @@ function PanelOptions({
               <span />
               <span />
             </span>
-            {navigatingTo ? `Opening the ${navigatingTo.label} experience…` : "Curating your experience…"}
+            {navigatingTo ? t("openingExperience", { label: t(navigatingTo.labelKey) }) : t("curating")}
           </motion.div>
         ) : (
           <motion.div
@@ -769,16 +772,16 @@ function PanelOptions({
                   animate={{ opacity: opt.comingSoon ? 0.55 : 1, y: 0 }}
                   transition={{ duration: 0.4, delay: 0.08 * i, ease: EASE }}
                 >
-                  {opt.comingSoon && <span className="hsplit-soon-badge">COMING SOON</span>}
-                  <TiltImage src={opt.image} alt={opt.label} />
+                  {opt.comingSoon && <span className="hsplit-soon-badge">{t("comingSoon")}</span>}
+                  <TiltImage src={opt.image} alt={t(opt.labelKey)} />
                   <span className={`hsplit-icon-badge hsplit-icon-badge-${accent}`}>
                     <opt.icon size={18} />
                   </span>
                   <span className="hsplit-option-content">
-                    <span className="hsplit-option-label">{opt.label}</span>
-                    <span className="hsplit-option-desc">{opt.desc}</span>
+                    <span className="hsplit-option-label">{t(opt.labelKey)}</span>
+                    <span className="hsplit-option-desc">{t(opt.descKey)}</span>
                     <span className="hsplit-option-footer">
-                      Explore {opt.label} <ArrowUpRight size={14} />
+                      {t("exploreLabel", { label: t(opt.labelKey) })} <ArrowUpRight size={14} />
                     </span>
                   </span>
                 </motion.button>

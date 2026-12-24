@@ -1,4 +1,4 @@
-import TrustPage from "@/app/trust/page";
+import TrustPage from "@/app/[locale]/trust/page";
 
 export const metadata = {
   title: "Trust, Governance & Boundaries — Namuste",

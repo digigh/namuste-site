@@ -1,45 +1,46 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import { openLeadModal } from "@/lib/openLeadModal";
 
-const MENU: { label: string; href: string; children?: { label: string; href: string }[] }[] = [
+const MENU: { key: string; href: string; children?: { key: string; href: string }[] }[] = [
   {
-    label: "Product",
+    key: "product",
     href: "/product",
     children: [
-      { label: "Platform Overview", href: "/platform" },
-      { label: "Voice AI", href: "/product/voice-ai" },
-      { label: "WhatsApp AI", href: "/product/whatsapp-ai" },
-      { label: "Web Concierge", href: "/product/web-ai" },
+      { key: "platformOverview", href: "/platform" },
+      { key: "voiceAI", href: "/product/voice-ai" },
+      { key: "whatsappAI", href: "/product/whatsapp-ai" },
+      { key: "webConcierge", href: "/product/web-ai" },
     ],
   },
   {
-    label: "Professions",
+    key: "professions",
     href: "/industries/doctors-and-clinics",
     children: [
-      { label: "Doctors & Clinics", href: "/industries/doctors-and-clinics" },
-      { label: "Lawyers & Advocates", href: "/industries/professional-services" },
-      { label: "Distribution & Field", href: "/industries/distribution" },
-      { label: "Education & Admissions", href: "/industries/education" },
+      { key: "doctorsClinics", href: "/industries/doctors-and-clinics" },
+      { key: "lawyersAdvocates", href: "/industries/professional-services" },
+      { key: "distributionField", href: "/industries/distribution" },
+      { key: "educationAdmissions", href: "/industries/education" },
     ],
   },
-  { label: "Enterprise", href: "/enterprise" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "Blog", href: "/blog" },
-  { label: "Trust & Governance", href: "/trust" },
+  { key: "enterprise", href: "/enterprise" },
+  { key: "pricing", href: "/pricing" },
+  { key: "blog", href: "/blog" },
+  { key: "trustGovernance", href: "/trust" },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+  const t = useTranslations("Nav");
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -75,10 +76,10 @@ export default function Navbar() {
           <div className="nav-top-banner-inner">
             <div className="nav-top-banner-left">
               <span className="nav-top-pulse-dot" />
-              <span className="nav-top-tag">DOCTORS &amp; CLINIC PLATFORM</span>
+              <span className="nav-top-tag">{t("topBannerTag")}</span>
               <span className="nav-top-divider">·</span>
               <span className="nav-top-msg">
-                Special Launch: <strong>7 Day Free Trial</strong> for Clinics
+                {t("topBannerLead")} <strong>{t("topBannerTrial")}</strong> {t("topBannerFor")}
               </span>
             </div>
             <button
@@ -86,7 +87,7 @@ export default function Navbar() {
               onClick={openLeadModal}
               className="nav-top-link"
             >
-              <span>Claim Free Trial</span>
+              <span>{t("claimFreeTrial")}</span>
               <ArrowUpRight size={12} />
             </button>
           </div>
@@ -133,11 +134,11 @@ export default function Navbar() {
                 transition: "all 0.2s ease",
               }}
             >
-              Book a demo
+              {t("bookDemo")}
             </Link>
             <button
               onClick={() => setMenuOpen(true)}
-              aria-label="Open menu"
+              aria-label={t("openMenu")}
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -152,7 +153,7 @@ export default function Navbar() {
                 padding: "8px 4px",
               }}
             >
-              MENU
+              {t("menu")}
               <span style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
                 <span style={{ width: "18px", height: "1.5px", background: "var(--text-ivory)" }} />
                 <span style={{ width: "18px", height: "1.5px", background: "var(--text-ivory)" }} />
@@ -192,7 +193,7 @@ export default function Navbar() {
                 </Link>
                 <button
                   onClick={() => setMenuOpen(false)}
-                  aria-label="Close menu"
+                  aria-label={t("closeMenu")}
                   style={{
                     width: "42px",
                     height: "42px",
@@ -215,7 +216,7 @@ export default function Navbar() {
                   const active = pathname === item.href || pathname?.startsWith(item.href + "/");
                   return (
                     <motion.div
-                      key={item.label}
+                      key={item.key}
                       initial={{ opacity: 0, y: 14 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.35, delay: 0.05 + i * 0.04 }}
@@ -235,7 +236,7 @@ export default function Navbar() {
                             lineHeight: 1,
                           }}
                         >
-                          {item.label}
+                          {t(item.key)}
                         </Link>
                         {item.children && (
                           <div style={{ display: "flex", gap: "18px", flexWrap: "wrap" }}>
@@ -246,7 +247,7 @@ export default function Navbar() {
                                 onClick={() => setMenuOpen(false)}
                                 style={{ fontSize: "13.5px", color: "var(--text-muted)", textDecoration: "none", fontWeight: 500 }}
                               >
-                                {c.label}
+                                {t(c.key)}
                               </Link>
                             ))}
                           </div>
@@ -259,7 +260,7 @@ export default function Navbar() {
 
               <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "20px", paddingBottom: "48px" }}>
                 <div style={{ fontSize: "13px", color: "var(--text-muted)" }}>
-                  <div style={{ marginBottom: "4px", fontWeight: 700, color: "var(--text-ivory)" }}>Talk to us</div>
+                  <div style={{ marginBottom: "4px", fontWeight: 700, color: "var(--text-ivory)" }}>{t("talkToUs")}</div>
                   <div>connect@namuste.com</div>
                 </div>
                 <Link
@@ -278,7 +279,7 @@ export default function Navbar() {
                     textDecoration: "none",
                   }}
                 >
-                  Book a demo <ArrowUpRight size={15} />
+                  {t("bookDemo")} <ArrowUpRight size={15} />
                 </Link>
               </div>
             </div>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import TermsOfUsePage from "@/app/terms-of-use/page";
+import TermsOfUsePage from "@/app/[locale]/terms-of-use/page";
 
 export const metadata: Metadata = {
   title: "Terms of Use — Namuste Technologies",

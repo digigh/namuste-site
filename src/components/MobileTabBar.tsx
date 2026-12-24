@@ -1,21 +1,22 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { Link, usePathname } from "@/i18n/navigation";
 import { Home, Building2, Tag, Newspaper, Zap } from "lucide-react";
 import { openLeadModal } from "@/lib/openLeadModal";
 
 const TABS = [
-  { label: "Home", href: "/", icon: Home, match: (p: string) => p === "/" },
-  { label: "Industries", href: "/industries/doctors-and-clinics", icon: Building2, match: (p: string) => p.startsWith("/industries") },
-  { label: "Pricing", href: "/pricing", icon: Tag, match: (p: string) => p.startsWith("/pricing") },
-  { label: "Blog", href: "/blog", icon: Newspaper, match: (p: string) => p.startsWith("/blog") },
-];
+  { key: "home", href: "/", icon: Home, match: (p: string) => p === "/" },
+  { key: "industries", href: "/industries/doctors-and-clinics", icon: Building2, match: (p: string) => p.startsWith("/industries") },
+  { key: "pricing", href: "/pricing", icon: Tag, match: (p: string) => p.startsWith("/pricing") },
+  { key: "blog", href: "/blog", icon: Newspaper, match: (p: string) => p.startsWith("/blog") },
+] as const;
 
 const HIDDEN_PREFIXES = ["/agent-live", "/experience"];
 
 export default function MobileTabBar() {
   const pathname = usePathname();
+  const t = useTranslations("MobileTabBar");
 
   if (HIDDEN_PREFIXES.some((prefix) => pathname.startsWith(prefix))) {
     return null;
@@ -30,7 +31,7 @@ export default function MobileTabBar() {
           return (
             <Link key={tab.href} href={tab.href} className={`mtab-item${active ? " is-active" : ""}`}>
               <tab.icon size={20} strokeWidth={active ? 2.4 : 1.8} />
-              <span>{tab.label}</span>
+              <span>{t(tab.key)}</span>
             </Link>
           );
         })}
@@ -38,7 +39,7 @@ export default function MobileTabBar() {
           <span className="mtab-cta-dot">
             <Zap size={12} fill="currentColor" />
           </span>
-          <span>Trial</span>
+          <span>{t("trial")}</span>
         </button>
 
         <style>{`

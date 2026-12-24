@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { INDUSTRIES, PROFESSIONS } from "@/lib/experienceSimulations";
 import { getPosts } from "@/lib/cms";
+import { locales } from "@/i18n/routing";
 
 const SITE_URL = "https://www.namuste.com";
 
@@ -37,12 +38,30 @@ const STATIC_ROUTES: Array<{ path: string; changeFrequency: MetadataRoute.Sitema
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 
-  const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
-    url: `${SITE_URL}${route.path}`,
-    lastModified: now,
-    changeFrequency: route.changeFrequency,
-    priority: route.priority,
-  }));
+  const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => {
+    // Only "/" has real per-locale translations so far (Phase 1) — every other
+    // route still only exists in English, so it gets no language alternates yet.
+    const languages =
+      route.path === "/"
+        ? Object.fromEntries(locales.map((l) => [l, l === "en" ? `${SITE_URL}/` : `${SITE_URL}/${l}`]))
+        : undefined;
+    return {
+      url: `${SITE_URL}${route.path}`,
+      lastModified: now,
+      changeFrequency: route.changeFrequency,
+      priority: route.priority,
+      ...(languages ? { alternates: { languages } } : {}),
+    };
+  });
+
+  const homeLocaleEntries: MetadataRoute.Sitemap = locales
+    .filter((l) => l !== "en")
+    .map((l) => ({
+      url: `${SITE_URL}/${l}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+    }));
 
   const experienceEntries: MetadataRoute.Sitemap = [
     ...PROFESSIONS.map((p) => ({
@@ -72,5 +91,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // CMS unreachable at build/request time — ship the sitemap without posts rather than failing it entirely.
   }
 
-  return [...staticEntries, ...experienceEntries, ...postEntries];
+  return [...staticEntries, ...homeLocaleEntries, ...experienceEntries, ...postEntries];
 }

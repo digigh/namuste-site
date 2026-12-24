@@ -1,9 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import { NextIntlClientProvider, hasLocale } from "next-intl";
+import { getMessages } from "next-intl/server";
+import { notFound } from "next/navigation";
 import ThemeScript from "@/components/ThemeScript";
 import LeadTrialModal from "@/components/LeadTrialModal";
 import MobileTabBar from "@/components/MobileTabBar";
-import "./globals.css";
+import { routing } from "@/i18n/routing";
+import "../globals.css";
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.namuste.com"),
@@ -38,9 +46,20 @@ export const viewport: Viewport = {
   maximumScale: 1,
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+
+  const messages = await getMessages();
+
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={locale} suppressHydrationWarning>
       <head>
         <ThemeScript />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -99,9 +118,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           />
         </noscript>
         {/* End Google Tag Manager (noscript) */}
-        <LeadTrialModal />
-        {children}
-        <MobileTabBar />
+        <NextIntlClientProvider messages={messages}>
+          <LeadTrialModal />
+          {children}
+          <MobileTabBar />
+        </NextIntlClientProvider>
 
         {/* OpenAI (ChatGPT) Pixel */}
         <Script

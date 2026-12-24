@@ -1,11 +1,13 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { ShieldCheck, Mail, MapPin, ArrowUpRight, Stethoscope } from "lucide-react";
 import { openLeadModal } from "@/lib/openLeadModal";
 
 export default function Footer() {
+  const t = useTranslations("Footer");
   return (
     <footer style={{ background: "var(--bg)", borderTop: "1px solid var(--border)", position: "relative" }}>
       {/* Launch Offer Callout Strip (Theme-Adaptive & Animated) */}
@@ -14,14 +16,14 @@ export default function Footer() {
           <div className="footer-trial-left">
             <span className="footer-trial-badge">
               <Stethoscope size={12} />
-              <span>SPECIAL LAUNCH</span>
+              <span>{t("trialBadge")}</span>
             </span>
             <span className="footer-trial-title">
-              7-Day Free Trial for Doctors &amp; Clinics
+              {t("trialTitle")}
             </span>
             <span className="footer-trial-divider">·</span>
             <span className="footer-trial-desc">
-              Experience the AI Voice Receptionist for your practice with 100 free minutes. Instant 2-min setup, zero risk.
+              {t("trialDesc")}
             </span>
           </div>
 
@@ -31,11 +33,11 @@ export default function Footer() {
               onClick={openLeadModal}
               className="footer-trial-btn"
             >
-              <span>Claim Free Trial</span>
+              <span>{t("claimFreeTrial")}</span>
               <ArrowUpRight size={13} />
             </button>
             <Link href="/pricing" className="footer-trial-link">
-              View Plans
+              {t("viewPlans")}
             </Link>
           </div>
         </div>
@@ -77,87 +79,87 @@ export default function Footer() {
               />
             </Link>
             <p style={{ color: "var(--text-muted)", fontSize: "13.5px", lineHeight: 1.7, maxWidth: "280px", marginBottom: "20px" }}>
-              The horizontal AI voice and chat assistant platform turning fragmented customer enquiries into structured business outcomes.
+              {t("tagline")}
             </p>
             <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "var(--overlay-1)", border: "1px solid var(--border)", padding: "6px 12px", borderRadius: "8px" }}>
               <ShieldCheck size={14} style={{ color: "var(--green)" }} />
-              <span style={{ fontSize: "11.5px", color: "var(--text-body)" }}>Responsible AI & Human In Loop</span>
+              <span style={{ fontSize: "11.5px", color: "var(--text-body)" }}>{t("responsibleAiTag")}</span>
             </div>
           </div>
 
           {/* Product & Channels */}
           <div>
             <h4 style={{ fontFamily: "'SF Mono', 'Menlo', monospace", fontSize: "11px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--text-muted)", marginBottom: "16px" }}>
-              Platform
+              {t("platformHeading")}
             </h4>
             <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "10px", padding: 0, margin: 0 }}>
-              <li><Link href="/product" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Platform Overview</Link></li>
-              <li><Link href="/product/voice-ai" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Voice AI Engine</Link></li>
-              <li><Link href="/product/whatsapp-ai" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>WhatsApp AI</Link></li>
-              <li><Link href="/product/web-ai" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Web Concierge</Link></li>
-              <li><Link href="/how-it-works" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>How It Works</Link></li>
+              <li><Link href="/product" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>{t("platformOverview")}</Link></li>
+              <li><Link href="/product/voice-ai" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>{t("voiceAIEngine")}</Link></li>
+              <li><Link href="/product/whatsapp-ai" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>{t("whatsappAI")}</Link></li>
+              <li><Link href="/product/web-ai" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>{t("webConcierge")}</Link></li>
+              <li><Link href="/how-it-works" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>{t("howItWorks")}</Link></li>
             </ul>
           </div>
 
           {/* Priority Industries */}
           <div>
             <h4 style={{ fontFamily: "'SF Mono', 'Menlo', monospace", fontSize: "11px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--text-muted)", marginBottom: "16px" }}>
-              Industries
+              {t("industriesHeading")}
             </h4>
             <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "10px", padding: 0, margin: 0 }}>
               <li>
                 <Link href="/industries/doctors-and-clinics" style={{ color: "var(--green)", textDecoration: "none", fontSize: "13px", fontWeight: 600 }}>
-                  Doctors & Clinics
+                  {t("doctorsClinics")}
                 </Link>
               </li>
-              <li><Link href="/industries/salons" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Salons</Link></li>
-              <li><Link href="/industries/professional-services" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Professional Services</Link></li>
-              <li><Link href="/industries/distribution" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Distribution & Field</Link></li>
-              <li><Link href="/industries/agriculture" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Agriculture & Rural</Link></li>
-              <li><Link href="/industries/fmcg" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>FMCG & Retail</Link></li>
-              <li><Link href="/industries/pharmaceuticals" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Pharmaceuticals</Link></li>
-              <li><Link href="/industries/education" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Education & Admissions</Link></li>
-              <li><Link href="/industries/research" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Research & Surveys</Link></li>
+              <li><Link href="/industries/salons" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>{t("salons")}</Link></li>
+              <li><Link href="/industries/professional-services" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>{t("professionalServices")}</Link></li>
+              <li><Link href="/industries/distribution" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>{t("distributionField")}</Link></li>
+              <li><Link href="/industries/agriculture" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>{t("agricultureRural")}</Link></li>
+              <li><Link href="/industries/fmcg" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>{t("fmcgRetail")}</Link></li>
+              <li><Link href="/industries/pharmaceuticals" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>{t("pharmaceuticals")}</Link></li>
+              <li><Link href="/industries/education" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>{t("educationAdmissions")}</Link></li>
+              <li><Link href="/industries/research" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>{t("researchSurveys")}</Link></li>
             </ul>
           </div>
 
           {/* Enterprise & Use Cases */}
           <div>
             <h4 style={{ fontFamily: "'SF Mono', 'Menlo', monospace", fontSize: "11px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--text-muted)", marginBottom: "16px" }}>
-              Solutions
+              {t("solutionsHeading")}
             </h4>
             <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "10px", padding: 0, margin: 0 }}>
-              <li><Link href="/enterprise" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Enterprise Groups</Link></li>
-              <li><Link href="/use-cases" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Universal Use Cases</Link></li>
-              <li><Link href="/pricing" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Transparent Pricing</Link></li>
-              <li><Link href="/blog" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Blog</Link></li>
-              <li><Link href="/responsible-ai" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Responsible AI Policy</Link></li>
+              <li><Link href="/enterprise" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>{t("enterpriseGroups")}</Link></li>
+              <li><Link href="/use-cases" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>{t("universalUseCases")}</Link></li>
+              <li><Link href="/pricing" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>{t("transparentPricing")}</Link></li>
+              <li><Link href="/blog" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>{t("blog")}</Link></li>
+              <li><Link href="/responsible-ai" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>{t("responsibleAIPolicy")}</Link></li>
             </ul>
           </div>
 
           {/* Registered Office & Legal */}
           <div className="footer-company-col">
             <h4 style={{ fontFamily: "'SF Mono', 'Menlo', monospace", fontSize: "11px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--text-muted)", marginBottom: "16px" }}>
-              Company & Legal
+              {t("companyLegalHeading")}
             </h4>
             <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "10px", padding: 0, margin: "0 0 16px 0" }}>
-              <li><Link href="/privacy-policy" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Privacy Policy</Link></li>
-              <li><Link href="/terms-of-use" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Terms of Use</Link></li>
-              <li><Link href="/pricing" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Pricing & Plans</Link></li>
-              <li><Link href="/contact" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>Contact Desk</Link></li>
+              <li><Link href="/privacy-policy" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>{t("privacyPolicy")}</Link></li>
+              <li><Link href="/terms-of-use" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>{t("termsOfUse")}</Link></li>
+              <li><Link href="/pricing" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>{t("pricingPlans")}</Link></li>
+              <li><Link href="/contact" style={{ color: "var(--text-muted)", textDecoration: "none", fontSize: "13px" }}>{t("contactDesk")}</Link></li>
             </ul>
             <div style={{ display: "flex", flexDirection: "column", gap: "10px", color: "var(--text-muted)", fontSize: "12.5px" }}>
               <div style={{ display: "flex", alignItems: "flex-start", gap: "8px" }}>
                 <Mail size={14} style={{ color: "var(--green)", flexShrink: 0, marginTop: "2px" }} />
-                <span><strong style={{ color: "var(--text-body)" }}>General:</strong> connect@namuste.com</span>
+                <span><strong style={{ color: "var(--text-body)" }}>{t("general")}</strong> connect@namuste.com</span>
               </div>
               <div style={{ display: "flex", alignItems: "flex-start", gap: "8px" }}>
                 <Mail size={14} style={{ color: "var(--green)", flexShrink: 0, marginTop: "2px" }} />
-                <span><strong style={{ color: "var(--text-body)" }}>Payments:</strong> payments@namuste.com</span>
+                <span><strong style={{ color: "var(--text-body)" }}>{t("payments")}</strong> payments@namuste.com</span>
               </div>
               <div style={{ display: "flex", alignItems: "flex-start", gap: "8px" }}>
                 <MapPin size={14} style={{ color: "var(--green)", flexShrink: 0, marginTop: "2px" }} />
-                <span>245 B/1, Raipur Road, Kolkata 700047, West Bengal, India</span>
+                <span>{t("address")}</span>
               </div>
               <div
                 style={{
@@ -169,8 +171,8 @@ export default function Footer() {
                   color: "var(--text-dim)",
                 }}
               >
-                <div><span style={{ color: "var(--text-muted)", fontWeight: 600 }}>GST Number:</span> 19AALCN3032B1ZR</div>
-                <div><span style={{ color: "var(--text-muted)", fontWeight: 600 }}>CIN:</span> U62013WB2026PTC286896</div>
+                <div><span style={{ color: "var(--text-muted)", fontWeight: 600 }}>{t("gstLabel")}</span> 19AALCN3032B1ZR</div>
+                <div><span style={{ color: "var(--text-muted)", fontWeight: 600 }}>{t("cinLabel")}</span> U62013WB2026PTC286896</div>
               </div>
             </div>
           </div>
@@ -194,13 +196,13 @@ export default function Footer() {
         >
           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
             <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "var(--text-dim)" }} />
-            <span>CALL ENDED · © {new Date().getFullYear()} NAMUSTE TECHNOLOGIES PVT. LTD.</span>
+            <span>{t("callEnded", { year: new Date().getFullYear() })}</span>
           </div>
           <div style={{ display: "flex", gap: "20px", flexWrap: "wrap" }}>
-            <Link href="/privacy-policy" style={{ color: "var(--text-dim)", textDecoration: "none" }}>Privacy Policy</Link>
-            <Link href="/terms-of-use" style={{ color: "var(--text-dim)", textDecoration: "none" }}>Terms of Use</Link>
-            <Link href="/responsible-ai" style={{ color: "var(--text-dim)", textDecoration: "none" }}>Responsible AI</Link>
-            <Link href="/contact" style={{ color: "var(--text-dim)", textDecoration: "none" }}>Contact</Link>
+            <Link href="/privacy-policy" style={{ color: "var(--text-dim)", textDecoration: "none" }}>{t("privacyPolicy")}</Link>
+            <Link href="/terms-of-use" style={{ color: "var(--text-dim)", textDecoration: "none" }}>{t("termsOfUse")}</Link>
+            <Link href="/responsible-ai" style={{ color: "var(--text-dim)", textDecoration: "none" }}>{t("responsibleAI")}</Link>
+            <Link href="/contact" style={{ color: "var(--text-dim)", textDecoration: "none" }}>{t("contact")}</Link>
           </div>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import PrivacyPolicyPage from "@/app/privacy-policy/page";
+import PrivacyPolicyPage from "@/app/[locale]/privacy-policy/page";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — Namuste Technologies",
