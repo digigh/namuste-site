@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ChannelSwitcher from "@/components/ChannelSwitcher";
@@ -13,16 +14,16 @@ export const metadata: Metadata = {
   alternates: { canonical: "/product" },
 };
 
-const MODULES = [
-  { title: "Knowledge Ingestion Engine", desc: "Ingests price lists, clinician schedules, FAQs, and SOP documents. Automatically updates conversational context." },
-  { title: "Deterministic Guardrails", desc: "Strict verification rules ensure the AI never makes promises, pricing commitments, or diagnostic claims outside policy." },
-  { title: "Sub-600ms Conversational Latency", desc: "Ultra-fast voice synthesis creates natural human cadence with interruption handling and background noise cancellation." },
-  { title: "2-Way Calendar & CRM Sync", desc: "Directly books Google Calendar, Outlook, Practo, Zoho, and custom REST API endpoints in real-time." },
-  { title: "Contextual Human Handover", desc: "When sentiment escalates or edge-cases arise, transfers calls to human staff with complete live transcripts." },
-  { title: "Multilingual Dialect Intelligence", desc: "Understands mixed language phrasings (Hinglish, Benglish, colloquial vernaculars) without misinterpreting intent." },
-];
-
-export default function ProductPlatformPage() {
+export default async function ProductPlatformPage() {
+  const t = await getTranslations("ProductPage");
+  const MODULES = [
+    { title: t("mod1Title"), desc: t("mod1Desc") },
+    { title: t("mod2Title"), desc: t("mod2Desc") },
+    { title: t("mod3Title"), desc: t("mod3Desc") },
+    { title: t("mod4Title"), desc: t("mod4Desc") },
+    { title: t("mod5Title"), desc: t("mod5Desc") },
+    { title: t("mod6Title"), desc: t("mod6Desc") },
+  ];
   return (
     <>
       <Navbar />
@@ -32,27 +33,23 @@ export default function ProductPlatformPage() {
           <div className="pp-container">
             <div className="pp-eyebrow">
               <span className="pp-eyebrow-dot" />
-              THE CORE ARCHITECTURE
+              {t("coreArchitecture")}
               <span className="pp-eyebrow-rule" />
             </div>
-            <h1 className="pp-headline">
-              One intelligence layer across <span style={{ color: "var(--green)" }}>Voice, WhatsApp and Web.</span>
-            </h1>
-            <p className="pp-desc">
-              Upload your operating guidelines once. Namuste turns fragmented customer enquiries into structured, verified business actions in sub-second response times.
-            </p>
+            <h1 className="pp-headline">{t.rich("headline", { accent: (c) => <span style={{ color: "var(--green)" }}>{c}</span> })}</h1>
+            <p className="pp-desc">{t("description")}</p>
             <div className="pp-hero-actions">
               <Link href="/contact" className="pp-btn-primary">
-                Explore Platform Demo <ArrowRight size={15} />
+                {t("exploreDemo")} <ArrowRight size={15} />
               </Link>
               <Link href="/how-it-works" className="pp-btn-secondary">
-                See How It Works <ArrowRight size={15} />
+                {t("seeHowItWorks")} <ArrowRight size={15} />
               </Link>
             </div>
           </div>
 
           <div className="pp-hero-line">
-            Engineered for <span style={{ color: "var(--green)", fontWeight: 700 }}>clarity, speed and human trust.</span>
+            {t.rich("heroLine", { accent: (c) => <span style={{ color: "var(--green)", fontWeight: 700 }}>{c}</span> })}
           </div>
         </section>
 
@@ -62,10 +59,10 @@ export default function ProductPlatformPage() {
             <div className="pp-section-head">
               <div className="pp-eyebrow">
                 <span className="pp-eyebrow-dot" />
-                NATIVE CHANNELS
+                {t("nativeChannels")}
               </div>
               <h2 className="pp-h2">
-                Every channel speaking with <span style={{ color: "var(--green)" }}>one unified brain.</span>
+                {t.rich("channelsHeading", { accent: (c) => <span style={{ color: "var(--green)" }}>{c}</span> })}
               </h2>
             </div>
 
@@ -79,10 +76,10 @@ export default function ProductPlatformPage() {
             <div className="pp-section-head" style={{ textAlign: "left", margin: "0 0 48px" }}>
               <div className="pp-eyebrow">
                 <span className="pp-eyebrow-dot" />
-                SYSTEM CAPABILITIES
+                {t("systemCapabilities")}
               </div>
               <h2 className="pp-h2" style={{ margin: 0 }}>
-                Built to orchestrate <span style={{ color: "var(--green)" }}>complex real-world logic.</span>
+                {t.rich("modulesHeading", { accent: (c) => <span style={{ color: "var(--green)" }}>{c}</span> })}
               </h2>
             </div>
 

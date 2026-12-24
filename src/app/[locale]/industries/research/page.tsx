@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import IndustryOverview from "@/components/IndustryOverview";
@@ -11,37 +12,38 @@ export const metadata: Metadata = {
   alternates: { canonical: "/industries/research" },
 };
 
-export default function ResearchPage() {
+export default async function ResearchPage() {
+  const t = await getTranslations("ResearchPage");
   return (
     <>
       <Navbar />
       <main style={{ background: "var(--bg)", minHeight: "100vh", overflowX: "hidden" }}>
         <IndustryOverview
-          breadcrumbLabel="Research & Surveys"
-          eyebrow="RESEARCH & SURVEYS"
-          headline="Multilingual surveys,"
-          headlineAccent="run at scale."
-          description="Namuste conducts structured voice and chat surveys across Indian languages, capturing verified, consistent responses without an army of field callers."
+          breadcrumbLabel={t("breadcrumbLabel")}
+          eyebrow={t("eyebrow")}
+          headline={t("headline")}
+          headlineAccent={t("headlineAccent")}
+          description={t("description")}
           capabilities={[
             {
               icon: <Mic size={20} />,
-              title: "Multilingual Voice Surveys",
-              desc: "Runs structured question-and-answer surveys naturally in the respondent's own language.",
+              title: t("cap1Title"),
+              desc: t("cap1Desc"),
             },
             {
               icon: <MessageSquare size={20} />,
-              title: "WhatsApp Poll Distribution",
-              desc: "Sends and collects poll responses directly over WhatsApp for higher completion rates.",
+              title: t("cap2Title"),
+              desc: t("cap2Desc"),
             },
             {
               icon: <ShieldCheck size={20} />,
-              title: "Verified Response Capture",
-              desc: "Flags inconsistent, duplicate, or low-confidence responses instead of accepting every answer blindly.",
+              title: t("cap3Title"),
+              desc: t("cap3Desc"),
             },
             {
               icon: <BarChart3 size={20} />,
-              title: "Structured Data Output",
-              desc: "Delivers responses in a clean, structured format ready for analysis, not raw transcripts to sift through.",
+              title: t("cap4Title"),
+              desc: t("cap4Desc"),
             },
           ]}
         />

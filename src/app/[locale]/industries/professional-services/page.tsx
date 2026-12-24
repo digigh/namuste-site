@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import IndustryOverview from "@/components/IndustryOverview";
@@ -11,37 +12,38 @@ export const metadata: Metadata = {
   alternates: { canonical: "/industries/professional-services" },
 };
 
-export default function ProfessionalServicesPage() {
+export default async function ProfessionalServicesPage() {
+  const t = await getTranslations("ProfessionalServicesPage");
   return (
     <>
       <Navbar />
       <main style={{ background: "var(--bg)", minHeight: "100vh", overflowX: "hidden" }}>
         <IndustryOverview
-          breadcrumbLabel="Professional Services"
-          eyebrow="LAW, ACCOUNTING, CONSULTING & ARCHITECTURE"
-          headline="Client intake that never"
-          headlineAccent="misses an enquiry."
-          description="Namuste answers new client calls, captures case or engagement details, and books consultations — so your practice never loses a lead to an unanswered call."
+          breadcrumbLabel={t("breadcrumbLabel")}
+          eyebrow={t("eyebrow")}
+          headline={t("headline")}
+          headlineAccent={t("headlineAccent")}
+          description={t("description")}
           capabilities={[
             {
               icon: <UserPlus size={20} />,
-              title: "New Client Intake",
-              desc: "Captures the essentials of a new enquiry — matter type, background, and urgency — before your first call with them.",
+              title: t("cap1Title"),
+              desc: t("cap1Desc"),
             },
             {
               icon: <CalendarClock size={20} />,
-              title: "Consultation Scheduling",
-              desc: "Books and confirms consultation slots directly against your calendar, with automatic reminders.",
+              title: t("cap2Title"),
+              desc: t("cap2Desc"),
             },
             {
               icon: <FileText size={20} />,
-              title: "Document Request Coordination",
-              desc: "Tells clients exactly what documents to bring or upload ahead of their appointment.",
+              title: t("cap3Title"),
+              desc: t("cap3Desc"),
             },
             {
               icon: <MessageCircleQuestion size={20} />,
-              title: "Status & FAQ Handling",
-              desc: "Answers routine questions on fees, process, and case or engagement status without pulling your team away from billable work.",
+              title: t("cap4Title"),
+              desc: t("cap4Desc"),
             },
           ]}
         />

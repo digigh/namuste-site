@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import IndustryOverview from "@/components/IndustryOverview";
@@ -11,37 +12,38 @@ export const metadata: Metadata = {
   alternates: { canonical: "/industries/education" },
 };
 
-export default function EducationPage() {
+export default async function EducationPage() {
+  const t = await getTranslations("EducationPage");
   return (
     <>
       <Navbar />
       <main style={{ background: "var(--bg)", minHeight: "100vh", overflowX: "hidden" }}>
         <IndustryOverview
-          breadcrumbLabel="Education & Academies"
-          eyebrow="EDUCATION & ADMISSIONS"
-          headline="Answer every admissions enquiry,"
-          headlineAccent="day or night."
-          description="Namuste guides prospective students through admissions questions, eligibility checks, and campus tour bookings — so your front office isn't the bottleneck during peak enquiry season."
+          breadcrumbLabel={t("breadcrumbLabel")}
+          eyebrow={t("eyebrow")}
+          headline={t("headline")}
+          headlineAccent={t("headlineAccent")}
+          description={t("description")}
           capabilities={[
             {
               icon: <GraduationCap size={20} />,
-              title: "Admissions Counselling",
-              desc: "Answers common questions on courses, fees, and application process based on your institution's own information.",
+              title: t("cap1Title"),
+              desc: t("cap1Desc"),
             },
             {
               icon: <ListChecks size={20} />,
-              title: "Eligibility Checks",
-              desc: "Walks prospective students through eligibility criteria before they ever call your admissions desk.",
+              title: t("cap2Title"),
+              desc: t("cap2Desc"),
             },
             {
               icon: <CalendarCheck size={20} />,
-              title: "Campus Tour Scheduling",
-              desc: "Books and confirms campus visit slots directly against your calendar.",
+              title: t("cap3Title"),
+              desc: t("cap3Desc"),
             },
             {
               icon: <MessageCircleQuestion size={20} />,
-              title: "Parent & Student FAQs",
-              desc: "Handles routine questions on timings, documents required, and application deadlines.",
+              title: t("cap4Title"),
+              desc: t("cap4Desc"),
             },
           ]}
         />

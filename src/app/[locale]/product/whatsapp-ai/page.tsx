@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProductChannelHero from "@/components/ProductChannelHero";
@@ -11,24 +12,25 @@ export const metadata: Metadata = {
   alternates: { canonical: "/product/whatsapp-ai" },
 };
 
-export default function WhatsAppAIPage() {
+export default async function WhatsAppAIPage() {
+  const t = await getTranslations("WhatsAppAIPage");
   return (
     <>
       <Navbar />
       <main style={{ background: "var(--bg)", minHeight: "100vh", overflowX: "hidden" }}>
         <ProductChannelHero
-          eyebrow="WHATSAPP AI WORKFLOWS"
-          headline="Turn WhatsApp into an"
-          headlineAccent="instant action desk."
-          description="Official WhatsApp Business Cloud API integration with rich message templates, interactive quick-reply buttons, and persistent memory across conversations."
-          primaryCta={{ label: "Configure WhatsApp AI", href: "/contact" }}
-          secondaryCta={{ label: "See How It Works", href: "/how-it-works" }}
-          closingLine="Where your customers already are."
-          closingAccent="24 hours a day."
+          eyebrow={t("eyebrow")}
+          headline={t("headline")}
+          headlineAccent={t("headlineAccent")}
+          description={t("description")}
+          primaryCta={{ label: t("primaryCta"), href: "/contact" }}
+          secondaryCta={{ label: t("secondaryCta"), href: "/how-it-works" }}
+          closingLine={t("closingLine")}
+          closingAccent={t("closingAccent")}
           cards={[
-            { icon: <FileText size={18} />, title: "Automated Document Dispatch", desc: "Sends brochures, clinic location pins, invoice PDFs, and preparation guides the instant a customer requests them." },
-            { icon: <RotateCcw size={18} />, title: "One-Click Rescheduling", desc: "Interactive buttons allow clients to confirm, reschedule, or cancel bookings without speaking to a human." },
-            { icon: <Bell size={18} />, title: "Re-engagement & Nurturing", desc: "Follows up on unconfirmed appointments or abandoned inquiries with consent-aware notification flows." },
+            { icon: <FileText size={18} />, title: t("card1Title"), desc: t("card1Desc") },
+            { icon: <RotateCcw size={18} />, title: t("card2Title"), desc: t("card2Desc") },
+            { icon: <Bell size={18} />, title: t("card3Title"), desc: t("card3Desc") },
           ]}
         />
       </main>

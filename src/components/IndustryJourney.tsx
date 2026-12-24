@@ -1,5 +1,6 @@
 import React from "react";
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, CheckCircle2, ShieldAlert } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
@@ -53,7 +54,7 @@ export interface IndustryJourneyProps {
   closingDesc: string;
 }
 
-export default function IndustryJourney({
+export default async function IndustryJourney({
   breadcrumbLabel,
   headline,
   description,
@@ -79,13 +80,14 @@ export default function IndustryJourney({
   closingHeading,
   closingDesc,
 }: IndustryJourneyProps) {
+  const t = await getTranslations("IndustryJourney");
   return (
     <>
       {/* HERO */}
       <section className="ij-hero-pad">
         <div className="ij-container-wide">
           <div className="ij-breadcrumb">
-            <Link href="/">Industries</Link>
+            <Link href="/">{t("industries")}</Link>
             <span>/</span>
             <span className="is-current">{breadcrumbLabel}</span>
           </div>
@@ -106,10 +108,10 @@ export default function IndustryJourney({
 
               <div className="ij-actions">
                 <a href="#journey-demo" className="ij-btn-primary">
-                  Experience the Assistant <ArrowRight size={15} />
+                  {t("experienceAssistant")} <ArrowRight size={15} />
                 </a>
                 <Link href="/contact" className="ij-btn-secondary">
-                  Book a Demo <ArrowRight size={15} />
+                  {t("bookDemo")} <ArrowRight size={15} />
                 </Link>
               </div>
             </div>
@@ -130,7 +132,7 @@ export default function IndustryJourney({
               <div className="ij-trial-info">
                 <div className="ij-trial-badge-row">
                   <span className="ij-trial-badge">{trialBadge}</span>
-                  <span className="ij-trial-pill">7 DAY FREE TRIAL</span>
+                  <span className="ij-trial-pill">{t("trialPill")}</span>
                 </div>
                 <h3 className="ij-trial-heading">{trialHeading}</h3>
                 <p className="ij-trial-subtext">{trialSubtext}</p>
@@ -146,11 +148,11 @@ export default function IndustryJourney({
               <div className="ij-trial-cta-col">
                 <LeadTrialTriggerButton className="ij-trial-cta-btn" industry={trialIndustry}>
                   <span className="ij-trial-btn-shine" />
-                  <span>Start 7-Day Free Trial</span>
+                  <span>{t("startTrial")}</span>
                   <ArrowUpRight size={15} />
                 </LeadTrialTriggerButton>
                 <Link href="/pricing" className="ij-trial-pricing-link">
-                  View Plans &amp; Pricing <ArrowRight size={13} />
+                  {t("viewPlans")} <ArrowRight size={13} />
                 </Link>
               </div>
             </div>
@@ -231,7 +233,7 @@ export default function IndustryJourney({
           <h2 className="ij-h2">{closingHeading}</h2>
           <p className="ij-section-desc" style={{ margin: "0 auto 32px" }}>{closingDesc}</p>
           <Link href="/contact" className="ij-btn-primary">
-            Schedule a Demo <ArrowRight size={15} />
+            {t("scheduleDemo")} <ArrowRight size={15} />
           </Link>
         </div>
       </section>

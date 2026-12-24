@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import EnterpriseLayerVisualizer from "@/components/EnterpriseLayerVisualizer";
@@ -21,16 +22,18 @@ export const metadata: Metadata = {
   alternates: { canonical: "/enterprise" },
 };
 
-const PILLARS = [
-  { icon: <Lock size={20} />, title: "Isolated Knowledge Sandboxes", desc: "Each operating brand or department maintains its own proprietary knowledge base, business rules, and API connections." },
-  { icon: <Building2 size={20} />, title: "Role-Based Access Control (RBAC)", desc: "Assign distinct administrative, operational, and viewer permissions across national HQ, regional directors, and local branch heads." },
-  { icon: <BarChart3 size={20} />, title: "Consolidated Group Analytics", desc: "Gain real-time visibility into overall call volumes, resolution velocities, customer sentiment trends, and team productivity across entities." },
-  { icon: <Layers size={20} />, title: "Modular Custom Integrations", desc: "Connect seamlessly to enterprise ERPs (SAP, Oracle, Salesforce) and custom in-house databases via secure webhooks." },
-  { icon: <ShieldCheck size={20} />, title: "Enterprise SLA & Dedicated Compute", desc: "Guaranteed 99.9% uptime SLAs with dedicated private VPC deployment options and localized Indian data sovereignty." },
-  { icon: <TrendingUp size={20} />, title: "Phased Group Rollout Strategy", desc: "Start with one high-friction workflow in a single business unit, validate ROI, and deploy reusable playbooks across the group." },
-];
-
-export default function EnterprisePage() {
+export default async function EnterprisePage() {
+  const t = await getTranslations("EnterprisePage");
+  const accent = { accent: (c: React.ReactNode) => <span style={{ color: "var(--green)" }}>{c}</span> };
+  const accentStrong = { accent: (c: React.ReactNode) => <span style={{ color: "var(--green)", fontWeight: 700 }}>{c}</span> };
+  const PILLARS = [
+    { icon: <Lock size={20} />, title: t("pillar1Title"), desc: t("pillar1Desc") },
+    { icon: <Building2 size={20} />, title: t("pillar2Title"), desc: t("pillar2Desc") },
+    { icon: <BarChart3 size={20} />, title: t("pillar3Title"), desc: t("pillar3Desc") },
+    { icon: <Layers size={20} />, title: t("pillar4Title"), desc: t("pillar4Desc") },
+    { icon: <ShieldCheck size={20} />, title: t("pillar5Title"), desc: t("pillar5Desc") },
+    { icon: <TrendingUp size={20} />, title: t("pillar6Title"), desc: t("pillar6Desc") },
+  ];
   return (
     <>
       <Navbar />
@@ -39,32 +42,28 @@ export default function EnterprisePage() {
         <section className="ep-hero-pad">
           <div className="ep-container-wide">
             <div className="ep-breadcrumb">
-              <Link href="/">Solutions</Link>
+              <Link href="/">{t("breadcrumbSolutions")}</Link>
               <span>/</span>
-              <span className="is-current">Conglomerates & Enterprise</span>
+              <span className="is-current">{t("breadcrumbCurrent")}</span>
             </div>
 
             <div className="ep-hero-grid">
               <div>
-                <h1 className="ep-headline">
-                  Many businesses. Millions of conversations. <span style={{ color: "var(--green)" }}>One intelligence layer.</span>
-                </h1>
-                <p className="ep-desc">
-                  Deploy specialised AI assistants across companies, brands and departments — while keeping governance, knowledge and outcomes connected.
-                </p>
+                <h1 className="ep-headline">{t.rich("headline", accent)}</h1>
+                <p className="ep-desc">{t("description")}</p>
                 <div className="ep-capability-bar">
-                  <span>Central governance</span>
+                  <span>{t("capBar1")}</span>
                   <span className="ep-dot">•</span>
-                  <span>Independent workflows</span>
+                  <span>{t("capBar2")}</span>
                   <span className="ep-dot">•</span>
-                  <span>Unified intelligence</span>
+                  <span>{t("capBar3")}</span>
                 </div>
                 <div className="ep-actions">
                   <Link href="/contact" className="ep-btn-primary">
-                    Design Your Enterprise AI Layer <ArrowRight size={15} />
+                    {t("primaryCta")} <ArrowRight size={15} />
                   </Link>
                   <Link href="/contact" className="ep-btn-secondary">
-                    Talk to Enterprise <ArrowRight size={15} />
+                    {t("secondaryCta")} <ArrowRight size={15} />
                   </Link>
                 </div>
               </div>
@@ -75,9 +74,7 @@ export default function EnterprisePage() {
             </div>
           </div>
 
-          <div className="ep-hero-line">
-            Built centrally. Configured locally. <span style={{ color: "var(--green)", fontWeight: 700 }}>Learned collectively.</span>
-          </div>
+          <div className="ep-hero-line">{t.rich("heroLine", accentStrong)}</div>
         </section>
 
         {/* ARCHITECTURE PILLARS */}
@@ -86,14 +83,10 @@ export default function EnterprisePage() {
             <div className="ep-section-head">
               <div className="ep-eyebrow">
                 <span className="ep-eyebrow-dot" />
-                ENTERPRISE GOVERNANCE FRAMEWORK
+                {t("governanceFramework")}
               </div>
-              <h2 className="ep-h2">
-                Unify intelligence without flattening <span style={{ color: "var(--green)" }}>local workflows.</span>
-              </h2>
-              <p className="ep-section-desc">
-                Large multi-entity groups require strong perimeter controls. Namuste guarantees strict knowledge isolation between subsidiaries while providing top-level leadership total visibility.
-              </p>
+              <h2 className="ep-h2">{t.rich("pillarsHeading", accent)}</h2>
+              <p className="ep-section-desc">{t("pillarsDesc")}</p>
             </div>
 
             <div className="ep-pillars-grid">
@@ -113,14 +106,10 @@ export default function EnterprisePage() {
         {/* CLOSING CTA */}
         <section className="ep-section-pad" style={{ background: "var(--bg)", borderTop: "1px solid var(--border)", textAlign: "center" }}>
           <div className="ep-closing">
-            <h2 className="ep-h2">
-              Architect your group&apos;s <span style={{ color: "var(--green)" }}>enterprise AI layer.</span>
-            </h2>
-            <p className="ep-section-desc" style={{ margin: "0 auto 32px" }}>
-              Speak with our enterprise solutions team to review data privacy architecture, VPC options, and group deployment playbooks.
-            </p>
+            <h2 className="ep-h2">{t.rich("closingHeading", accent)}</h2>
+            <p className="ep-section-desc" style={{ margin: "0 auto 32px" }}>{t("closingDesc")}</p>
             <Link href="/contact" className="ep-btn-primary">
-              Request Enterprise Architecture Briefing <ArrowRight size={15} />
+              {t("closingCta")} <ArrowRight size={15} />
             </Link>
           </div>
         </section>

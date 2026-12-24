@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight } from "lucide-react";
 
@@ -17,7 +18,7 @@ interface IndustryOverviewProps {
   capabilities: Capability[];
 }
 
-export default function IndustryOverview({
+export default async function IndustryOverview({
   breadcrumbLabel,
   eyebrow,
   headline,
@@ -25,12 +26,13 @@ export default function IndustryOverview({
   description,
   capabilities,
 }: IndustryOverviewProps) {
+  const t = await getTranslations("IndustryOverview");
   return (
     <>
       <section className="iov-hero-pad">
         <div className="iov-container">
           <div className="iov-breadcrumb">
-            <Link href="/">Industries</Link>
+            <Link href="/">{t("industries")}</Link>
             <span>/</span>
             <span className="is-current">{breadcrumbLabel}</span>
           </div>
@@ -46,7 +48,7 @@ export default function IndustryOverview({
           <p className="iov-desc">{description}</p>
 
           <Link href="/contact" className="iov-btn-primary">
-            Book a Demo <ArrowRight size={15} />
+            {t("bookDemo")} <ArrowRight size={15} />
           </Link>
         </div>
       </section>
@@ -70,13 +72,13 @@ export default function IndustryOverview({
       <section className="iov-closing-section">
         <div className="iov-container">
           <h2 className="iov-closing-heading">
-            See it working for <span style={{ color: "var(--green)" }}>your business.</span>
+            {t("closingHeadingLead")} <span style={{ color: "var(--green)" }}>{t("closingHeadingAccent")}</span>
           </h2>
           <p className="iov-desc" style={{ margin: "0 auto 28px" }}>
-            Book a short call and we&rsquo;ll walk you through a live demo tailored to your workflows.
+            {t("closingDesc")}
           </p>
           <Link href="/contact" className="iov-btn-primary">
-            Book a Demo <ArrowRight size={15} />
+            {t("bookDemo")} <ArrowRight size={15} />
           </Link>
         </div>
       </section>

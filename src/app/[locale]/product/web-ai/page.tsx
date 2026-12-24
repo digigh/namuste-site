@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProductChannelHero from "@/components/ProductChannelHero";
@@ -11,24 +12,25 @@ export const metadata: Metadata = {
   alternates: { canonical: "/product/web-ai" },
 };
 
-export default function WebAIPage() {
+export default async function WebAIPage() {
+  const t = await getTranslations("WebAIPage");
   return (
     <>
       <Navbar />
       <main style={{ background: "var(--bg)", minHeight: "100vh", overflowX: "hidden" }}>
         <ProductChannelHero
-          eyebrow="WEB CONCIERGE WIDGET"
-          headline="Convert passive web traffic into"
-          headlineAccent="qualified conversations."
-          description="A lightweight, beautifully styled web concierge that guides visitors, answers in-depth business questions, and calendars appointments directly inside your website."
-          primaryCta={{ label: "Install Web Concierge", href: "/contact" }}
-          secondaryCta={{ label: "View Setup Guide", href: "/how-it-works" }}
-          closingLine="No forms. Just"
-          closingAccent="instant helpful dialogue."
+          eyebrow={t("eyebrow")}
+          headline={t("headline")}
+          headlineAccent={t("headlineAccent")}
+          description={t("description")}
+          primaryCta={{ label: t("primaryCta"), href: "/contact" }}
+          secondaryCta={{ label: t("secondaryCta"), href: "/how-it-works" }}
+          closingLine={t("closingLine")}
+          closingAccent={t("closingAccent")}
           cards={[
-            { icon: <Zap size={18} />, title: "Zero-Latency Script", desc: "Installs via a single 10KB lightweight tag with zero impact on Google Lighthouse page speed metrics." },
-            { icon: <Target size={18} />, title: "Dynamic Lead Qualification", desc: "Identifies visitor intent and collects company size, timeline, and budget parameters before booking meetings." },
-            { icon: <Palette size={18} />, title: "Custom Brand Theming", desc: "Matches your exact typography, dark/light themes, and color palette for a seamless native feel." },
+            { icon: <Zap size={18} />, title: t("card1Title"), desc: t("card1Desc") },
+            { icon: <Target size={18} />, title: t("card2Title"), desc: t("card2Desc") },
+            { icon: <Palette size={18} />, title: t("card3Title"), desc: t("card3Desc") },
           ]}
         />
       </main>
