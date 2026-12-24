@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Check,
@@ -29,92 +30,78 @@ interface FeatureCategory {
   rows: FeatureRow[];
 }
 
-const COMPARISON_CATEGORIES: FeatureCategory[] = [
-  {
-    title: "CORE CALL HANDLING",
-    rows: [
-      { name: "AI answers incoming calls", solo: true, pro: true, clinic: true },
-      { name: "AI makes outgoing calls", solo: true, pro: true, clinic: true },
-      { name: "Appointment booking (real-time)", solo: true, pro: true, clinic: true },
-      { name: "Clinic & service FAQs", comingSoon: true, solo: true, pro: true, clinic: true },
-      { name: "Patient enquiry capture", comingSoon: true, solo: true, pro: true, clinic: true },
-      { name: "Call recordings & transcripts", solo: true, pro: true, clinic: true },
-      { name: "Calendar integration (Google / other)", comingSoon: true, solo: true, pro: true, clinic: true },
-    ],
-  },
-  {
-    title: "COMMUNICATION CHANNELS",
-    rows: [
-      { name: "WhatsApp AI receptionist", comingSoon: true, solo: false, pro: true, clinic: true },
-      { name: "WhatsApp sessions included", comingSoon: true, solo: false, pro: "500 / month", clinic: "1,000 / month" },
-      { name: "Website AI receptionist (web chat)", comingSoon: true, solo: false, pro: true, clinic: true },
-    ],
-  },
-  {
-    title: "PATIENT MANAGEMENT",
-    rows: [
-      { name: "Appointment reminders (SMS / WhatsApp / call)", comingSoon: true, solo: true, pro: true, clinic: true },
-      { name: "Automated patient follow-ups", solo: false, pro: true, clinic: true },
-      { name: "Missed-enquiry follow-ups", comingSoon: true, solo: false, pro: true, clinic: true },
-      { name: "Patient conversation history", solo: false, pro: true, clinic: true },
-      { name: "Patient information storage (CRM)", solo: false, pro: true, clinic: true },
-    ],
-  },
-  {
-    title: "CLINIC OPERATIONS",
-    rows: [
-      { name: "Multi-doctor support", comingSoon: true, solo: false, pro: false, clinic: true },
-      { name: "Intelligent call routing (by doctor / specialty)", comingSoon: true, solo: false, pro: false, clinic: true },
-      { name: "Doctor-specific calendars", comingSoon: true, solo: false, pro: false, clinic: true },
-      { name: "Centralised patient CRM (across doctors)", comingSoon: true, solo: false, pro: false, clinic: true },
-      { name: "Role-based access (receptionist, staff, admin)", comingSoon: true, solo: false, pro: false, clinic: true },
-    ],
-  },
-  {
-    title: "GROWTH & INSIGHTS",
-    rows: [
-      { name: "Practice-level analytics (calls, bookings, trends)", solo: false, pro: true, clinic: true },
-      { name: "Clinic-wide analytics (multi-doctor)", comingSoon: true, solo: false, pro: false, clinic: true },
-      { name: "Patient recall campaigns (due visits, check-ups)", comingSoon: true, solo: false, pro: false, clinic: true },
-      { name: "No-show recovery (auto re-engagement)", comingSoon: true, solo: false, pro: false, clinic: true },
-      { name: "Reputation & review automation (e.g. Google)", comingSoon: true, solo: false, pro: false, clinic: true },
-      { name: "Revenue attribution (enquiries → bookings)", comingSoon: true, solo: false, pro: false, clinic: true },
-    ],
-  },
-  {
-    title: "PAYMENTS & INTEGRATIONS",
-    rows: [
-      { name: "Payment gateway integration", comingSoon: true, solo: false, pro: false, clinic: true },
-      { name: "Send payment links (consultations / advance)", comingSoon: true, solo: false, pro: false, clinic: true },
-      { name: "Payment gateway charges", comingSoon: true, solo: false, pro: false, clinic: "3.5% per transaction" },
-    ],
-  },
-];
-
-const FAQS = [
-  {
-    q: "How does the 7-Day Free Trial work for Doctors & Clinics?",
-    a: "You get full, unrestricted access to the Namuste Doctors & Clinic Platform for 7 days. This includes real-time voice call answering and calendar booking.",
-  },
-  {
-    q: "How do I start with Solo or Pro?",
-    a: "Click 'Upgrade' or 'Start 7-Day Free Trial' on either the Solo or Pro plan. You will be taken directly to our Doctors Platform portal where your clinic account is provisioned in under 2 minutes.",
-  },
-  {
-    q: "Can I connect my clinic's existing phone number?",
-    a: "Yes. You can simply forward incoming clinic calls when your line is busy or after-hours, or use a dedicated virtual AI receptionist number provided by Namuste.",
-  },
-  {
-    q: "What if I have multiple doctors or clinic branches?",
-    a: "The Clinic plan supports up to 5 doctors with independent calendars and intelligent call routing. For larger multi-branch hospital networks, select 'Contact us' to discuss custom EMR integrations and dedicated account management.",
-  },
-  {
-    q: "Are patient details and call recordings safe?",
-    a: "Yes. All audio streams and patient data are encrypted in transit and at rest with strict medical-grade confidentiality standards.",
-  },
-];
 
 export default function PricingClient() {
+  const t = useTranslations("PricingClient");
+  const COMPARISON_CATEGORIES: FeatureCategory[] = [
+    {
+      title: t("catCoreCallHandling"),
+      rows: [
+        { name: "AI answers incoming calls", solo: true, pro: true, clinic: true },
+        { name: "AI makes outgoing calls", solo: true, pro: true, clinic: true },
+        { name: "Appointment booking (real-time)", solo: true, pro: true, clinic: true },
+        { name: "Clinic & service FAQs", comingSoon: true, solo: true, pro: true, clinic: true },
+        { name: "Patient enquiry capture", comingSoon: true, solo: true, pro: true, clinic: true },
+        { name: "Call recordings & transcripts", solo: true, pro: true, clinic: true },
+        { name: "Calendar integration (Google / other)", comingSoon: true, solo: true, pro: true, clinic: true },
+      ],
+    },
+    {
+      title: t("catCommunicationChannels"),
+      rows: [
+        { name: "WhatsApp AI receptionist", comingSoon: true, solo: false, pro: true, clinic: true },
+        { name: "WhatsApp sessions included", comingSoon: true, solo: false, pro: "500 / month", clinic: "1,000 / month" },
+        { name: "Website AI receptionist (web chat)", comingSoon: true, solo: false, pro: true, clinic: true },
+      ],
+    },
+    {
+      title: t("catPatientManagement"),
+      rows: [
+        { name: "Appointment reminders (SMS / WhatsApp / call)", comingSoon: true, solo: true, pro: true, clinic: true },
+        { name: "Automated patient follow-ups", solo: false, pro: true, clinic: true },
+        { name: "Missed-enquiry follow-ups", comingSoon: true, solo: false, pro: true, clinic: true },
+        { name: "Patient conversation history", solo: false, pro: true, clinic: true },
+        { name: "Patient information storage (CRM)", solo: false, pro: true, clinic: true },
+      ],
+    },
+    {
+      title: t("catClinicOperations"),
+      rows: [
+        { name: "Multi-doctor support", comingSoon: true, solo: false, pro: false, clinic: true },
+        { name: "Intelligent call routing (by doctor / specialty)", comingSoon: true, solo: false, pro: false, clinic: true },
+        { name: "Doctor-specific calendars", comingSoon: true, solo: false, pro: false, clinic: true },
+        { name: "Centralised patient CRM (across doctors)", comingSoon: true, solo: false, pro: false, clinic: true },
+        { name: "Role-based access (receptionist, staff, admin)", comingSoon: true, solo: false, pro: false, clinic: true },
+      ],
+    },
+    {
+      title: t("catGrowthInsights"),
+      rows: [
+        { name: "Practice-level analytics (calls, bookings, trends)", solo: false, pro: true, clinic: true },
+        { name: "Clinic-wide analytics (multi-doctor)", comingSoon: true, solo: false, pro: false, clinic: true },
+        { name: "Patient recall campaigns (due visits, check-ups)", comingSoon: true, solo: false, pro: false, clinic: true },
+        { name: "No-show recovery (auto re-engagement)", comingSoon: true, solo: false, pro: false, clinic: true },
+        { name: "Reputation & review automation (e.g. Google)", comingSoon: true, solo: false, pro: false, clinic: true },
+        { name: "Revenue attribution (enquiries → bookings)", comingSoon: true, solo: false, pro: false, clinic: true },
+      ],
+    },
+    {
+      title: t("catPaymentsIntegrations"),
+      rows: [
+        { name: "Payment gateway integration", comingSoon: true, solo: false, pro: false, clinic: true },
+        { name: "Send payment links (consultations / advance)", comingSoon: true, solo: false, pro: false, clinic: true },
+        { name: "Payment gateway charges", comingSoon: true, solo: false, pro: false, clinic: "3.5% per transaction" },
+      ],
+    },
+  ];
+
+  const FAQS = [
+    { q: t("faq1Q"), a: t("faq1A") },
+    { q: t("faq2Q"), a: t("faq2A") },
+    { q: t("faq3Q"), a: t("faq3A") },
+    { q: t("faq4Q"), a: t("faq4A") },
+    { q: t("faq5Q"), a: t("faq5A") },
+  ];
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [selectedTier, setSelectedTier] = useState<"solo" | "pro" | "clinic">("pro");
   const [hoveredTier, setHoveredTier] = useState<"solo" | "pro" | "clinic" | null>(null);
@@ -158,16 +145,14 @@ export default function PricingClient() {
           <div className="pr-eyebrow-pill">
             <span className="pr-pulse-dot" />
             <Stethoscope size={13} className="pr-hero-icon" />
-            <span>DOCTORS &amp; CLINIC PLATFORM · TRANSPARENT PRICING</span>
+            <span>{t("heroEyebrow")}</span>
           </div>
 
           <h1 className="pr-hero-title">
-            Simple, predictable pricing for <span className="pr-hero-accent">every practice.</span>
+            {t.rich("heroTitle", { accent: (c) => <span className="pr-hero-accent">{c}</span> })}
           </h1>
 
-          <p className="pr-hero-sub">
-            AI Voice Receptionist and Automated WhatsApp Booking built specifically for individual practitioners, dental practices, and multi-doctor polyclinics.
-          </p>
+          <p className="pr-hero-sub">{t("heroSub")}</p>
         </section>
 
         {/* FUNKY & AESTHETIC LAUNCH OFFER BANNER (Theme-Adaptive, No Emojis) */}
@@ -178,23 +163,18 @@ export default function PricingClient() {
               <div className="pr-funky-badge-row">
                 <span className="pr-funky-chip">
                   <BadgePercent size={13} />
-                  <span>SPECIAL LAUNCH OFFER</span>
+                  <span>{t("specialLaunchOffer")}</span>
                 </span>
-                <span className="pr-funky-tag">7 DAY FREE TRIAL</span>
+                <span className="pr-funky-tag">{t("sevenDayTrial")}</span>
               </div>
 
-              <h2 className="pr-funky-heading">
-                Try the Doctors &amp; Clinic AI Platform Free for 7 Days
-              </h2>
+              <h2 className="pr-funky-heading">{t("funkyHeading")}</h2>
 
-              <p className="pr-funky-desc">
-                Experience real-time patient appointment booking.
-                Zero risk and instant 2-minute setup.
-              </p>
+              <p className="pr-funky-desc">{t("funkyDesc")}</p>
 
               <div className="pr-funky-perks">
-                <span className="pr-perk-item"><Check size={13} strokeWidth={3} /> 2-Minute Activation</span>
-                <span className="pr-perk-item"><Check size={13} strokeWidth={3} /> Cancel Anytime</span>
+                <span className="pr-perk-item"><Check size={13} strokeWidth={3} /> {t("activation")}</span>
+                <span className="pr-perk-item"><Check size={13} strokeWidth={3} /> {t("cancelAnytime")}</span>
               </div>
             </div>
 
@@ -205,10 +185,10 @@ export default function PricingClient() {
                 className="pr-funky-cta"
               >
                 <span className="pr-funky-cta-shine" />
-                <span className="pr-funky-cta-text">Start 7-Day Free Trial</span>
+                <span className="pr-funky-cta-text">{t("startTrialCta")}</span>
                 <ArrowRight size={16} />
               </button>
-              <span className="pr-funky-sub-hint">Instant 2-minute setup</span>
+              <span className="pr-funky-sub-hint">{t("instantSetup")}</span>
             </div>
           </div>
         </div>
@@ -216,7 +196,7 @@ export default function PricingClient() {
         {/* PRICING TABLE MATRIX (Theme-adaptive: Light & Dark) */}
         <div className="pr-table-container">
           <div className="pr-table-swipe-hint">
-            Swipe to compare plans <ArrowRight size={13} />
+            {t("swipeHint")} <ArrowRight size={13} />
           </div>
           <div className="pr-table-scroll">
             <table className="pr-pricing-table">
@@ -226,17 +206,13 @@ export default function PricingClient() {
                   <th className="pr-th-features">
                     <div className="pr-features-head-card">
                       <div className="pr-features-badge-row">
-                        <span className="pr-features-title">PLAN MATRIX</span>
+                        <span className="pr-features-title">{t("planMatrix")}</span>
                         <span className="pr-features-free-badge">
-                          <Zap size={11} /> 7-Day Free Trial
+                          <Zap size={11} /> {t("sevenDayTrial")}
                         </span>
                       </div>
-                      <div className="pr-features-head-title">
-                        Choose your clinic tier
-                      </div>
-                      <div className="pr-features-head-sub">
-                        Click any plan to highlight its minutes, calendar syncing &amp; support limits.
-                      </div>
+                      <div className="pr-features-head-title">{t("chooseTier")}</div>
+                      <div className="pr-features-head-sub">{t("chooseTierSub")}</div>
                       <div className="pr-features-tab-row" role="tablist" aria-label="Select practice plan">
                         <button
                           type="button"
@@ -247,7 +223,7 @@ export default function PricingClient() {
                           onMouseEnter={() => setHoveredTier("solo")}
                           onMouseLeave={() => setHoveredTier(null)}
                         >
-                          Solo
+                          {t("soloPlan")}
                         </button>
                         <button
                           type="button"
@@ -258,7 +234,7 @@ export default function PricingClient() {
                           onMouseEnter={() => setHoveredTier("pro")}
                           onMouseLeave={() => setHoveredTier(null)}
                         >
-                          <Star size={10} fill="currentColor" /> Pro
+                          <Star size={10} fill="currentColor" /> {t("proPlan")}
                         </button>
                         <button
                           type="button"
@@ -269,12 +245,12 @@ export default function PricingClient() {
                           onMouseEnter={() => setHoveredTier("clinic")}
                           onMouseLeave={() => setHoveredTier(null)}
                         >
-                          Clinic
+                          {t("clinicPlan")}
                         </button>
                       </div>
                       <div className="pr-features-guarantee-row">
-                        <span><Check size={11} strokeWidth={3} /> Instant 2-Min Setup</span>
-                        <span><Check size={11} strokeWidth={3} /> No Lock-in</span>
+                        <span><Check size={11} strokeWidth={3} /> {t("instant2MinSetup")}</span>
+                        <span><Check size={11} strokeWidth={3} /> {t("noLockIn")}</span>
                       </div>
                     </div>
                   </th>
@@ -289,21 +265,21 @@ export default function PricingClient() {
                     <div className={`pr-plan-card pr-plan-card-solo ${selectedTier === "solo" ? "is-solo-selected" : ""}`}>
                       {selectedTier === "solo" ? (
                         <div className="pr-selected-pill pr-solo-selected-pill">
-                          <Check size={11} strokeWidth={3} /> Selected Plan
+                          <Check size={11} strokeWidth={3} /> {t("selectedPlan")}
                         </div>
                       ) : (
-                        <div className="pr-select-hint">Click to inspect</div>
+                        <div className="pr-select-hint">{t("clickToInspect")}</div>
                       )}
-                      <div className="pr-plan-name">Solo</div>
-                      <div className="pr-plan-sub">For individual doctors</div>
+                      <div className="pr-plan-name">{t("soloPlan")}</div>
+                      <div className="pr-plan-sub">{t("soloSub")}</div>
                       <div className="pr-plan-price">
                         <span className="pr-curr">₹</span>
                         <span className="pr-amount">999</span>
-                        <span className="pr-period"> / 30 days</span>
+                        <span className="pr-period"> {t("per30Days")}</span>
                       </div>
                       <div className="pr-plan-limits">
-                        <div>1 doctor</div>
-                        <div>100 voice minutes / month</div>
+                        <div>{t("soloLimit1")}</div>
+                        <div>{t("soloLimit2")}</div>
                       </div>
                     </div>
                   </th>
@@ -318,25 +294,25 @@ export default function PricingClient() {
                     <div className={`pr-plan-card pr-plan-card-pro ${selectedTier === "pro" ? "is-pro-selected" : ""}`}>
                       <div className="pr-badge-group">
                         <div className="pr-popular-badge">
-                          <Star size={11} fill="currentColor" /> Most popular
+                          <Star size={11} fill="currentColor" /> {t("mostPopular")}
                         </div>
                         {selectedTier === "pro" && (
                           <div className="pr-selected-pill pr-pro-selected-pill">
-                            <Check size={11} strokeWidth={3} /> Selected
+                            <Check size={11} strokeWidth={3} /> {t("selected")}
                           </div>
                         )}
                       </div>
-                      <div className="pr-plan-name">Pro</div>
-                      <div className="pr-plan-sub">For growing practices</div>
+                      <div className="pr-plan-name">{t("proPlan")}</div>
+                      <div className="pr-plan-sub">{t("proSub")}</div>
                       <div className="pr-plan-price">
                         <span className="pr-curr">₹</span>
                         <span className="pr-amount">4,999</span>
-                        <span className="pr-period"> / 30 days</span>
+                        <span className="pr-period"> {t("per30Days")}</span>
                       </div>
                       <div className="pr-plan-limits">
-                        <div>Up to 5 doctors</div>
-                        <div>1,000 voice minutes / month</div>
-                        <div>500 WhatsApp sessions / month</div>
+                        <div>{t("proLimit1")}</div>
+                        <div>{t("proLimit2")}</div>
+                        <div>{t("proLimit3")}</div>
                       </div>
                     </div>
                   </th>
@@ -351,22 +327,22 @@ export default function PricingClient() {
                     <div className={`pr-plan-card pr-plan-card-clinic ${selectedTier === "clinic" ? "is-clinic-selected" : ""}`}>
                       {selectedTier === "clinic" ? (
                         <div className="pr-selected-pill pr-clinic-selected-pill">
-                          <Check size={11} strokeWidth={3} /> Selected Plan
+                          <Check size={11} strokeWidth={3} /> {t("selectedPlan")}
                         </div>
                       ) : (
-                        <div className="pr-select-hint">Click to inspect</div>
+                        <div className="pr-select-hint">{t("clickToInspect")}</div>
                       )}
-                      <div className="pr-plan-name">Clinic</div>
-                      <div className="pr-plan-sub">For multi-doctor clinics</div>
+                      <div className="pr-plan-name">{t("clinicPlan")}</div>
+                      <div className="pr-plan-sub">{t("clinicSub")}</div>
                       <div className="pr-plan-price">
                         <span className="pr-curr">₹</span>
                         <span className="pr-amount">9,999</span>
-                        <span className="pr-period"> / 30 days</span>
+                        <span className="pr-period"> {t("per30Days")}</span>
                       </div>
                       <div className="pr-plan-limits">
-                        <div>Up to 10 doctors</div>
-                        <div>2,000 voice minutes / month</div>
-                        <div>1,000 WhatsApp sessions / month</div>
+                        <div>{t("clinicLimit1")}</div>
+                        <div>{t("clinicLimit2")}</div>
+                        <div>{t("clinicLimit3")}</div>
                       </div>
                     </div>
                   </th>
@@ -388,7 +364,7 @@ export default function PricingClient() {
                         <td className="pr-feature-name-td">
                           <span className="pr-feature-label">{row.name}</span>
                           {row.comingSoon && (
-                            <span className="pr-coming-soon-badge">Coming soon</span>
+                            <span className="pr-coming-soon-badge">{t("comingSoon")}</span>
                           )}
                         </td>
 
@@ -425,8 +401,8 @@ export default function PricingClient() {
                 <tr className="pr-action-row">
                   <td className="pr-action-td-empty">
                     <div className="pr-action-features-hint">
-                      <div className="pr-action-features-title">Ready to launch?</div>
-                      <div className="pr-action-features-sub">7-Day Free Trial on Solo &amp; Pro</div>
+                      <div className="pr-action-features-title">{t("readyToLaunch")}</div>
+                      <div className="pr-action-features-sub">{t("trialOnSoloPro")}</div>
                     </div>
                   </td>
 
@@ -443,9 +419,9 @@ export default function PricingClient() {
                       className={`pr-btn-upgrade pr-btn-luminous is-solo-btn ${selectedTier === "solo" ? "is-active-btn" : ""}`}
                     >
                       <span className="pr-btn-shine" />
-                      <span>Claim Free Trial</span>
+                      <span>{t("claimFreeTrial")}</span>
                     </button>
-                    <span className="pr-action-sub">7-Day Free Trial · Solo</span>
+                    <span className="pr-action-sub">{t("trialDotSolo")}</span>
                   </td>
 
                   {/* PRO ACTION -> DOS PORTAL */}
@@ -461,9 +437,9 @@ export default function PricingClient() {
                       className={`pr-btn-upgrade pr-btn-luminous is-pro-btn ${selectedTier === "pro" ? "is-active-btn" : ""}`}
                     >
                       <span className="pr-btn-shine" />
-                      <span>Claim Free Trial</span>
+                      <span>{t("claimFreeTrial")}</span>
                     </button>
-                    <span className="pr-action-sub">7-Day Free Trial · Most Popular</span>
+                    <span className="pr-action-sub">{t("trialDotMostPopular")}</span>
                   </td>
 
                   {/* CLINIC ACTION -> CONTACT US */}
@@ -477,10 +453,10 @@ export default function PricingClient() {
                       href="/contact"
                       className={`pr-btn-contact ${selectedTier === "clinic" ? "is-clinic-active-btn" : ""}`}
                     >
-                      <span>Contact us</span>
+                      <span>{t("contactUs")}</span>
                       <ArrowRight size={14} />
                     </Link>
-                    <span className="pr-action-sub">Multi-Doctor Setup</span>
+                    <span className="pr-action-sub">{t("multiDoctorSetup")}</span>
                   </td>
                 </tr>
               </tbody>
@@ -491,9 +467,9 @@ export default function PricingClient() {
         {/* FAQ SECTION */}
         <section className="pr-faq-section">
           <div className="pr-faq-header">
-            <span className="pr-eyebrow-pill">COMMON QUESTIONS</span>
+            <span className="pr-eyebrow-pill">{t("commonQuestions")}</span>
             <h2 className="pr-faq-title">
-              Everything you need to know about <span style={{ color: "var(--green)" }}>plans &amp; trials.</span>
+              {t.rich("faqHeading", { accent: (c) => <span style={{ color: "var(--green)" }}>{c}</span> })}
             </h2>
           </div>
 
@@ -525,12 +501,10 @@ export default function PricingClient() {
 
         {/* CLOSING STRIP */}
         <section className="pr-closing-box">
-          <h3 className="pr-closing-title">Have custom requirements or a multi-branch network?</h3>
-          <p className="pr-closing-sub">
-            Our clinical integration engineers can configure custom on-prem EMR connectors and private hospital SIP trunks.
-          </p>
+          <h3 className="pr-closing-title">{t("closingTitle")}</h3>
+          <p className="pr-closing-sub">{t("closingSub")}</p>
           <Link href="/contact" className="pr-closing-btn">
-            <span>Talk to Clinical Specialists</span>
+            <span>{t("closingCta")}</span>
             <ArrowRight size={15} />
           </Link>
         </section>
