@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Stethoscope, Building2 } from "lucide-react";
 import { ExperienceShell } from "./ExperienceChrome";

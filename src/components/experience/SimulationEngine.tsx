@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, RotateCcw, CheckCircle2 } from "lucide-react";
 import type { SimConfig } from "@/lib/experienceSimulations";
