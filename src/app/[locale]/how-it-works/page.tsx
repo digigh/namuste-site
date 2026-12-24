@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Card, CardContent } from "@/components/ui/card";
@@ -12,52 +13,19 @@ export const metadata: Metadata = {
   alternates: { canonical: "/how-it-works" },
 };
 
-const STEPS = [
-  {
-    num: "01",
-    title: "Choose a Purpose-Built Workflow",
-    icon: <Layers size={20} />,
-    desc: "Select from pre-configured playbooks for Doctors & Clinics, Legal/Accounting Intake, Distribution Helplines, Admissions, or custom enterprise flows.",
-  },
-  {
-    num: "02",
-    title: "Ingest Verified Business Knowledge",
-    icon: <BookOpen size={20} />,
-    desc: "Upload price lists, practitioner timetables, clinic FAQs, service scopes, and operational handbooks. Namuste indexes approved facts with zero hallucination.",
-  },
-  {
-    num: "03",
-    title: "Configure Actions & Escalation Rules",
-    icon: <Sliders size={20} />,
-    desc: "Define calendar booking links, CRM webhook endpoints, qualification criteria, and human transfer conditions for high-priority conversations.",
-  },
-  {
-    num: "04",
-    title: "Connect Native Channels",
-    icon: <Network size={20} />,
-    desc: "Activate telephony PBX forwarding for Voice AI, connect official WhatsApp Business Cloud API numbers, and embed the 10KB web concierge script.",
-  },
-  {
-    num: "05",
-    title: "Test with Live Multilingual Audio",
-    icon: <Play size={20} />,
-    desc: "Run simulated patient, customer, or dealer calls in our sandbox environment to calibrate cadence, accents, and boundary checks before going live.",
-  },
-  {
-    num: "06",
-    title: "Launch with Human-in-the-Loop",
-    icon: <Rocket size={20} />,
-    desc: "Deploy live. Your human team receives real-time screen notifications, contextual handover transcripts, and instant outcome confirmations.",
-  },
-  {
-    num: "07",
-    title: "Continuous Outcome Learning",
-    icon: <LineChart size={20} />,
-    desc: "Namuste analyzes unanswered nuances and conversational drop-offs, surfacing actionable knowledge base refinements for your administrators.",
-  },
-];
-
-export default function HowItWorksPage() {
+export default async function HowItWorksPage() {
+  const t = await getTranslations("HowItWorksPage");
+  const accent = { accent: (c: React.ReactNode) => <span style={{ color: "var(--green)" }}>{c}</span> };
+  const accentStrong = { accent: (c: React.ReactNode) => <span style={{ color: "var(--green)", fontWeight: 700 }}>{c}</span> };
+  const STEPS = [
+    { num: "01", title: t("step1Title"), icon: <Layers size={20} />, desc: t("step1Desc") },
+    { num: "02", title: t("step2Title"), icon: <BookOpen size={20} />, desc: t("step2Desc") },
+    { num: "03", title: t("step3Title"), icon: <Sliders size={20} />, desc: t("step3Desc") },
+    { num: "04", title: t("step4Title"), icon: <Network size={20} />, desc: t("step4Desc") },
+    { num: "05", title: t("step5Title"), icon: <Play size={20} />, desc: t("step5Desc") },
+    { num: "06", title: t("step6Title"), icon: <Rocket size={20} />, desc: t("step6Desc") },
+    { num: "07", title: t("step7Title"), icon: <LineChart size={20} />, desc: t("step7Desc") },
+  ];
   return (
     <>
       <Navbar />
@@ -67,28 +35,22 @@ export default function HowItWorksPage() {
           <div className="hiw-container">
             <div className="hiw-eyebrow">
               <span className="hiw-eyebrow-dot" />
-              DEPLOYMENT ARCHITECTURE
+              {t("eyebrow")}
               <span className="hiw-eyebrow-rule" />
             </div>
-            <h1 className="hiw-headline">
-              The 7-step roadmap from knowledge to <span style={{ color: "var(--green)" }}>autonomous outcomes.</span>
-            </h1>
-            <p className="hiw-desc">
-              Deploy in under 48 hours. No complex coding or machine learning expertise required.
-            </p>
+            <h1 className="hiw-headline">{t.rich("headline", accent)}</h1>
+            <p className="hiw-desc">{t("description")}</p>
             <div className="hiw-actions">
               <Link href="/contact" className="hiw-btn-primary">
-                Start Your Deployment <ArrowRight size={15} />
+                {t("primaryCta")} <ArrowRight size={15} />
               </Link>
               <Link href="/industries/doctors-and-clinics" className="hiw-btn-secondary">
-                View Clinic Demo <ArrowRight size={15} />
+                {t("secondaryCta")} <ArrowRight size={15} />
               </Link>
             </div>
           </div>
 
-          <div className="hiw-hero-line">
-            Simple setup. <span style={{ color: "var(--green)", fontWeight: 700 }}>Enterprise grade execution.</span>
-          </div>
+          <div className="hiw-hero-line">{t.rich("heroLine", accentStrong)}</div>
         </section>
 
         {/* TIMELINE */}

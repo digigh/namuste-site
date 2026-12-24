@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Card, CardContent } from "@/components/ui/card";
@@ -21,64 +22,18 @@ export const metadata: Metadata = {
   alternates: { canonical: "/use-cases" },
 };
 
-const USE_CASES = [
-  {
-    id: "receptionist",
-    icon: <PhoneForwarded size={20} />,
-    title: "AI Receptionist",
-    subtitle: "Front-desk answering & schedule coordination",
-    desc: "Answers routine enquiries, checks live clinician/partner availability, captures caller details, and schedules appointments with zero hold times.",
-    example: "Patient calls clinic → AI answers in 1 ring → Confirms dermatologist slot → WhatsApp calendar invite dispatched.",
-    tag: "Most Popular",
-  },
-  {
-    id: "qualification",
-    icon: <UserCheck size={20} />,
-    title: "Lead Qualification Agent",
-    subtitle: "Screen high-intent prospects before human calls",
-    desc: "Asks business-defined qualifying questions (budget, scale, location, urgency), filters out spam, and prioritizes top leads for sales reps.",
-    example: "Prospective corporate client → Qualifies turnover and jurisdiction → Schedules partner consultation call.",
-    tag: "High ROI",
-  },
-  {
-    id: "support",
-    icon: <Headphones size={20} />,
-    title: "24/7 Customer Support",
-    subtitle: "First-contact resolution for common queries",
-    desc: "Resolves billing questions, order statuses, warranty inquiries, and account updates while escalating complex disputes with full history.",
-    example: "Retailer asks about order status → AI verifies invoice ID → Shares live driver location and estimated arrival.",
-    tag: "Omnichannel",
-  },
-  {
-    id: "surveys",
-    icon: <BarChart2 size={20} />,
-    title: "Voice & Chat Survey Agent",
-    subtitle: "Structured multilingual interview execution",
-    desc: "Conducts multi-turn voice interviews across thousands of respondents simultaneously with dynamic branching and verified data capture.",
-    example: "Outbound study call in Bengali → Completes 5-question satisfaction survey → Tabulates metrics in BI dashboard.",
-    tag: "Multilingual",
-  },
-  {
-    id: "helplines",
-    icon: <LifeBuoy size={20} />,
-    title: "Public & Enterprise Helplines",
-    subtitle: "Consistent information dissemination at scale",
-    desc: "Provides accessible, certified guidelines across regional languages for policy queries, campus admissions, and product guidelines.",
-    example: "Farmer calls helpline → AI provides recommended sowing practices for current weather conditions.",
-    tag: "High Capacity",
-  },
-  {
-    id: "followup",
-    icon: <Repeat size={20} />,
-    title: "Follow-up & Nurturing Agent",
-    subtitle: "Automated reminders, renewals & confirmations",
-    desc: "Proactively reminds clients of upcoming appointments, pending document submissions, and subscription renewals via voice or WhatsApp.",
-    example: "Pre-visit call 24h prior → Patient confirms attendance → Clinic front desk sees updated schedule.",
-    tag: "Retention",
-  },
-];
-
-export default function UseCasesPage() {
+export default async function UseCasesPage() {
+  const t = await getTranslations("UseCasesPage");
+  const accent = { accent: (c: React.ReactNode) => <span style={{ color: "var(--green)" }}>{c}</span> };
+  const accentStrong = { accent: (c: React.ReactNode) => <span style={{ color: "var(--green)", fontWeight: 700 }}>{c}</span> };
+  const USE_CASES = [
+    { id: "receptionist", icon: <PhoneForwarded size={20} />, title: t("uc1Title"), subtitle: t("uc1Subtitle"), desc: t("uc1Desc"), example: t("uc1Example"), tag: t("uc1Tag") },
+    { id: "qualification", icon: <UserCheck size={20} />, title: t("uc2Title"), subtitle: t("uc2Subtitle"), desc: t("uc2Desc"), example: t("uc2Example"), tag: t("uc2Tag") },
+    { id: "support", icon: <Headphones size={20} />, title: t("uc3Title"), subtitle: t("uc3Subtitle"), desc: t("uc3Desc"), example: t("uc3Example"), tag: t("uc3Tag") },
+    { id: "surveys", icon: <BarChart2 size={20} />, title: t("uc4Title"), subtitle: t("uc4Subtitle"), desc: t("uc4Desc"), example: t("uc4Example"), tag: t("uc4Tag") },
+    { id: "helplines", icon: <LifeBuoy size={20} />, title: t("uc5Title"), subtitle: t("uc5Subtitle"), desc: t("uc5Desc"), example: t("uc5Example"), tag: t("uc5Tag") },
+    { id: "followup", icon: <Repeat size={20} />, title: t("uc6Title"), subtitle: t("uc6Subtitle"), desc: t("uc6Desc"), example: t("uc6Example"), tag: t("uc6Tag") },
+  ];
   return (
     <>
       <Navbar />
@@ -88,28 +43,22 @@ export default function UseCasesPage() {
           <div className="uc-container">
             <div className="uc-eyebrow">
               <span className="uc-eyebrow-dot" />
-              UNIVERSAL CAPABILITIES
+              {t("eyebrow")}
               <span className="uc-eyebrow-rule" />
             </div>
-            <h1 className="uc-headline">
-              Six proven conversational workflows. <span style={{ color: "var(--green)" }}>Endless industry applications.</span>
-            </h1>
-            <p className="uc-desc">
-              Every use case transforms a high-volume communication failure point into a structured, measurable business outcome.
-            </p>
+            <h1 className="uc-headline">{t.rich("headline", accent)}</h1>
+            <p className="uc-desc">{t("description")}</p>
             <div className="uc-actions">
               <Link href="/contact" className="uc-btn-primary">
-                Configure a Custom Use Case <ArrowRight size={15} />
+                {t("primaryCta")} <ArrowRight size={15} />
               </Link>
               <Link href="/industries/doctors-and-clinics" className="uc-btn-secondary">
-                See Clinic Receptionist Demo <ArrowRight size={15} />
+                {t("secondaryCta")} <ArrowRight size={15} />
               </Link>
             </div>
           </div>
 
-          <div className="uc-hero-line">
-            One conversation. <span style={{ color: "var(--green)", fontWeight: 700 }}>One structured next step.</span>
-          </div>
+          <div className="uc-hero-line">{t.rich("heroLine", accentStrong)}</div>
         </section>
 
         {/* USE CASES GRID */}
@@ -130,7 +79,7 @@ export default function UseCasesPage() {
                     </div>
 
                     <div className="uc-example-box">
-                      <div className="uc-example-label">Example Flow</div>
+                      <div className="uc-example-label">{t("exampleFlowLabel")}</div>
                       <div className="uc-example-text">{uc.example}</div>
                     </div>
                   </CardContent>
