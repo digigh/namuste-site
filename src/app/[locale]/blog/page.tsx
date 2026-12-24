@@ -1,5 +1,6 @@
 import React from "react";
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
@@ -20,25 +21,23 @@ function formatDate(iso?: string) {
 
 export default async function BlogIndexPage() {
   const posts = await getPosts();
+  const t = await getTranslations("BlogIndexPage");
 
   return (
     <>
       <Navbar />
       <main style={{ background: "var(--bg)", minHeight: "100vh" }}>
         <section className="blog-hero">
-          <span className="blog-kicker">NAMUSTÉ BLOG</span>
+          <span className="blog-kicker">{t("kicker")}</span>
           <h1 className="blog-h1">
-            Ideas on never <span className="blog-accent">missing a call</span>.
+            {t.rich("headline", { accent: (c) => <span className="blog-accent">{c}</span> })}
           </h1>
-          <p className="blog-sub">
-            Playbooks, product updates and stories from clinics, salons, distributors and the teams
-            building with Namusté.
-          </p>
+          <p className="blog-sub">{t("subheading")}</p>
         </section>
 
         <section className="blog-grid-wrap">
           {posts.length === 0 ? (
-            <p className="blog-empty">No posts yet — check back soon.</p>
+            <p className="blog-empty">{t("noPosts")}</p>
           ) : (
             <div className="blog-grid">
               {posts.map((post) => (

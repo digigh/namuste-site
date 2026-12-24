@@ -1,4 +1,5 @@
 import React from "react";
+import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -56,15 +57,14 @@ export default async function BlogPostPage({
   if (!post) notFound();
 
   const comments = await getApprovedComments(post.id);
+  const t = await getTranslations("BlogPostPage");
 
   return (
     <>
       <Navbar />
       <main style={{ background: "var(--bg)", minHeight: "100vh" }}>
         {preview && (
-          <div className="blog-preview-banner">
-            Preview mode — showing the current draft, not necessarily published.
-          </div>
+          <div className="blog-preview-banner">{t("previewBanner")}</div>
         )}
         <article className="blog-post">
           <div className="blog-post-head">
@@ -100,7 +100,7 @@ export default async function BlogPostPage({
 
           <section className="blog-comments">
             <h2 className="blog-comments-title">
-              {comments.length > 0 ? `${comments.length} comment${comments.length === 1 ? "" : "s"}` : "Comments"}
+              {comments.length > 0 ? t("commentsCount", { count: comments.length }) : t("comments")}
             </h2>
 
             <div className="blog-comments-list">

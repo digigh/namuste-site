@@ -678,5 +678,26 @@
     "closingHeading": "Give your clinic the <accent>calm front desk</accent> it deserves.",
     "closingDesc": "Set up Namuste for your clinic in under 48 hours with zero hardware required.",
     "closingCta": "Schedule Clinic Assistant Demo"
+  },
+  "BlogIndexPage": {
+    "kicker": "NAMUSTÉ BLOG",
+    "headline": "Ideas on never <accent>missing a call</accent>.",
+    "subheading": "Playbooks, product updates and stories from clinics, salons, distributors and the teams building with Namusté.",
+    "noPosts": "No posts yet — check back soon."
+  },
+  "BlogPostPage": {
+    "previewBanner": "Preview mode — showing the current draft, not necessarily published.",
+    "comments": "Comments",
+    "commentsCount": "{count, plural, one {# comment} other {# comments}}"
+  },
+  "BlogCommentForm": {
+    "errSubmit": "Could not submit your comment. Please try again.",
+    "errGeneric": "Something went wrong.",
+    "thanksMessage": "Thanks — your comment is in for review and will appear once approved.",
+    "namePlaceholder": "Your name",
+    "emailPlaceholder": "Your email (not published)",
+    "bodyPlaceholder": "Write a comment…",
+    "submitting": "Submitting…",
+    "postComment": "Post comment"
   }
 }

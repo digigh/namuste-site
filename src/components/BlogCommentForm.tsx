@@ -1,10 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
+import { useTranslations } from "next-intl";
 
 const CMS_URL = (process.env.NEXT_PUBLIC_CMS_URL || "http://localhost:3100").replace(/\/$/, "");
 
 export default function BlogCommentForm({ postId }: { postId: number }) {
+  const t = useTranslations("BlogCommentForm");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [body, setBody] = useState("");
@@ -25,7 +27,7 @@ export default function BlogCommentForm({ postId }: { postId: number }) {
         body: JSON.stringify({ post: postId, name, email, body }),
       });
 
-      if (!res.ok) throw new Error("Could not submit your comment. Please try again.");
+      if (!res.ok) throw new Error(t("errSubmit"));
 
       setStatus("done");
       setName("");
@@ -33,15 +35,13 @@ export default function BlogCommentForm({ postId }: { postId: number }) {
       setBody("");
     } catch (err) {
       setStatus("error");
-      setError(err instanceof Error ? err.message : "Something went wrong.");
+      setError(err instanceof Error ? err.message : t("errGeneric"));
     }
   };
 
   if (status === "done") {
     return (
-      <div className="blog-comment-done">
-        Thanks — your comment is in for review and will appear once approved.
-      </div>
+      <div className="blog-comment-done">{t("thanksMessage")}</div>
     );
   }
 
@@ -50,21 +50,21 @@ export default function BlogCommentForm({ postId }: { postId: number }) {
       <div className="blog-comment-row">
         <input
           type="text"
-          placeholder="Your name"
+          placeholder={t("namePlaceholder")}
           value={name}
           onChange={(e) => setName(e.target.value)}
           required
         />
         <input
           type="email"
-          placeholder="Your email (not published)"
+          placeholder={t("emailPlaceholder")}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
         />
       </div>
       <textarea
-        placeholder="Write a comment…"
+        placeholder={t("bodyPlaceholder")}
         value={body}
         onChange={(e) => setBody(e.target.value)}
         rows={4}
@@ -72,7 +72,7 @@ export default function BlogCommentForm({ postId }: { postId: number }) {
       />
       {error && <div className="blog-comment-error">{error}</div>}
       <button type="submit" disabled={status === "submitting"}>
-        {status === "submitting" ? "Submitting…" : "Post comment"}
+        {status === "submitting" ? t("submitting") : t("postComment")}
       </button>
 
       <style>{`
