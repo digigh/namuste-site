@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { CheckCircle2, ArrowRight, ArrowLeft, Phone, MessageSquare, Globe } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -28,6 +29,7 @@ const languageOptions = [
 ];
 
 export default function DemoBookingWizard() {
+  const t = useTranslations("DemoBookingWizard");
   const [step, setStep] = useState<number>(1);
   const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
   const [formData, setFormData] = useState({
@@ -82,19 +84,19 @@ export default function DemoBookingWizard() {
 
   const validateStep1 = () => {
     const err: Record<string, string> = {};
-    if (!formData.name.trim()) err.name = "Please enter your name";
-    if (!formData.email.trim() || !formData.email.includes("@")) err.email = "Please enter a valid email address";
+    if (!formData.name.trim()) err.name = t("errName");
+    if (!formData.email.trim() || !formData.email.includes("@")) err.email = t("errEmail");
 
     const cleanMobile = formData.mobile.replace(/\D/g, "");
     if (!cleanMobile) {
-      err.mobile = "Please enter your 10-digit mobile number";
+      err.mobile = t("errMobileRequired");
     } else if (!["6", "7", "8", "9"].includes(cleanMobile[0])) {
-      err.mobile = "Mobile number must start with 6, 7, 8, or 9";
+      err.mobile = t("errMobileStart");
     } else if (cleanMobile.length !== 10) {
-      err.mobile = "Mobile number must be exactly 10 digits";
+      err.mobile = t("errMobileLength");
     }
 
-    if (!formData.company.trim()) err.company = "Please enter your organization name";
+    if (!formData.company.trim()) err.company = t("errCompany");
     setErrors(err);
     return Object.keys(err).length === 0;
   };
@@ -146,12 +148,12 @@ export default function DemoBookingWizard() {
           <div className="dbw-success-icon">
             <CheckCircle2 size={32} />
           </div>
-          <h3 className="dbw-success-title">Thank You, {formData.name}</h3>
+          <h3 className="dbw-success-title">{t("successTitle", { name: formData.name })}</h3>
           <p className="dbw-success-desc">
-            We have received your requirements for <strong style={{ color: "var(--green)" }}>{formData.industry}</strong>. A Namuste solution architect will reach out within 4 business hours with an interactive tailored walkthrough.
+            {t.rich("successDesc", { industry: formData.industry, strong: (c) => <strong style={{ color: "var(--green)" }}>{c}</strong> })}
           </p>
           <Badge className="dbw-success-badge">
-            <span className="dbw-success-badge-dot" /> Tailored Demo In Progress
+            <span className="dbw-success-badge-dot" /> {t("successBadge")}
           </Badge>
         </CardContent>
       </Card>
@@ -165,14 +167,14 @@ export default function DemoBookingWizard() {
           {/* Step Progress Bar */}
           <div className="dbw-progress-row">
             <div className="dbw-progress-left">
-              <Badge variant="secondary" className="dbw-step-badge">Step {step} of 2</Badge>
+              <Badge variant="secondary" className="dbw-step-badge">{t("stepOf", { step })}</Badge>
               <span className="dbw-progress-label">
-                {step === 1 ? "Contact & Practice Info" : "Workflows, Channels & Languages"}
+                {step === 1 ? t("step1Label") : t("step2Label")}
               </span>
             </div>
             {step === 2 && (
               <button type="button" onClick={() => setStep(1)} className="dbw-back-btn">
-                <ArrowLeft size={13} /> Back
+                <ArrowLeft size={13} /> {t("back")}
               </button>
             )}
           </div>
@@ -182,12 +184,12 @@ export default function DemoBookingWizard() {
             <div className="dbw-step-body">
               <div className="dbw-two-col">
                 <div>
-                  <label className="dbw-label">Full Name *</label>
+                  <label className="dbw-label">{t("fullNameLabel")}</label>
                   <input
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="Dr. / Mr. / Ms. Full Name"
+                    placeholder={t("fullNamePlaceholder")}
                     className="dbw-input"
                     style={{ borderColor: errors.name ? "var(--coral)" : undefined }}
                   />
@@ -195,7 +197,7 @@ export default function DemoBookingWizard() {
                 </div>
 
                 <div>
-                  <label className="dbw-label">Work Email *</label>
+                  <label className="dbw-label">{t("workEmailLabel")}</label>
                   <input
                     type="email"
                     value={formData.email}
@@ -211,8 +213,8 @@ export default function DemoBookingWizard() {
               <div className="dbw-two-col">
                 <div>
                   <label className="dbw-label dbw-label-row">
-                    <span>Mobile Number *</span>
-                    <span className="dbw-label-hint">10 digits (starts with 6-9)</span>
+                    <span>{t("mobileLabel")}</span>
+                    <span className="dbw-label-hint">{t("mobileHint")}</span>
                   </label>
                   <div className="dbw-mobile-wrap">
                     <span className="dbw-mobile-prefix">+91</span>
@@ -232,12 +234,12 @@ export default function DemoBookingWizard() {
                 </div>
 
                 <div>
-                  <label className="dbw-label">Practice / Clinic / Company Name *</label>
+                  <label className="dbw-label">{t("companyLabel")}</label>
                   <input
                     type="text"
                     value={formData.company}
                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                    placeholder="e.g. Apex Skin Clinic or Veritas Advisory"
+                    placeholder={t("companyPlaceholder")}
                     className="dbw-input"
                     style={{ borderColor: errors.company ? "var(--coral)" : undefined }}
                   />
@@ -246,7 +248,7 @@ export default function DemoBookingWizard() {
               </div>
 
               <div>
-                <label className="dbw-label">Primary Industry Vertical</label>
+                <label className="dbw-label">{t("industryLabel")}</label>
                 <select
                   value={formData.industry}
                   onChange={(e) => setFormData({ ...formData, industry: e.target.value })}
@@ -259,7 +261,7 @@ export default function DemoBookingWizard() {
               </div>
 
               <button type="submit" className="dbw-btn-primary">
-                Continue to Workflow Customization <ArrowRight size={15} />
+                {t("continueCta")} <ArrowRight size={15} />
               </button>
             </div>
           ) : (
@@ -267,7 +269,7 @@ export default function DemoBookingWizard() {
             <div className="dbw-step-body">
               {/* Enquiry Volume */}
               <div>
-                <label className="dbw-label">Expected Daily Enquiry / Call Volume</label>
+                <label className="dbw-label">{t("volumeLabel")}</label>
                 <div className="dbw-two-col">
                   {volumes.map((v) => (
                     <button
@@ -284,7 +286,7 @@ export default function DemoBookingWizard() {
 
               {/* Channels Needed */}
               <div>
-                <label className="dbw-label">Channels Required</label>
+                <label className="dbw-label">{t("channelsLabel")}</label>
                 <div className="dbw-pill-row">
                   {[
                     { name: "Voice AI (Inbound/Outbound)", icon: <Phone size={14} /> },
@@ -309,7 +311,7 @@ export default function DemoBookingWizard() {
 
               {/* Multilingual Selection */}
               <div>
-                <label className="dbw-label">Languages Needed</label>
+                <label className="dbw-label">{t("languagesLabel")}</label>
                 <div className="dbw-pill-row dbw-pill-row-tight">
                   {languageOptions.map((lang) => {
                     const isSelected = formData.languages.includes(lang);
@@ -329,18 +331,18 @@ export default function DemoBookingWizard() {
 
               {/* Biggest Challenge / Objective */}
               <div>
-                <label className="dbw-label">Primary Goal or Current Communication Friction</label>
+                <label className="dbw-label">{t("challengeLabel")}</label>
                 <textarea
                   rows={3}
                   value={formData.challenge}
                   onChange={(e) => setFormData({ ...formData, challenge: e.target.value })}
-                  placeholder="e.g. Front-desk misses calls during peak patient hours; need automated appointment booking and WhatsApp reminders."
+                  placeholder={t("challengePlaceholder")}
                   className="dbw-input dbw-textarea"
                 />
               </div>
 
               <button type="submit" disabled={status === "submitting"} className="dbw-btn-primary">
-                {status === "submitting" ? "Submitting Customization..." : "Confirm & Schedule Live AI Demo"} <ArrowRight size={15} />
+                {status === "submitting" ? t("submitting") : t("confirmCta")} <ArrowRight size={15} />
               </button>
             </div>
           )}

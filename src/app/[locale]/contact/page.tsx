@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import DemoBookingWizard from "@/components/DemoBookingWizard";
@@ -11,14 +12,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-const GUARANTEES = [
-  "Live test call with your custom business knowledge",
-  "Demonstration of sub-600ms multilingual voice cadence",
-  "Step-by-step calendar, WhatsApp & CRM integration walkthrough",
-  "Custom SLA, pricing & ROI calculation for your enquiry volume",
-];
-
-export default function ContactPage() {
+export default async function ContactPage() {
+  const t = await getTranslations("ContactPage");
+  const GUARANTEES = [t("guarantee1"), t("guarantee2"), t("guarantee3"), t("guarantee4")];
   return (
     <>
       <Navbar />
@@ -30,14 +26,12 @@ export default function ContactPage() {
               <div>
                 <div className="ct-eyebrow">
                   <span className="ct-eyebrow-dot" />
-                  TAILORED CONSULTATION
+                  {t("eyebrow")}
                 </div>
                 <h1 className="ct-headline">
-                  Experience Namuste on your <span style={{ color: "var(--green)" }}>actual business workflows.</span>
+                  {t.rich("headline", { accent: (c: React.ReactNode) => <span style={{ color: "var(--green)" }}>{c}</span> })}
                 </h1>
-                <p className="ct-desc">
-                  Tell us about your industry, channels, and biggest front-desk friction points. We will configure a live interactive voice/chat demo for your evaluation.
-                </p>
+                <p className="ct-desc">{t("description")}</p>
 
                 <div className="ct-guarantees">
                   {GUARANTEES.map((item, i) => (
@@ -51,19 +45,19 @@ export default function ContactPage() {
                 <div className="ct-office">
                   <div className="ct-office-row">
                     <Mail size={16} />
-                    <span>General: <strong>connect@namuste.com</strong></span>
+                    <span>{t("general")} <strong>connect@namuste.com</strong></span>
                   </div>
                   <div className="ct-office-row">
                     <Mail size={16} />
-                    <span>Billing & Payments: <strong>payments@namuste.com</strong></span>
+                    <span>{t("billingPayments")} <strong>payments@namuste.com</strong></span>
                   </div>
                   <div className="ct-office-row ct-office-row-top">
                     <MapPin size={16} />
-                    <span>245 B/1, Raipur Road, Kolkata 700047, West Bengal, India</span>
+                    <span>{t("address")}</span>
                   </div>
                   <div className="ct-legal">
-                    <div>GST Number: <strong style={{ color: "var(--text-body)" }}>19AALCN3032B1ZR</strong></div>
-                    <div>CIN: <strong style={{ color: "var(--text-body)" }}>U62013WB2026PTC286896</strong></div>
+                    <div>{t("gstLabel")} <strong style={{ color: "var(--text-body)" }}>19AALCN3032B1ZR</strong></div>
+                    <div>{t("cinLabel")} <strong style={{ color: "var(--text-body)" }}>U62013WB2026PTC286896</strong></div>
                   </div>
                 </div>
               </div>
