@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useTranslations } from "next-intl";
+import { locales } from "@/i18n/routing";
 import {
   X,
   Zap,
@@ -35,6 +37,7 @@ const INDUSTRIES = [
 ];
 
 export default function LeadTrialModal() {
+  const t = useTranslations("LeadTrialModal");
   const [isOpen, setIsOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -80,7 +83,11 @@ export default function LeadTrialModal() {
     };
     window.addEventListener("open-lead-modal", handleForceOpen);
 
-    const isKioskRoute = KIOSK_ROUTE_PREFIXES.some((p) => window.location.pathname.startsWith(p));
+    // Strip a leading locale segment (e.g. "/hi") before matching, since routes
+    // under non-English locales are prefixed and wouldn't otherwise match.
+    const localePattern = new RegExp(`^/(${locales.join("|")})(?=/|$)`);
+    const pathWithoutLocale = window.location.pathname.replace(localePattern, "") || "/";
+    const isKioskRoute = KIOSK_ROUTE_PREFIXES.some((p) => pathWithoutLocale.startsWith(p));
 
     if (alreadyHandled || isKioskRoute) {
       // Still listen for forced opens from CTA buttons even if previously dismissed
@@ -130,13 +137,13 @@ export default function LeadTrialModal() {
   // Phone validator helper — exactly 10 digits, must start with 6, 7, 8, or 9
   const validatePhone = (val: string): string | null => {
     const raw = val.trim();
-    if (!raw) return "Please enter your 10-digit mobile number.";
+    if (!raw) return t("errPhoneRequired");
     const digits = sanitizePhone(raw);
     if (!["6", "7", "8", "9"].includes(digits[0])) {
-      return "Mobile number must start with 6, 7, 8, or 9.";
+      return t("errPhoneStart");
     }
     if (digits.length !== 10) {
-      return "Mobile number must be exactly 10 digits.";
+      return t("errPhoneLength");
     }
     return null;
   };
@@ -225,7 +232,7 @@ export default function LeadTrialModal() {
     // Validate current field
     const newErrors = { ...errors };
     if (field === "email" && email.trim() && !isValidEmail(email)) {
-      newErrors.email = "Please enter a valid email address.";
+      newErrors.email = t("errEmailInvalid");
     } else if (field === "email") {
       delete newErrors.email;
     }
@@ -265,13 +272,13 @@ export default function LeadTrialModal() {
     const validationErrors: { [key: string]: string } = {};
 
     if (!fullName.trim()) {
-      validationErrors.fullName = "Please enter your full name.";
+      validationErrors.fullName = t("errNameRequired");
     }
 
     if (!email.trim()) {
-      validationErrors.email = "Please enter your email address.";
+      validationErrors.email = t("errEmailRequired");
     } else if (!isValidEmail(email)) {
-      validationErrors.email = "Please enter a valid email address.";
+      validationErrors.email = t("errEmailInvalid");
     }
 
     const phoneErr = validatePhone(phone);
@@ -329,7 +336,7 @@ export default function LeadTrialModal() {
             <button
               onClick={handleSkip}
               className="lead-modal-close"
-              aria-label="Close modal"
+              aria-label={t("closeModal")}
               type="button"
             >
               <X size={16} />
@@ -340,10 +347,8 @@ export default function LeadTrialModal() {
                 <div className="lead-success-icon">
                   <Check size={28} strokeWidth={3} />
                 </div>
-                <h3 className="lead-success-title">Your 7-Day Free Trial is Activated! 🎉</h3>
-                <p className="lead-success-desc">
-                  Welcome to Namuste. We are redirecting you to your practice configuration dashboard...
-                </p>
+                <h3 className="lead-success-title">{t("successTitle")}</h3>
+                <p className="lead-success-desc">{t("successDesc")}</p>
                 <div className="lead-success-loader">
                   <span className="lead-success-dot" />
                   <span className="lead-success-dot" />
@@ -356,33 +361,27 @@ export default function LeadTrialModal() {
                 <div className="lead-modal-chip-row">
                   <span className="lead-modal-chip">
                     <Zap size={11} strokeWidth={2.5} />
-                    <span>SPECIAL LAUNCH OFFER</span>
+                    <span>{t("specialLaunchOffer")}</span>
                   </span>
                   <span className="lead-modal-tag lead-modal-tag-big">
                     <span className="lead-modal-tag-shine" />
-                    🎉 7 DAY FREE TRIAL
+                    🎉 {t("sevenDayTrial")}
                   </span>
                 </div>
 
-                <h2 id="lead-modal-title" className="lead-modal-title">
-                  Experience Namuste AI for Your Practice
-                </h2>
-                <p className="lead-modal-subtitle-exciting">
-                  A full month, on us — see real patients booked, real calls answered, before you decide anything.
-                </p>
+                <h2 id="lead-modal-title" className="lead-modal-title">{t("modalTitle")}</h2>
+                <p className="lead-modal-subtitle-exciting">{t("modalSubtitle")}</p>
 
                 <form onSubmit={handleSubmit} className="lead-modal-form" noValidate>
                   {/* Full Name */}
                   <div className="lead-form-group">
-                    <label className="lead-label" htmlFor="lead-name">
-                      Full Name
-                    </label>
+                    <label className="lead-label" htmlFor="lead-name">{t("fullNameLabel")}</label>
                     <div className="lead-input-wrap">
                       <User size={15} className="lead-input-icon" />
                       <input
                         id="lead-name"
                         type="text"
-                        placeholder="Dr. Arjun Mehta / Priya Rao"
+                        placeholder={t("fullNamePlaceholder")}
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         onBlur={() => handleBlur("fullName")}
@@ -396,9 +395,7 @@ export default function LeadTrialModal() {
                   {/* Email & Phone Grid */}
                   <div className="lead-grid-row">
                     <div className="lead-form-group">
-                      <label className="lead-label" htmlFor="lead-email">
-                        Work / Clinic Email
-                      </label>
+                      <label className="lead-label" htmlFor="lead-email">{t("emailLabel")}</label>
                       <div className="lead-input-wrap">
                         <Mail size={15} className="lead-input-icon" />
                         <input
@@ -416,15 +413,13 @@ export default function LeadTrialModal() {
                     </div>
 
                     <div className="lead-form-group">
-                      <label className="lead-label" htmlFor="lead-phone">
-                        Mobile Number
-                      </label>
+                      <label className="lead-label" htmlFor="lead-phone">{t("phoneLabel")}</label>
                       <div className="lead-input-wrap">
                         <Phone size={15} className="lead-input-icon" />
                         <input
                           id="lead-phone"
                           type="tel"
-                          placeholder="98765 43210 (10 digits)"
+                          placeholder={t("phonePlaceholder")}
                           value={phone}
                           onChange={(e) => {
                             const val = e.target.value;
@@ -448,9 +443,7 @@ export default function LeadTrialModal() {
 
                   {/* Industry Select */}
                   <div className="lead-form-group">
-                    <label className="lead-label" htmlFor="lead-industry">
-                      Industry / Practice Area
-                    </label>
+                    <label className="lead-label" htmlFor="lead-industry">{t("industryLabel")}</label>
                     <div className="lead-input-wrap">
                       <Building2 size={15} className="lead-input-icon" />
                       <select
@@ -471,8 +464,8 @@ export default function LeadTrialModal() {
                   {/* Perk Checkmarks */}
                   <div className="lead-modal-perks">
                     {[
-                      "2-Min Activation",
-                      "Cancel Anytime",
+                      t("perk1"),
+                      t("perk2"),
                     ].map((perk, i) => (
                       <motion.span
                         key={perk}
@@ -495,11 +488,11 @@ export default function LeadTrialModal() {
                     >
                       <span className="lead-btn-submit-shine" />
                       {isSubmitting ? (
-                        <span>Activating Trial…</span>
+                        <span>{t("activatingTrial")}</span>
                       ) : (
                         <>
                           <Zap size={14} strokeWidth={2.5} />
-                          <span>Claim 7-Day Free Trial</span>
+                          <span>{t("claimTrial")}</span>
                           <ArrowRight size={14} />
                         </>
                       )}
@@ -510,7 +503,7 @@ export default function LeadTrialModal() {
                       onClick={handleSkip}
                       className="lead-btn-skip"
                     >
-                      Skip for now
+                      {t("skipForNow")}
                     </button>
                   </div>
                 </form>

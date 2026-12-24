@@ -705,5 +705,31 @@
     "description": "We're still tuning this experience before it's ready to show. Check back soon, or explore what's already live today.",
     "seeAgribusiness": "See the Agribusiness Experience",
     "backHome": "Back to Home"
+  },
+  "LeadTrialModal": {
+    "closeModal": "Close modal",
+    "successTitle": "Your 7-Day Free Trial is Activated! 🎉",
+    "successDesc": "Welcome to Namuste. We are redirecting you to your practice configuration dashboard...",
+    "specialLaunchOffer": "SPECIAL LAUNCH OFFER",
+    "sevenDayTrial": "7 DAY FREE TRIAL",
+    "modalTitle": "Experience Namuste AI for Your Practice",
+    "modalSubtitle": "A full month, on us — see real patients booked, real calls answered, before you decide anything.",
+    "fullNameLabel": "Full Name",
+    "fullNamePlaceholder": "Dr. Arjun Mehta / Priya Rao",
+    "emailLabel": "Work / Clinic Email",
+    "phoneLabel": "Mobile Number",
+    "phonePlaceholder": "98765 43210 (10 digits)",
+    "industryLabel": "Industry / Practice Area",
+    "perk1": "2-Min Activation",
+    "perk2": "Cancel Anytime",
+    "activatingTrial": "Activating Trial…",
+    "claimTrial": "Claim 7-Day Free Trial",
+    "skipForNow": "Skip for now",
+    "errPhoneRequired": "Please enter your 10-digit mobile number.",
+    "errPhoneStart": "Mobile number must start with 6, 7, 8, or 9.",
+    "errPhoneLength": "Mobile number must be exactly 10 digits.",
+    "errEmailInvalid": "Please enter a valid email address.",
+    "errNameRequired": "Please enter your full name.",
+    "errEmailRequired": "Please enter your email address."
   }
 }
