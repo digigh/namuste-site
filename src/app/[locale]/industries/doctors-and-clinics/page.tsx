@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -30,16 +31,19 @@ export const metadata: Metadata = {
   alternates: { canonical: "/industries/doctors-and-clinics" },
 };
 
-const CAPABILITIES = [
-  { icon: <Calendar size={20} />, title: "Doctor Schedule Coordination", desc: "Connects with your clinic calendar to offer available morning and evening consultation slots without double-booking." },
-  { icon: <Clock size={20} />, title: "Pre-Visit Guidance & Prep", desc: "Automatically tells patients fasting instructions for blood tests or imaging prep requirements before they arrive." },
-  { icon: <MessageSquare size={20} />, title: "WhatsApp Slot Confirmations", desc: "Sends instant WhatsApp messages with appointment date, clinic directions, doctor details, and 1-tap reschedule buttons." },
-  { icon: <HeartPulse size={20} />, title: "Appointment Reminders & No-Show Reduction", desc: "Gentle automated reminder calls/texts 24 hours prior reduce unattended slots by over 40%." },
-  { icon: <Building2 size={20} />, title: "Clinic FAQs & Directions", desc: "Answers parking availability, accepted payment methods, consultation fees, and emergency helpline numbers." },
-  { icon: <ShieldAlert size={20} />, title: "Deterministic Emergency Handover", desc: "Any mention of acute chest pain, trauma, or medical crisis immediately triggers emergency guidance and front-desk escalation." },
-];
-
-export default function DoctorsAndClinicsPage() {
+export default async function DoctorsAndClinicsPage() {
+  const t = await getTranslations("DoctorsClinicsPage");
+  const accent = { accent: (c: React.ReactNode) => <span style={{ color: "var(--green)" }}>{c}</span> };
+  const accentStrong = { accent: (c: React.ReactNode) => <span style={{ color: "var(--green)", fontWeight: 700 }}>{c}</span> };
+  const strong = { strong: (c: React.ReactNode) => <strong style={{ color: "var(--text-ivory)" }}>{c}</strong> };
+  const CAPABILITIES = [
+    { icon: <Calendar size={20} />, title: t("cap1Title"), desc: t("cap1Desc") },
+    { icon: <Clock size={20} />, title: t("cap2Title"), desc: t("cap2Desc") },
+    { icon: <MessageSquare size={20} />, title: t("cap3Title"), desc: t("cap3Desc") },
+    { icon: <HeartPulse size={20} />, title: t("cap4Title"), desc: t("cap4Desc") },
+    { icon: <Building2 size={20} />, title: t("cap5Title"), desc: t("cap5Desc") },
+    { icon: <ShieldAlert size={20} />, title: t("cap6Title"), desc: t("cap6Desc") },
+  ];
   return (
     <>
       <Navbar />
@@ -48,35 +52,31 @@ export default function DoctorsAndClinicsPage() {
         <section className="dc-hero-pad">
           <div className="dc-container-wide">
             <div className="dc-breadcrumb">
-              <Link href="/">Industries</Link>
+              <Link href="/">{t("breadcrumbIndustries")}</Link>
               <span>/</span>
-              <span className="is-current">Doctors & Clinics</span>
+              <span className="is-current">{t("breadcrumbCurrent")}</span>
             </div>
 
             <div className="dc-hero-grid">
               {/* Left: problem statement */}
               <div>
-                <h1 className="dc-headline">
-                  Patients are calling. Your front desk is already <span style={{ color: "var(--green)" }}>busy.</span>
-                </h1>
-                <p className="dc-desc">
-                  Namuste answers routine patient enquiries, captures appointment requests and follows up—while your team focuses on care.
-                </p>
+                <h1 className="dc-headline">{t.rich("headline", accent)}</h1>
+                <p className="dc-desc">{t("description")}</p>
 
                 <div className="dc-capability-bar">
-                  <span>Answer enquiries</span>
+                  <span>{t("capBar1")}</span>
                   <span className="dc-dot">•</span>
-                  <span>Manage appointments</span>
+                  <span>{t("capBar2")}</span>
                   <span className="dc-dot">•</span>
-                  <span>Send reminders</span>
+                  <span>{t("capBar3")}</span>
                 </div>
 
                 <div className="dc-actions">
                   <a href="#clinic-demo" className="dc-btn-primary">
-                    Experience the Clinic Assistant <ArrowRight size={15} />
+                    {t("experienceAssistant")} <ArrowRight size={15} />
                   </a>
                   <Link href="/contact" className="dc-btn-secondary">
-                    Book a Demo <ArrowRight size={15} />
+                    {t("bookDemo")} <ArrowRight size={15} />
                   </Link>
                 </div>
               </div>
@@ -84,17 +84,15 @@ export default function DoctorsAndClinicsPage() {
               {/* Right: conversation trail */}
               <IndustryJourneyTrail
                 flow={[
-                  { tone: "alert", icon: <PhoneCall size={18} />, label: "Patient:", text: "Is the dermatologist available tomorrow?" },
-                  { tone: "response", icon: <Headphones size={18} />, label: "Namuste:", text: "Would you prefer morning or evening?" },
-                  { tone: "outcome", icon: null, label: "", text: "Appointment requested" },
+                  { tone: "alert", icon: <PhoneCall size={18} />, label: t("flowPatientLabel"), text: t("flowPatientText") },
+                  { tone: "response", icon: <Headphones size={18} />, label: t("flowNamusteLabel"), text: t("flowResponseText") },
+                  { tone: "outcome", icon: null, label: "", text: t("flowOutcomeText") },
                 ]}
               />
             </div>
           </div>
 
-          <div className="dc-hero-line">
-            A <span style={{ color: "var(--green)", fontWeight: 700 }}>calmer</span> front desk. A more <span style={{ color: "var(--green)", fontWeight: 700 }}>responsive</span> clinic.
-          </div>
+          <div className="dc-hero-line">{t.rich("heroLine", accentStrong)}</div>
         </section>
 
         {/* DOCTORS & CLINIC SPECIAL LAUNCH OFFER (Theme-Adaptive & Animated) */}
@@ -107,22 +105,18 @@ export default function DoctorsAndClinicsPage() {
                   <div className="dc-trial-badge-row">
                     <span className="dc-trial-badge">
                       <Stethoscope size={13} />
-                      <span>CLINIC LAUNCH OFFER</span>
+                      <span>{t("trialBadge")}</span>
                     </span>
-                    <span className="dc-trial-pill">7 DAY FREE TRIAL</span>
+                    <span className="dc-trial-pill">{t("trialPill")}</span>
                   </div>
 
-                  <h3 className="dc-trial-heading">
-                    Try the Doctors &amp; Clinic AI Platform Free for 7 Days
-                  </h3>
+                  <h3 className="dc-trial-heading">{t("trialHeading")}</h3>
 
-                  <p className="dc-trial-subtext">
-                    Let Namuste answer patient enquiries, schedule consultations on your doctor calendar, and confirm bookings over WhatsApp. Zero hardware and setup in 2 minutes.
-                  </p>
+                  <p className="dc-trial-subtext">{t("trialSubtext")}</p>
 
                   <div className="dc-trial-perks-row">
-                    <span className="dc-trial-perk"><CheckCircle2 size={14} /> OPD Calendar Integration</span>
-                    <span className="dc-trial-perk"><CheckCircle2 size={14} /> WhatsApp Slot Confirmation</span>
+                    <span className="dc-trial-perk"><CheckCircle2 size={14} /> {t("trialPerk1")}</span>
+                    <span className="dc-trial-perk"><CheckCircle2 size={14} /> {t("trialPerk2")}</span>
                   </div>
                 </div>
 
@@ -131,11 +125,11 @@ export default function DoctorsAndClinicsPage() {
                     className="dc-trial-cta-btn"
                   >
                     <span className="dc-trial-btn-shine" />
-                    <span>Start 7-Day Free Trial</span>
+                    <span>{t("startTrial")}</span>
                     <ArrowUpRight size={15} />
                   </LeadTrialTriggerButton>
                   <Link href="/pricing" className="dc-trial-pricing-link">
-                    View Solo, Pro &amp; Clinic Plans <ArrowRight size={13} />
+                    {t("viewPlans")} <ArrowRight size={13} />
                   </Link>
                 </div>
               </div>
@@ -149,21 +143,19 @@ export default function DoctorsAndClinicsPage() {
             <div className="dc-section-head" style={{ textAlign: "left", margin: "0 0 32px" }}>
               <div className="dc-eyebrow">
                 <span className="dc-eyebrow-dot" />
-                WHERE WE START
+                {t("whereWeStart")}
               </div>
-              <h2 className="dc-h2" style={{ margin: 0 }}>
-                Purpose-built for <span style={{ color: "var(--green)" }}>Doctors & Clinics.</span>
-              </h2>
+              <h2 className="dc-h2" style={{ margin: 0 }}>{t.rich("photoHeading", accent)}</h2>
             </div>
             <div className="clinic-photo-banner">
               <Image
                 src="/industry-scenes/doctors-and-clinics.webp"
-                alt="Doctors & Clinics"
+                alt={t("breadcrumbCurrent")}
                 fill
                 sizes="(max-width: 900px) 100vw, 1200px"
               />
               <div className="clinic-photo-scrim" />
-              <div className="clinic-photo-label">Doctors & Clinics</div>
+              <div className="clinic-photo-label">{t("breadcrumbCurrent")}</div>
             </div>
           </div>
         </section>
@@ -174,14 +166,10 @@ export default function DoctorsAndClinicsPage() {
             <div className="dc-section-head">
               <div className="dc-eyebrow" style={{ justifyContent: "center" }}>
                 <span className="dc-eyebrow-dot" />
-                INTERACTIVE PLAYGROUND
+                {t("interactivePlayground")}
               </div>
-              <h2 className="dc-h2">
-                Test the <span style={{ color: "var(--green)" }}>Clinic Assistant</span> in action.
-              </h2>
-              <p className="dc-section-desc">
-                See how Namuste coordinates patient questions, verifies doctor timetables, and generates automated EMR calendar appointments across different medical specialties.
-              </p>
+              <h2 className="dc-h2">{t.rich("demoHeading", accent)}</h2>
+              <p className="dc-section-desc">{t("demoDescription")}</p>
             </div>
 
             <ClinicLiveAgent />
@@ -194,11 +182,9 @@ export default function DoctorsAndClinicsPage() {
             <div className="dc-section-head" style={{ textAlign: "left", margin: "0 0 48px" }}>
               <div className="dc-eyebrow">
                 <span className="dc-eyebrow-dot" />
-                FRONT-DESK SUPERPOWERS
+                {t("frontDeskSuperpowers")}
               </div>
-              <h2 className="dc-h2" style={{ margin: 0 }}>
-                Everything your patient expects, <span style={{ color: "var(--green)" }}>instantly answered.</span>
-              </h2>
+              <h2 className="dc-h2" style={{ margin: 0 }}>{t.rich("capabilitiesHeading", accent)}</h2>
             </div>
 
             <div className="dc-cards-grid">
@@ -222,10 +208,8 @@ export default function DoctorsAndClinicsPage() {
               <CardContent className="flex items-center gap-6 flex-wrap">
                 <span className="dc-safety-icon"><ShieldAlert size={26} /></span>
                 <div style={{ flex: 1, minWidth: "260px" }}>
-                  <h4 className="dc-safety-title">Strict Clinical Safety & Administrative Boundary</h4>
-                  <p className="dc-safety-desc">
-                    Namuste operates strictly as an administrative front-desk concierge. It coordinates schedules, answers clinic policies, and collects basic intake. It <strong style={{ color: "var(--text-ivory)" }}>never diagnoses diseases, interprets lab tests, or provides medical treatment advice</strong>.
-                  </p>
+                  <h4 className="dc-safety-title">{t("safetyTitle")}</h4>
+                  <p className="dc-safety-desc">{t.rich("safetyDesc", strong)}</p>
                 </div>
               </CardContent>
             </Card>
@@ -235,14 +219,10 @@ export default function DoctorsAndClinicsPage() {
         {/* CONVERSION */}
         <section className="dc-section-pad" style={{ background: "var(--bg)", borderTop: "1px solid var(--border)", textAlign: "center" }}>
           <div className="dc-closing">
-            <h2 className="dc-h2">
-              Give your clinic the <span style={{ color: "var(--green)" }}>calm front desk</span> it deserves.
-            </h2>
-            <p className="dc-section-desc" style={{ margin: "0 auto 32px" }}>
-              Set up Namuste for your clinic in under 48 hours with zero hardware required.
-            </p>
+            <h2 className="dc-h2">{t.rich("closingHeading", accent)}</h2>
+            <p className="dc-section-desc" style={{ margin: "0 auto 32px" }}>{t("closingDesc")}</p>
             <Link href="/contact" className="dc-btn-primary">
-              Schedule Clinic Assistant Demo <ArrowRight size={15} />
+              {t("closingCta")} <ArrowRight size={15} />
             </Link>
           </div>
         </section>
