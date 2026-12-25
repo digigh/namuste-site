@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
+import LanguageSwitcher from "./LanguageSwitcher";
 import { openLeadModal } from "@/lib/openLeadModal";
 
 const MENU: { key: string; href: string; children?: { key: string; href: string }[] }[] = [
@@ -116,6 +117,7 @@ export default function Navbar() {
           </Link>
 
           <div style={{ display: "flex", alignItems: "center", gap: "14px", zIndex: 260 }}>
+            <LanguageSwitcher />
             <ThemeToggle />
             <Link
               href="/contact"
@@ -257,6 +259,13 @@ export default function Navbar() {
                   );
                 })}
               </nav>
+
+              <div style={{ marginBottom: "36px" }}>
+                <div style={{ marginBottom: "12px", fontSize: "13px", fontWeight: 700, color: "var(--text-ivory)" }}>
+                  {t("language")}
+                </div>
+                <LanguageSwitcher variant="inline" />
+              </div>
 
               <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "20px", paddingBottom: "48px" }}>
                 <div style={{ fontSize: "13px", color: "var(--text-muted)" }}>
