@@ -402,7 +402,14 @@ export default function ClinicOSLandingClient() {
 
       {/* MINIMAL FOOTER */}
       <footer className="cos-footer">
-        <span className="cos-footer-brand">namuste</span>
+        <Image
+          src="/logo.png"
+          alt="Namuste"
+          className="brand-logo"
+          width={110}
+          height={20}
+          style={{ height: "20px", width: "auto" }}
+        />
         <div className="cos-footer-links">
           <a href="/privacy-policy">{t("footerPrivacy")}</a>
           <a href="/terms-of-use">{t("footerTerms")}</a>
@@ -627,10 +634,11 @@ export default function ClinicOSLandingClient() {
         .cos-demo { background: var(--surface2); }
         .cos-demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
         .cos-demo-card {
-          background: #0b1510;
+          background: var(--surface);
           border-radius: 16px;
           padding: 20px;
-          border: 1px solid var(--border-green);
+          border: 1px solid var(--border);
+          box-shadow: 0 12px 28px -20px rgba(11, 15, 13, 0.3);
         }
         .cos-demo-label { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; color: var(--text-dim); margin-bottom: 14px; }
         .cos-demo-bubble {
@@ -640,10 +648,12 @@ export default function ClinicOSLandingClient() {
           padding: 10px 14px;
           margin-bottom: 10px;
           max-width: 86%;
+          border: 1px solid var(--border);
         }
         .cos-demo-role { display: block; font-size: 10px; font-weight: 800; letter-spacing: 0.04em; opacity: 0.7; margin-bottom: 3px; }
-        .cos-demo-bubble-patient { background: #1a2b22; color: var(--text-ivory); }
-        .cos-demo-bubble-namuste { background: var(--green); color: #05180d; margin-left: auto; }
+        .cos-demo-bubble-patient { background: var(--overlay-1); color: var(--text-ivory); }
+        .cos-demo-bubble-namuste { background: var(--green-glow); border-color: var(--border-green); color: var(--text-ivory); margin-left: auto; }
+        .cos-demo-bubble-namuste .cos-demo-role { color: var(--green); opacity: 1; }
         .cos-demo-status { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--green); margin-top: 6px; }
 
         .cos-chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
@@ -714,7 +724,6 @@ export default function ClinicOSLandingClient() {
           gap: 12px;
           border-top: 1px solid var(--border);
         }
-        .cos-footer-brand { font-weight: 800; color: var(--text-ivory); }
         .cos-footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
         .cos-footer-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; }
         .cos-footer-links a:hover { color: var(--text-ivory); }

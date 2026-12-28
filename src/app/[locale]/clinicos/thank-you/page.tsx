@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Check } from "lucide-react";
@@ -14,7 +15,14 @@ export default async function ClinicOSThankYouPage() {
   return (
     <div className="cos-ty-wrap">
       <header className="cos-ty-header">
-        <span className="cos-ty-brand">namuste</span>
+        <Image
+          src="/logo.png"
+          alt="Namuste"
+          className="brand-logo"
+          width={130}
+          height={22}
+          style={{ height: "22px", width: "auto" }}
+        />
       </header>
 
       <main className="cos-ty-main">
