@@ -60,6 +60,9 @@ export default function ClinicOSLandingClient() {
     return null;
   };
 
+  const isFormValid =
+    fullName.trim().length > 0 && isValidEmail(email) && validatePhone(phone) === null;
+
   const handleBlur = (field: "fullName" | "email" | "phone") => {
     const next = { ...errors };
     if (field === "email") {
@@ -242,7 +245,7 @@ export default function ClinicOSLandingClient() {
                 {errors.email && <em className="cos-err">{errors.email}</em>}
               </label>
 
-              <button type="submit" className="cos-btn cos-btn-full" disabled={isSubmitting}>
+              <button type="submit" className="cos-btn cos-btn-full" disabled={isSubmitting || !isFormValid}>
                 {isSubmitting ? t("submitting") : t("submitCta")}
               </button>
               <p className="cos-form-footnote">{t("formFootnote")}</p>
