@@ -16,6 +16,7 @@ const STATIC_ROUTES: Array<{ path: string; changeFrequency: MetadataRoute.Sitema
   { path: "/use-cases", changeFrequency: "monthly", priority: 0.6 },
   { path: "/enterprise", changeFrequency: "monthly", priority: 0.6 },
   { path: "/dentist_reach", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/clinicos", changeFrequency: "monthly", priority: 0.7 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.5 },
   { path: "/blog", changeFrequency: "daily", priority: 0.7 },
   { path: "/industries/agriculture", changeFrequency: "monthly", priority: 0.6 },

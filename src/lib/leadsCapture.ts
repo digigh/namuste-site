@@ -2,7 +2,7 @@
 // into namuste-cms's "Leads Captured" collection, so nothing is lost if the
 // Digicides webhook is ever down, slow, or goes unmonitored. Fire-and-forget by
 // design — a slow/failed write here must never block or break the user-facing form.
-type LeadSource = "trial_popup" | "contact_form";
+type LeadSource = "trial_popup" | "contact_form" | "clinicos_landing";
 
 type LeadRecord = {
   source: LeadSource;
