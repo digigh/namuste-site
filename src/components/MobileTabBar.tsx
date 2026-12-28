@@ -12,7 +12,7 @@ const TABS = [
   { key: "blog", href: "/blog", icon: Newspaper, match: (p: string) => p.startsWith("/blog") },
 ] as const;
 
-const HIDDEN_PREFIXES = ["/agent-live", "/experience"];
+const HIDDEN_PREFIXES = ["/agent-live", "/experience", "/clinicos"];
 
 export default function MobileTabBar() {
   const pathname = usePathname();

@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import LanguageSwitcher from "./LanguageSwitcher";
+import ThemeToggle from "./ThemeToggle";
 
 const PROBLEM_ICONS = [PhoneOff, Clock, AlarmClock, Moon];
 const FEATURE_ICONS = [Mic, CalendarCheck2, MessageCircle, BellRing, Languages, Moon];
@@ -152,9 +153,17 @@ export default function ClinicOSLandingClient() {
       <div className="cos-topbanner">{t("topBannerText")}</div>
       <header className="cos-header">
         <div className="cos-header-inner">
-          <Image src="/logo.png" alt="Namuste" width={140} height={24} style={{ height: "24px", width: "auto" }} />
+          <Image
+            src="/logo.png"
+            alt="Namuste"
+            className="brand-logo"
+            width={140}
+            height={24}
+            style={{ height: "24px", width: "auto" }}
+          />
           <div className="cos-header-right">
             <LanguageSwitcher />
+            <ThemeToggle />
             <button type="button" className="cos-btn cos-btn-sm" onClick={scrollToForm}>
               {t("topBannerCta")}
             </button>
@@ -186,9 +195,13 @@ export default function ClinicOSLandingClient() {
             <p className="cos-form-sub">{t("formSubtitle")}</p>
             <form onSubmit={handleSubmit} noValidate className="cos-form">
               <label className="cos-field">
-                <span>{t("fullNameLabel")}</span>
+                <span>
+                  {t("fullNameLabel")} <em className="cos-required">*</em>
+                </span>
                 <input
                   type="text"
+                  required
+                  aria-required="true"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   onBlur={() => handleBlur("fullName")}
@@ -198,9 +211,13 @@ export default function ClinicOSLandingClient() {
               </label>
 
               <label className="cos-field">
-                <span>{t("mobileLabel")}</span>
+                <span>
+                  {t("mobileLabel")} <em className="cos-required">*</em>
+                </span>
                 <input
                   type="tel"
+                  required
+                  aria-required="true"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   onBlur={() => handleBlur("phone")}
@@ -210,9 +227,13 @@ export default function ClinicOSLandingClient() {
               </label>
 
               <label className="cos-field">
-                <span>{t("emailLabel")}</span>
+                <span>
+                  {t("emailLabel")} <em className="cos-required">*</em>
+                </span>
                 <input
                   type="email"
+                  required
+                  aria-required="true"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   onBlur={() => handleBlur("email")}
@@ -344,7 +365,7 @@ export default function ClinicOSLandingClient() {
       <section className="cos-cta-banner">
         <h2>{t("ctaBannerTitle")}</h2>
         <p>{t("ctaBannerDesc")}</p>
-        <button type="button" className="cos-btn cos-btn-light" onClick={scrollToForm}>
+        <button type="button" className="cos-btn" onClick={scrollToForm}>
           {t("ctaBannerCta")}
         </button>
         <p className="cos-cta-footnote">{t("ctaBannerFootnote")}</p>
@@ -432,22 +453,26 @@ export default function ClinicOSLandingClient() {
           align-items: center;
           gap: 8px;
           justify-content: center;
-          background: var(--green);
+          background: linear-gradient(135deg, #00e575 0%, #00b853 45%, #9beb16 100%);
           color: #05180d;
-          font-weight: 700;
+          font-weight: 800;
           font-size: 14px;
           border: none;
-          border-radius: 10px;
+          border-radius: 999px;
           padding: 13px 22px;
           cursor: pointer;
           font-family: inherit;
-          transition: transform 0.15s ease, opacity 0.15s ease;
+          box-shadow: 0 0 20px rgba(0, 229, 117, 0.4), 0 4px 14px rgba(0, 0, 0, 0.2);
+          transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, opacity 0.15s ease;
         }
-        .cos-btn:hover { transform: translateY(-1px); }
+        .cos-btn:hover:not(:disabled) {
+          transform: translateY(-1.5px);
+          box-shadow: 0 0 28px rgba(0, 229, 117, 0.55), 0 6px 18px rgba(0, 0, 0, 0.25);
+        }
         .cos-btn:disabled { opacity: 0.65; cursor: default; transform: none; }
-        .cos-btn-sm { padding: 9px 16px; font-size: 13px; border-radius: 999px; }
+        .cos-btn-sm { padding: 9px 16px; font-size: 13px; }
         .cos-btn-full { width: 100%; }
-        .cos-btn-light { background: var(--text-ivory); color: #05180d; }
+        .cos-required { color: #ff6b6b; font-style: normal; }
 
         .cos-hero {
           padding: 56px 24px 40px;

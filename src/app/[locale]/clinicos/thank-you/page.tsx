@@ -73,9 +73,10 @@ export default async function ClinicOSThankYouPage() {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          background: var(--green);
+          background: linear-gradient(135deg, #00e575 0%, #00b853 45%, #9beb16 100%);
           color: #05180d;
-          font-weight: 700;
+          box-shadow: 0 0 20px rgba(0, 229, 117, 0.4), 0 4px 14px rgba(0, 0, 0, 0.2);
+          font-weight: 800;
           font-size: 14px;
           border-radius: 10px;
           padding: 13px 26px;
