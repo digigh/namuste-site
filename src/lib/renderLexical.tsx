@@ -71,6 +71,51 @@ function renderNode(node: LexicalNode, key: number): React.ReactNode {
         </a>
       );
     }
+    case "table":
+      return (
+        <div key={key} style={{ overflowX: "auto", margin: "10px 0 24px" }}>
+          <table
+            style={{
+              width: "100%",
+              borderCollapse: "collapse",
+              fontSize: "0.95em",
+            }}
+          >
+            <tbody>{renderChildren(node.children)}</tbody>
+          </table>
+        </div>
+      );
+    case "tablerow":
+      return <tr key={key}>{renderChildren(node.children)}</tr>;
+    case "tablecell": {
+      const isHeader = typeof node.headerState === "number" && node.headerState > 0;
+      const Tag = isHeader ? "th" : "td";
+      // Cell contents are almost always a single paragraph node — unwrap it so the
+      // default <p> margin doesn't add stray space inside the cell. A cell with
+      // multiple paragraphs still renders each one, just without that wrapper.
+      const cellChildren = node.children ?? [];
+      const content =
+        cellChildren.length === 1 && cellChildren[0].type === "paragraph"
+          ? renderChildren(cellChildren[0].children)
+          : renderChildren(cellChildren);
+      return (
+        <Tag
+          key={key}
+          colSpan={typeof node.colSpan === "number" ? node.colSpan : undefined}
+          rowSpan={typeof node.rowSpan === "number" ? node.rowSpan : undefined}
+          style={{
+            border: "1px solid var(--border)",
+            padding: "8px 12px",
+            textAlign: isHeader ? "left" : undefined,
+            fontWeight: isHeader ? 700 : undefined,
+            background: isHeader ? "var(--surface2)" : undefined,
+            verticalAlign: "top",
+          }}
+        >
+          {content}
+        </Tag>
+      );
+    }
     case "upload": {
       const media = typeof node.value === "object" ? node.value : null;
       if (!media?.url) return null;
