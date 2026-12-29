@@ -842,7 +842,12 @@
     "finalFootnote": "7 ದಿನ ಉಚಿತ, 100 ಉಚಿತ ನಿಮಿಷಗಳು, ಯಾವುದೇ ಹಾರ್ಡ್‌ವೇರ್ ಅಗತ್ಯವಿಲ್ಲ.",
     "footerPrivacy": "ಗೌಪ್ಯತಾ ನೀತಿ",
     "footerTerms": "ಬಳಕೆಯ ನಿಯಮಗಳು",
-    "footerContact": "ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ"
+    "footerContact": "ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ",
+    "voiceDemoEyebrow": "ಲೈವ್ ವಾಯ್ಸ್ ಡೆಮೊ",
+    "voiceDemoHeading": "ಕೇವಲ ಓದಬೇಡಿ. <accent>ಇದರೊಂದಿಗೆ ಮಾತನಾಡಿ.</accent>",
+    "voiceDemoDesc": "ಋತುವಿನೊಂದಿಗೆ ಮಾತನಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ — ನಿಮ್ಮ ರೋಗಿಗಳು ಕೇಳಲಿರುವ ಅದೇ AI ವಾಯ್ಸ್ ರಿಸೆಪ್ಷನಿಸ್ಟ್ — ಇದೀಗ, ಲೈವ್, ಯಾವುದೇ ಸೈನ್-ಅಪ್ ಇಲ್ಲದೆ.",
+    "voiceDemoCta": "Talk to the Voice AI",
+    "voiceDemoLive": "LIVE"
   },
   "ClinicOSThankYouPage": {
     "heading": "ಧನ್ಯವಾದಗಳು! ನಿಮ್ಮ ClinicOS ನೋಂದಣಿ ಪೂರ್ಣಗೊಂಡಿದೆ.",

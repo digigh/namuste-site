@@ -842,7 +842,12 @@
     "finalFootnote": "7 ਦਿਨ ਮੁਫ਼ਤ, 100 ਮੁਫ਼ਤ ਮਿੰਟ, ਕਿਸੇ ਹਾਰਡਵੇਅਰ ਦੀ ਲੋੜ ਨਹੀਂ।",
     "footerPrivacy": "ਪਰਦੇਦਾਰੀ ਨੀਤੀ",
     "footerTerms": "ਵਰਤੋਂ ਦੀਆਂ ਸ਼ਰਤਾਂ",
-    "footerContact": "ਸੰਪਰਕ ਕਰੋ"
+    "footerContact": "ਸੰਪਰਕ ਕਰੋ",
+    "voiceDemoEyebrow": "ਲਾਈਵ ਵਾਇਸ ਡੈਮੋ",
+    "voiceDemoHeading": "ਸਿਰਫ਼ ਪੜ੍ਹੋ ਨਾ। <accent>ਇਸ ਨਾਲ ਗੱਲ ਕਰੋ।</accent>",
+    "voiceDemoDesc": "ਰਿਤੂ ਨਾਲ ਗੱਲ ਕਰਨ ਲਈ ਟੈਪ ਕਰੋ — ਉਹੀ AI ਵਾਇਸ ਰਿਸੈਪਸ਼ਨਿਸਟ, ਜਿਸ ਨੂੰ ਤੁਹਾਡੇ ਮਰੀਜ਼ ਸੁਣਨਗੇ — ਹੁਣੇ, ਲਾਈਵ, ਬਿਨਾਂ ਕਿਸੇ ਸਾਈਨ-ਅੱਪ ਦੇ।",
+    "voiceDemoCta": "Talk to the Voice AI",
+    "voiceDemoLive": "LIVE"
   },
   "ClinicOSThankYouPage": {
     "heading": "ਧੰਨਵਾਦ! ਤੁਹਾਡਾ ClinicOS ਸਾਈਨਅੱਪ ਪੂਰਾ ਹੋ ਗਿਆ ਹੈ।",

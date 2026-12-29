@@ -22,6 +22,7 @@ import {
 import Image from "next/image";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ThemeToggle from "./ThemeToggle";
+import ClinicLiveAgent from "./ClinicLiveAgent";
 
 const PROBLEM_ICONS = [PhoneOff, Clock, AlarmClock, Moon];
 const FEATURE_ICONS = [Mic, CalendarCheck2, MessageCircle, BellRing, Languages, Moon];
@@ -325,6 +326,21 @@ export default function ClinicOSLandingClient() {
         </div>
       </section>
 
+      {/* LIVE VOICE AI — the real, working assistant, embedded right here */}
+      <section className="cos-section cos-voice-demo">
+        <div className="cos-voice-demo-head">
+          <span className="cos-eyebrow cos-voice-eyebrow">
+            <span className="cos-live-dot" />
+            {t("voiceDemoEyebrow")}
+          </span>
+          <h2 className="cos-h2 cos-h2-center">
+            {t.rich("voiceDemoHeading", { accent: (c) => <span style={{ color: "var(--green)" }}>{c}</span> })}
+          </h2>
+          <p className="cos-sub">{t("voiceDemoDesc")}</p>
+        </div>
+        <ClinicLiveAgent />
+      </section>
+
       {/* FEATURES */}
       <section className="cos-section">
         <h2 className="cos-h2 cos-h2-center">{t("featuresHeading")}</h2>
@@ -507,6 +523,20 @@ export default function ClinicOSLandingClient() {
           border-radius: 999px;
           padding: 5px 12px;
           margin-bottom: 18px;
+        }
+        .cos-voice-demo-head { text-align: center; margin-bottom: 36px; }
+        .cos-voice-eyebrow { display: inline-flex; align-items: center; gap: 7px; }
+        .cos-live-dot {
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: var(--green);
+          box-shadow: 0 0 8px var(--green);
+          animation: cosLiveDotPulse 1.6s infinite ease-in-out;
+        }
+        @keyframes cosLiveDotPulse {
+          0%, 100% { opacity: 1; transform: scale(1); }
+          50% { opacity: 0.55; transform: scale(0.85); }
         }
         .cos-hero-title {
           font-size: clamp(32px, 4.4vw, 50px);

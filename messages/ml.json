@@ -842,7 +842,12 @@
     "finalFootnote": "7 ദിവസം സൗജന്യം, 100 സൗജന്യ മിനിറ്റുകൾ, ഹാർഡ്‌വെയർ ആവശ്യമില്ല.",
     "footerPrivacy": "സ്വകാര്യതാ നയം",
     "footerTerms": "ഉപയോഗ നിബന്ധനകൾ",
-    "footerContact": "ഞങ്ങളെ ബന്ധപ്പെടുക"
+    "footerContact": "ഞങ്ങളെ ബന്ധപ്പെടുക",
+    "voiceDemoEyebrow": "ലൈവ് വോയ്‌സ് ഡെമോ",
+    "voiceDemoHeading": "വെറുതെ വായിക്കരുത്. <accent>ഇതിനോട് സംസാരിക്കൂ.</accent>",
+    "voiceDemoDesc": "റിതുവിനോട് സംസാരിക്കാൻ ടാപ്പ് ചെയ്യുക — നിങ്ങളുടെ രോഗികൾ കേൾക്കാൻ പോകുന്ന അതേ AI വോയ്‌സ് റിസപ്ഷനിസ്റ്റ് — ഇപ്പോൾ തന്നെ, തത്സമയം, സൈൻ-അപ്പ് ആവശ്യമില്ലാതെ.",
+    "voiceDemoCta": "Talk to the Voice AI",
+    "voiceDemoLive": "LIVE"
   },
   "ClinicOSThankYouPage": {
     "heading": "നന്ദി! നിങ്ങളുടെ ClinicOS സൈൻഅപ്പ് പൂർത്തിയായി.",

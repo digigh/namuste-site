@@ -842,7 +842,12 @@
     "finalFootnote": "7 दिन मुफ़्त, 100 मुफ़्त मिनट, किसी हार्डवेयर की ज़रूरत नहीं।",
     "footerPrivacy": "गोपनीयता नीति",
     "footerTerms": "उपयोग की शर्तें",
-    "footerContact": "संपर्क करें"
+    "footerContact": "संपर्क करें",
+    "voiceDemoEyebrow": "लाइव वॉइस डेमो",
+    "voiceDemoHeading": "सिर्फ़ पढ़िए मत। <accent>इससे बात कीजिए।</accent>",
+    "voiceDemoDesc": "ऋतु से बात करने के लिए टैप करें — वही AI वॉइस रिसेप्शनिस्ट जिसे आपके मरीज़ सुनेंगे — अभी, लाइव, बिना किसी साइन-अप के।",
+    "voiceDemoCta": "वॉइस AI से बात करें",
+    "voiceDemoLive": "लाइव"
   },
   "ClinicOSThankYouPage": {
     "heading": "धन्यवाद! आपका ClinicOS साइनअप पूरा हो गया है।",

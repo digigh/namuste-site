@@ -842,7 +842,12 @@
     "finalFootnote": "7 days free, 100 free minutes, zero hardware required.",
     "footerPrivacy": "Privacy Policy",
     "footerTerms": "Terms of Use",
-    "footerContact": "Contact Us"
+    "footerContact": "Contact Us",
+    "voiceDemoEyebrow": "LIVE VOICE DEMO",
+    "voiceDemoHeading": "Don't just read about it. <accent>Talk to it.</accent>",
+    "voiceDemoDesc": "Tap to talk to Ritu, the same AI voice receptionist your patients will hear — live, right now, no sign-up required.",
+    "voiceDemoCta": "Talk to the Voice AI",
+    "voiceDemoLive": "LIVE"
   },
   "ClinicOSThankYouPage": {
     "heading": "Thank you! Your ClinicOS signup is complete.",

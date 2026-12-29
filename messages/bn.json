@@ -842,7 +842,12 @@
     "finalFootnote": "৭ দিন বিনামূল্যে, ১০০ মিনিট বিনামূল্যে, কোনো হার্ডওয়্যারের প্রয়োজন নেই।",
     "footerPrivacy": "গোপনীয়তা নীতি",
     "footerTerms": "ব্যবহারের শর্তাবলী",
-    "footerContact": "আমাদের সাথে যোগাযোগ করুন"
+    "footerContact": "আমাদের সাথে যোগাযোগ করুন",
+    "voiceDemoEyebrow": "লাইভ ভয়েস ডেমো",
+    "voiceDemoHeading": "শুধু পড়বেন না। <accent>এর সাথে কথা বলুন।</accent>",
+    "voiceDemoDesc": "ঋতুর সাথে কথা বলতে ট্যাপ করুন — সেই একই AI ভয়েস রিসেপশনিস্ট, যা আপনার রোগীরা শুনবে — এখনই, লাইভ, কোনো সাইন-আপ ছাড়াই।",
+    "voiceDemoCta": "Talk to the Voice AI",
+    "voiceDemoLive": "LIVE"
   },
   "ClinicOSThankYouPage": {
     "heading": "ধন্যবাদ! আপনার ClinicOS সাইনআপ সম্পূর্ণ হয়েছে।",

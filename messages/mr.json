@@ -842,7 +842,12 @@
     "finalFootnote": "7 दिवस मोफत, 100 मोफत मिनिटे, कोणत्याही हार्डवेअरची गरज नाही.",
     "footerPrivacy": "गोपनीयता धोरण",
     "footerTerms": "वापर अटी",
-    "footerContact": "आमच्याशी संपर्क साधा"
+    "footerContact": "आमच्याशी संपर्क साधा",
+    "voiceDemoEyebrow": "लाइव्ह व्हॉइस डेमो",
+    "voiceDemoHeading": "फक्त वाचू नका. <accent>याच्याशी बोला.</accent>",
+    "voiceDemoDesc": "ऋतूशी बोलण्यासाठी टॅप करा — तोच AI व्हॉइस रिसेप्शनिस्ट, जो तुमचे रुग्ण ऐकतील — आत्ताच, लाइव्ह, कोणत्याही साइन-अपशिवाय.",
+    "voiceDemoCta": "Talk to the Voice AI",
+    "voiceDemoLive": "LIVE"
   },
   "ClinicOSThankYouPage": {
     "heading": "धन्यवाद! तुमची ClinicOS नोंदणी पूर्ण झाली आहे.",

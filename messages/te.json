@@ -842,7 +842,12 @@
     "finalFootnote": "7 రోజులు ఉచితం, 100 ఉచిత నిమిషాలు, హార్డ్‌వేర్ అవసరం లేదు.",
     "footerPrivacy": "గోప్యతా విధానం",
     "footerTerms": "వినియోగ నిబంధనలు",
-    "footerContact": "మమ్మల్ని సంప్రదించండి"
+    "footerContact": "మమ్మల్ని సంప్రదించండి",
+    "voiceDemoEyebrow": "లైవ్ వాయిస్ డెమో",
+    "voiceDemoHeading": "చదవడం మాత్రమే కాదు. <accent>దీనితో మాట్లాడండి.</accent>",
+    "voiceDemoDesc": "రితుతో మాట్లాడటానికి ట్యాప్ చేయండి — మీ రోగులు వినబోయే అదే AI వాయిస్ రిసెప్షనిస్ట్ — ఇప్పుడే, లైవ్‌గా, సైన్-అప్ అవసరం లేకుండా.",
+    "voiceDemoCta": "Talk to the Voice AI",
+    "voiceDemoLive": "LIVE"
   },
   "ClinicOSThankYouPage": {
     "heading": "ధన్యవాదాలు! మీ ClinicOS సైన్అప్ పూర్తయింది.",

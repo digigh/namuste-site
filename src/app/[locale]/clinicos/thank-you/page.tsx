@@ -41,7 +41,14 @@ export default async function ClinicOSThankYouPage() {
       </main>
 
       <footer className="cos-ty-footer">
-        <span>Namuste</span>
+        <Image
+          src="/logo.png"
+          alt="Namuste"
+          className="brand-logo"
+          width={110}
+          height={20}
+          style={{ height: "20px", width: "auto" }}
+        />
         <div>
           <Link href="/privacy-policy">{t("footerPrivacy")}</Link>
           <Link href="/contact">{t("footerContact")}</Link>

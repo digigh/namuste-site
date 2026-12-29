@@ -842,7 +842,12 @@
     "finalFootnote": "7 ଦିନ ମାଗଣା, 100 ମାଗଣା ମିନିଟ୍, କୌଣସି ହାର୍ଡୱେର୍‌ ଆବଶ୍ୟକ ନାହିଁ।",
     "footerPrivacy": "ଗୋପନୀୟତା ନୀତି",
     "footerTerms": "ବ୍ୟବହାର ସର୍ତ୍ତାବଳୀ",
-    "footerContact": "ଆମ ସହିତ ଯୋଗାଯୋଗ କରନ୍ତୁ"
+    "footerContact": "ଆମ ସହିତ ଯୋଗାଯୋଗ କରନ୍ତୁ",
+    "voiceDemoEyebrow": "ଲାଇଭ୍ ଭଏସ୍ ଡେମୋ",
+    "voiceDemoHeading": "କେବଳ ପଢ଼ନ୍ତୁ ନାହିଁ। <accent>ଏହା ସହିତ କଥା ହୁଅନ୍ତୁ।</accent>",
+    "voiceDemoDesc": "ଋତୁ ସହିତ କଥା ହେବାକୁ ଟାପ୍ କରନ୍ତୁ — ସେହି ସମାନ AI ଭଏସ୍ ରିସେପ୍ସନିଷ୍ଟ, ଯାହା ଆପଣଙ୍କ ରୋଗୀମାନେ ଶୁଣିବେ — ବର୍ତ୍ତମାନ ହିଁ, ଲାଇଭ୍, କୌଣସି ସାଇନ୍-ଅପ୍ ବିନା।",
+    "voiceDemoCta": "Talk to the Voice AI",
+    "voiceDemoLive": "LIVE"
   },
   "ClinicOSThankYouPage": {
     "heading": "ଧନ୍ୟବାଦ! ଆପଣଙ୍କର ClinicOS ସାଇନ୍‌ଅପ୍ ସମ୍ପୂର୍ଣ୍ଣ ହୋଇଛି।",

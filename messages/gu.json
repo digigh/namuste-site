@@ -842,7 +842,12 @@
     "finalFootnote": "7 દિવસ મફત, 100 મફત મિનિટો, કોઈ હાર્ડવેરની જરૂર નથી.",
     "footerPrivacy": "ગોપનીયતા નીતિ",
     "footerTerms": "ઉપયોગની શરતો",
-    "footerContact": "અમારો સંપર્ક કરો"
+    "footerContact": "અમારો સંપર્ક કરો",
+    "voiceDemoEyebrow": "લાઇવ વૉઇસ ડેમો",
+    "voiceDemoHeading": "ફક્ત વાંચશો નહીં. <accent>તેની સાથે વાત કરો.</accent>",
+    "voiceDemoDesc": "ઋતુ સાથે વાત કરવા માટે ટૅપ કરો — એ જ AI વૉઇસ રિસેપ્શનિસ્ટ, જે તમારા દર્દીઓ સાંભળશે — અત્યારે જ, લાઇવ, કોઈ સાઇન-અપ વિના.",
+    "voiceDemoCta": "Talk to the Voice AI",
+    "voiceDemoLive": "LIVE"
   },
   "ClinicOSThankYouPage": {
     "heading": "આભાર! તમારું ClinicOS સાઇનઅપ પૂર્ણ થયું છે.",

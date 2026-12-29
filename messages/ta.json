@@ -842,7 +842,12 @@
     "finalFootnote": "7 நாட்கள் இலவசம், 100 இலவச நிமிடங்கள், எந்த வன்பொருளும் தேவையில்லை.",
     "footerPrivacy": "தனியுரிமைக் கொள்கை",
     "footerTerms": "பயன்பாட்டு விதிமுறைகள்",
-    "footerContact": "எங்களை தொடர்பு கொள்ளவும்"
+    "footerContact": "எங்களை தொடர்பு கொள்ளவும்",
+    "voiceDemoEyebrow": "நேரடி குரல் டெமோ",
+    "voiceDemoHeading": "வெறும் படிக்காதீர்கள். <accent>இதனுடன் பேசுங்கள்.</accent>",
+    "voiceDemoDesc": "ரிது உடன் பேச தட்டவும் — உங்கள் நோயாளிகள் கேட்கப்போகும் அதே AI குரல் வரவேற்பாளர் — இப்போதே, நேரடியாக, பதிவு தேவையில்லாமல்.",
+    "voiceDemoCta": "Talk to the Voice AI",
+    "voiceDemoLive": "LIVE"
   },
   "ClinicOSThankYouPage": {
     "heading": "நன்றி! உங்கள் ClinicOS பதிவு முடிந்தது.",
